@@ -505,6 +505,14 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 .mm-pop{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:400 19px/1 var(--display);font-weight:400;color:#fff;text-shadow:2px 2px 0 #17121f,-1px -1px 0 #17121f,1px -1px 0 #17121f,-1px 1px 0 #17121f;animation:mmpop 1.4s ease-out forwards}.mm-pop.bad{color:#ff8a7e}.mm-pop.gold{color:#ffd98a}.mm-pop.big{font-size:34px}
 @keyframes mmpop{0%{opacity:0;scale:.4}14%{opacity:1;scale:1.25}26%{scale:1}75%{opacity:1;translate:0 -18px}100%{opacity:0;translate:0 -34px}}
 @media (max-height:680px){.mm-foes{min-height:74px}.mm-foe .pk-av{width:34px;height:34px}.mm-mid{min-height:116px}.mm-msg{margin-top:16px;font-size:15px}.mm-hand{margin-top:10px}}
+/* Einladung und Warteraum */
+#rqUi{background:rgba(8,5,18,.72);z-index:8}#rqBox{width:min(88vw,360px);text-align:center}
+.rq-top{display:block;font:700 13px/1 var(--body);text-transform:uppercase;letter-spacing:1px;opacity:.65;margin-bottom:7px}#rqBox h3{margin:0 0 7px;font:400 24px/1.05 var(--display);font-weight:400}.rq-sub{margin:0 0 11px;font:600 14px/1.3 var(--body)}.rq-warn{margin:0 0 10px;font:700 14px/1.2 var(--body);color:#b3261e}
+.rq-time{height:9px;border-radius:6px;background:#d8ccb0;border:2.5px solid #17121f;overflow:hidden;margin:0 0 12px}.rq-time i{display:block;height:100%;background:#1fa36a;transform-origin:0 50%;animation:rqt linear forwards}@keyframes rqt{to{transform:scaleX(0)}}
+.rq-list{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}.rq-row{display:flex;align-items:center;gap:8px;padding:8px 10px 7px;border:2.5px solid #17121f;border-radius:11px;background:#fffaf0;text-align:left;width:100%;box-sizing:border-box;color:#17121f}
+.rq-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 15px/1 var(--display);font-weight:400}.rq-row small{font:700 12.5px/1 var(--body);white-space:nowrap;color:#8a6d1a}
+.rq-row.yes{background:#d8f7e6}.rq-row.yes small{color:#0f7a4a}.rq-row.no{background:#ffe1dc}.rq-row.no small{color:#b3261e}.rq-row.busy{background:#eee6d2}.rq-row.busy small{color:#6b5a3a}.rq-row.pick{cursor:pointer}
+.rq-num{display:block;font:400 96px/1 var(--display);font-weight:400;color:#c8281e;margin:4px 0 8px}
 /* Emotes */
 .emo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.emo-t{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;border-radius:12px;border:3px solid #17121f;background:#e9dfc4;color:#17121f;cursor:pointer;min-width:0}
 .emo-t i{font-style:normal;font-size:28px;line-height:1.1;filter:grayscale(.8);opacity:.7}.emo-t b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 12px/1 var(--body)}.emo-t small{font:700 12px/1 var(--body);display:flex;align-items:center;gap:2px;white-space:nowrap}
@@ -995,6 +1003,7 @@ body.in-coup #toast{top:14%;font-size:clamp(17px,5vw,26px)}body.in-coup #toast s
     <button id="mmRulesOk" class="cbtn wide">ALLES KLAR</button></div></div>
   <div id="mmEnd" class="cpanel" hidden></div><div id="mmFx"></div>
 </div></div>
+<div id="rqUi" class="hubl" hidden><div id="rqBox" class="cpanel"></div></div>
 <div id="twUi" class="hubl" hidden><div class="tw-box">
   <div class="tw-top"><div class="tw-who foe"><b id="twFoe"></b><i id="twScF"></i></div><div id="twTime" class="tw-time">3:00</div><div class="tw-who me"><b id="twMe"></b><i id="twScM"></i></div><button id="twLeave" class="cbtn mini" aria-label="Duell verlassen">✕</button></div>
   <div class="tw-field"><canvas id="twCv"></canvas></div>
@@ -4844,6 +4853,7 @@ function tickAmbient(dt) {
   else if (b === 'city' || b === 'subway') emit(x, y + rand(.5, 5), z, { v: [.2, .15, 0], sp: .3, life: 3.5, s: [.06, .06], c: night ? [.7, .8, 1] : [1, .95, .8], a: .4 });
 }
 function tick(raw) {
+  netAway(raw);
   G.time += raw;
   if (G.state === 'hub') return;
   if (JAGD.on) { if (!G.paused) { chaseTick(raw); tickFx(raw); } chaseCamera(raw); return; } // Verfolgungsjagd im Fluchtwagen (chase.js), läuft auch hinter dem Ergebnisbild weiter // Titelbild, Menü, Crib, Shop und Tasche zeichnet hubFrame auf dem 2D-Canvas
@@ -4890,7 +4900,7 @@ function boot() {
   makeActors(); setChar(save.char); applyQuality(); setMute(save.mute);
   if (PREVIEW) { document.title = 'Big Fart · Preview'; document.querySelector('.brand p').textContent = 'PREVIEW · ALLES FREI'; }
   goMenu(); initCloud();
-  window.__game = { EMOTES, EMO, EMO_FREE, emoDo, emoBuy, emoOwn, emoPose, TW, TW_CARDS, TW_KEYS, TW_PICK, twNew, twStep, twPlay, twAi, twStart, twQuit, twDeck, twMine, twDraw, twView, twTick, LG, LG_WORDS, LG_RAW, lgStart, lgPass, lgPassNext, lgPause, lgEnd, lgQuit, lgPick, lgOpenCard, lgTick, MU, MU_ADJ, MU_MILLS, muNew, muAct, muBrain, muMoves, muTakes, muCount, muStart, muOpen, muTap, muQuit, muPub, muClean, C4, c4Start, c4Drop, c4Bot, c4Win, c4Row, c4Mine, c4Quit, cribBusy, invJoin, invCheck, JAGD, chaseTick, INV, invLink, PIA_SONGS, drawDude, AV, qzStart, qzPick, qzPool, qzSeen, qzAnswer, qzMine, qzQuit, QZ_CATS, MAU, QZ, mmNew, mmAct, mmBrain, mmPub, mmCan, mmStart, mmQuit, mmClean, mmTake, PIA, piaStart, piaPress, piaChart, piaTick, piaOff, TRD, trOffer, heatOf, heatAdd, heatTip, heatKey, HEAT_STEP, CLIST, gaveToday, gotToday, IMP_PROPS, IMP_MINI, impSee, impMiniOpen, impMiniWin, impMiniClose, AV, avOpen, SPECIALS, duelSpecial, duelStart, duelName, netCloud, cribOf, knSettle, frOpen2: () => frOpen(), IMP, IMP_CFG, IMP_SPOTS, IMP_ROOMS, impStart, impAct, impTick, impOff, impPath, impOk, impP: id => impP(id), wearUI, piecePrice, dudeLook, TBL, KN_CATS, knScore, knAct, knBrain, knNew, knStart, knRender, knTotal, tblTick, tblOff, NET, netOpen, netClose, netEmit, netLocal, RANKS, rankOf, coupPay, frOpen, cribSayOut, CRIB_LV, FURN, PETS, CSLOT, cribVal, cribFree, cribCol, JAGD, chaseFire, chaseStart, chaseAct, chaseOff, INTRO, SET, INTRO_FOR, INTRO_POOL, introPick, renderer, G, P, L: () => L, tick, render: () => renderer.render(scene, camera), act, obstacles: () => obstacles, coins: () => coins, gems: () => gems, pows: () => pows, startCoup, setupLevel, save, laneX, sectionAt, speedAt, inTunnel, elev, airAt, GEN, scene, camera, skipIntro, activate, goMenu, setLv: v => { curLv = v; }, sun, INTRO, SET, C, AU, SONG, rig: () => rig, cop: () => copRig, OB, beginRun, audio: { musicStep, sirenMix, musicMix, sfx }, setChar, useItem, ITEMS, CHARS, AZ, flow, CRE, POW, hook: () => hook, itemInit, H, startHeist: id => { hideAll(); H.pick = id || 'bank'; heistStart(); }, startEscape, APP, go, hubFrame, CRIB, SHOP, SKY, TABLE, CARD_GAMES, cribAct, tableStart, tableMove, shopOpen, bagOpen, WEAPONS, OUTFITS, dudeLook, heistOff, PK, pkOpen, pkAct, pkTick, pkEval, pkDeal, pkClose, pkStrength, COUPS, coupOpen, cribPanel, cribClose, pokerSit, MENU, RADIO, hx: { hDodge, hReload, hReloadTry, hFire, hGangWake, hHurt, hCow, hBail, hAim, hRetry2: hRetry, hReset, hPhase, hTaskDone, hGetGun, hDrillStart, hThreat, hShoot, hPressA, hMiniHit, hDescend, hFinish, hRetry, hSee, hPath, hPush, COUPS } };
+  window.__game = { RQ, rqAsk, rqAnswer, rqCancel, rqHere, rqPick, rqRunning, c4Invite, muInvite, twInvite, piaInvite, qzInvite, knInvite, mmInvite, lgInvite, knStart, netRejoin, roomLast, roomMark, netAway, EMOTES, EMO, EMO_FREE, emoDo, emoBuy, emoOwn, emoPose, TW, TW_CARDS, TW_KEYS, TW_PICK, twNew, twStep, twPlay, twAi, twStart, twQuit, twDeck, twMine, twDraw, twView, twTick, LG, LG_WORDS, LG_RAW, lgStart, lgPass, lgPassNext, lgPause, lgEnd, lgQuit, lgPick, lgOpenCard, lgTick, MU, MU_ADJ, MU_MILLS, muNew, muAct, muBrain, muMoves, muTakes, muCount, muStart, muOpen, muTap, muQuit, muPub, muClean, C4, c4Start, c4Drop, c4Bot, c4Win, c4Row, c4Mine, c4Quit, cribBusy, invJoin, invCheck, JAGD, chaseTick, INV, invLink, PIA_SONGS, drawDude, AV, qzStart, qzPick, qzPool, qzSeen, qzAnswer, qzMine, qzQuit, QZ_CATS, MAU, QZ, mmNew, mmAct, mmBrain, mmPub, mmCan, mmStart, mmQuit, mmClean, mmTake, PIA, piaStart, piaPress, piaChart, piaTick, piaOff, TRD, trOffer, heatOf, heatAdd, heatTip, heatKey, HEAT_STEP, CLIST, gaveToday, gotToday, IMP_PROPS, IMP_MINI, impSee, impMiniOpen, impMiniWin, impMiniClose, AV, avOpen, SPECIALS, duelSpecial, duelStart, duelName, netCloud, cribOf, knSettle, frOpen2: () => frOpen(), IMP, IMP_CFG, IMP_SPOTS, IMP_ROOMS, impStart, impAct, impTick, impOff, impPath, impOk, impP: id => impP(id), wearUI, piecePrice, dudeLook, TBL, KN_CATS, knScore, knAct, knBrain, knNew, knStart, knRender, knTotal, tblTick, tblOff, NET, netOpen, netClose, netEmit, netLocal, RANKS, rankOf, coupPay, frOpen, cribSayOut, CRIB_LV, FURN, PETS, CSLOT, cribVal, cribFree, cribCol, JAGD, chaseFire, chaseStart, chaseAct, chaseOff, INTRO, SET, INTRO_FOR, INTRO_POOL, introPick, renderer, G, P, L: () => L, tick, render: () => renderer.render(scene, camera), act, obstacles: () => obstacles, coins: () => coins, gems: () => gems, pows: () => pows, startCoup, setupLevel, save, laneX, sectionAt, speedAt, inTunnel, elev, airAt, GEN, scene, camera, skipIntro, activate, goMenu, setLv: v => { curLv = v; }, sun, INTRO, SET, C, AU, SONG, rig: () => rig, cop: () => copRig, OB, beginRun, audio: { musicStep, sirenMix, musicMix, sfx }, setChar, useItem, ITEMS, CHARS, AZ, flow, CRE, POW, hook: () => hook, itemInit, H, startHeist: id => { hideAll(); H.pick = id || 'bank'; heistStart(); }, startEscape, APP, go, hubFrame, CRIB, SHOP, SKY, TABLE, CARD_GAMES, cribAct, tableStart, tableMove, shopOpen, bagOpen, WEAPONS, OUTFITS, dudeLook, heistOff, PK, pkOpen, pkAct, pkTick, pkEval, pkDeal, pkClose, pkStrength, COUPS, coupOpen, cribPanel, cribClose, pokerSit, MENU, RADIO, hx: { hDodge, hReload, hReloadTry, hFire, hGangWake, hHurt, hCow, hBail, hAim, hRetry2: hRetry, hReset, hPhase, hTaskDone, hGetGun, hDrillStart, hThreat, hShoot, hPressA, hMiniHit, hDescend, hFinish, hRetry, hSee, hPath, hPush, COUPS } };
   if (save.refund) { const r = save.refund; delete save.refund; save.stamp = Date.now(); persist(); setTimeout(() => toast('+' + r + ' MÜNZEN', 'Erstattung für alte Items'), 900); }
   if (TEST) { const l = $('loader'); if (l) l.remove(); } else requestAnimationFrame(frame);
 }
@@ -7007,16 +7017,28 @@ function netOpen(room, transport) {
   NET.tr.open(NET.room, NET.me, {
     join(info) { const q = netClean(info); if (q.id === NET.me.id || NET.peers.size >= 8) return; q.look = dudeLook(q.char, q.fit, q.av); q.buf = []; q.x = 5; q.z = 10.4; q.dir = 'u'; q.mv = false; q.ph = 0; q.show = false; q.say = ''; q.sayT = 0; NET.peers.set(q.id, q); netFire('join', q, q); },
     leave(id) { const q = NET.peers.get(id); if (q) { NET.peers.delete(id); netFire('leave', q, q); } },
-    state(id, s) { const q = NET.peers.get(id); if (!q || !s) return; NET.stats.in++; q.buf.push({ t: NET.t, x: clamp(+s.x || 0, .3, CROOM[0] - .3), z: clamp(+s.z || 0, .3, CROOM[1] - .2), d: 'udlr'.includes(s.d) && s.d ? s.d : 'd', m: !!s.m }); if (q.buf.length > 8) q.buf.shift(); },
+    state(id, s) { const q = NET.peers.get(id); if (!q || !s) return; NET.stats.in++; q.buf.push({ t: NET.t, x: clamp(+s.x || 0, .3, CROOM[0] - .3), z: clamp(+s.z || 0, .3, CROOM[1] - .2), d: 'udlr'.includes(s.d) && s.d ? s.d : 'd', m: !!s.m }); q.away = !!s.a; /* unterwegs: auf einem Coup oder in einem anderen Bild, aber noch im Raum */ if (q.buf.length > 8) q.buf.shift(); },
     msg(id, topic, data) { const q = NET.peers.get(id); if (!q) return; NET.stats.in++; netFire(String(topic), data, q); },
   });
 }
 function netFire(topic, data, peer) { const L = NET.subs[topic]; if (L) for (const fn of L) fn(data, peer); }
-function netClose() { if (NET.tr) NET.tr.close(); NET.tr = null; NET.on = false; NET.peers.clear(); }
+function netClose() { if (NET.tr) NET.tr.close(); NET.tr = null; NET.on = false; NET.away = false; NET.peers.clear(); }
+// Solange ich auf einem Coup oder in einem anderen Bild bin, bleibt die Verbindung zum Raum stehen. Die anderen sehen mich als „unterwegs“.
+function netAway(dt) { if (NET.on && NET.away) { netTick(dt, NET.awayPos); if ((NET.markT = (NET.markT || 0) - dt) <= 0) { NET.markT = 15; roomMark(NET.room); } } }
+// In welchem Raum war ich zuletzt? Damit führt Neuladen zurück in denselben Raum.
+const ROOM_KEY = PREVIEW ? 'bigfart.room.preview' : 'bigfart.room';
+function roomMark(code) { try { if (code && NET.tr && NET.tr.kind === 'cloud') localStorage.setItem(ROOM_KEY, code + '|' + Date.now()); else if (!code) localStorage.removeItem(ROOM_KEY); } catch (e) {} }
+function roomLast() { try { const v = (localStorage.getItem(ROOM_KEY) || '').split('|'); return /^[A-HJ-NP-Z2-9]{5}$/.test(v[0]) && Date.now() - (+v[1] || 0) < 15 * 60 * 1000 ? v[0] : ''; } catch (e) { return ''; } }
+// nach längerer Pause im Hintergrund neu in denselben Raum gehen: Die anderen haben mich inzwischen als gegangen gesehen
+function netRejoin() {
+  if (!NET.on || !NET.tr || NET.tr.kind !== 'cloud') return false; const code = NET.room;
+  if (APP.state === 'CRIB') { cribLeave(); NET.visit = code === save.code ? '' : code; cribEnter(); cribSay('Wieder verbunden mit Crib ' + code); } else if (NET.away) { const pos = NET.awayPos; netOpen(code); NET.away = true; NET.awayPos = pos; NET.tr.presence(pos); } return true;
+}
+{ let hid = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) hid = Date.now(); else if (hid && Date.now() - hid > 10000) { hid = 0; netRejoin(); } else hid = 0; }); }
 // einmal pro Bild: eigene Lage senden (nur wenn sie sich ändert, sonst einmal pro Sekunde als Lebenszeichen), fremde Lagen weich nachführen
 function netTick(dt, mine) {
   if (!NET.on) return; NET.t += dt; NET.tr.tick(dt); NET.sendT -= dt; NET.keepT -= dt;
-  if (mine && NET.sendT <= 0) { const key = mine.x.toFixed(2) + mine.z.toFixed(2) + mine.d + (mine.m ? 1 : 0); if (key !== NET.last || NET.keepT <= 0) { NET.last = key; NET.sendT = NET.tr.rate || NET_RATE; NET.keepT = 1; NET.stats.out++; NET.tr.presence(mine); } }
+  if (mine && NET.sendT <= 0) { const key = mine.x.toFixed(2) + mine.z.toFixed(2) + mine.d + (mine.m ? 1 : 0) + (mine.a ? 'a' : ''); if (key !== NET.last || NET.keepT <= 0) { NET.last = key; NET.sendT = NET.tr.rate || NET_RATE; NET.keepT = 1; NET.stats.out++; NET.tr.presence(mine); } }
   const rt = NET.t - (NET.tr.back || NET_BACK);
   for (const q of NET.peers.values()) {
     const b = q.buf; if (q.sayT > 0) q.sayT -= dt; if (!b.length) continue;
@@ -7041,7 +7063,7 @@ function netCloud(base) {
   const sync = () => {
     const P = tree.p = tree.p && typeof tree.p === 'object' ? tree.p : {}, E = tree.ev = tree.ev && typeof tree.ev === 'object' ? tree.ev : {};
     if (tree.host && typeof tree.host === 'object' && JSON.stringify(tree.host) !== hostSent) { hostSent = JSON.stringify(tree.host); NET.hostInfo = tree.host; netFire('host', tree.host, null); }
-    for (const id in P) { const v = P[id]; if (id === me.id || !v || typeof v !== 'object' || live[id] === undefined) continue; if (!known[id]) { known[id] = ' '; cb.join({ id, name: v.n, char: v.c, fit: v.f, rep: v.r, av: v.a }); } const key = v.x + ',' + v.z + v.d + v.m; if (v.x !== undefined && key !== known[id]) { known[id] = key; cb.state(id, { x: v.x, z: v.z, d: v.d, m: v.m }); } }
+    for (const id in P) { const v = P[id]; if (id === me.id || !v || typeof v !== 'object' || live[id] === undefined) continue; if (!known[id]) { known[id] = ' '; cb.join({ id, name: v.n, char: v.c, fit: v.f, rep: v.r, av: v.a }); } const key = v.x + ',' + v.z + v.d + v.m + (v.a ? 'a' : ''); if (v.x !== undefined && key !== known[id]) { known[id] = key; cb.state(id, { x: v.x, z: v.z, d: v.d, m: v.m, a: v.a }); } }
     for (const id in known) if (!P[id]) { delete known[id]; delete live[id]; cb.leave(id); }
     for (const k in E) { if (seen[k]) continue; seen[k] = 1; const e = E[k]; if (first || !e || typeof e !== 'object' || e.f === me.id || (e.to && e.to !== me.id) || !known[e.f]) continue; cb.msg(String(e.f), String(e.t), e.d); }
   };
@@ -7056,7 +7078,7 @@ function netCloud(base) {
     open(r, who, c) { room = r; me = who; cb = c; req('PUT', 'p/' + me.id, { n: who.name, c: who.char, f: who.fit, r: who.rep, a: who.av || null, x: 5, z: 10.2, d: 'u', m: false, t: 0 }); if (NET.host) { req('DELETE', 'ev'); this.info({ uid: me.id, name: who.name, crib: save.crib }); } // der Gastgeber räumt beim Öffnen alte Ereignisse weg
       es = new EventSource(url('')); es.addEventListener('put', e => { const m = JSON.parse(e.data); apply(m.path, m.data, false); first = false; }); es.addEventListener('patch', e => { const m = JSON.parse(e.data); apply(m.path, m.data, true); }); es.onerror = () => { NET.stats.err = (NET.stats.err | 0) + 1; }; },
     info(o) { req('PUT', 'host', o); },
-    presence(s) { req('PATCH', 'p/' + me.id, { x: s.x, z: s.z, d: s.d, m: !!s.m, t: ++n }); },
+    presence(s) { req('PATCH', 'p/' + me.id, { x: s.x, z: s.z, d: s.d, m: !!s.m, a: s.a ? 1 : 0, t: ++n }); },
     send(topic, data, to) { const e = { f: me.id, t: topic, d: data }; if (to) e.to = to; req('POST', 'ev', e).then(r => { if (r && r.name) mine.push([clock + 8, r.name]); }); },
     tick(dt) { clock += dt; for (const id in known) if (clock - live[id] > 12) { delete known[id]; delete live[id]; cb.leave(id); if (NET.host) req('DELETE', 'p/' + id); } while (mine.length && mine[0][0] < clock) req('DELETE', 'ev/' + mine.shift()[1]); },
     close() { if (es) es.close(); es = null; req('DELETE', 'p/' + me.id, undefined, true); },
@@ -7079,6 +7101,7 @@ function netLocal() {
     presence(s) { me = s; },
     sit(on) { sitOn = on; bots.forEach(seat); }, // am Tisch: die Gäste stellen sich dazu und bleiben, bis das Spiel vorbei ist
     send(topic, data, to) { if (topic === 'tr:offer') { const b = bots.find(b => b.info.id === to); if (b) post(() => cb.msg(b.info.id, 'tr:ok', { id: data.id }), true); } // Probe-Gäste nehmen jedes Geschenk an
+      if (topic === 'rq:ask') { const b = bots.find(b => b.info.id === to); if (b) b.rq = { t: TEST ? .05 : rand(1, 2), id: data.id }; } /* Probe-Gäste nehmen jede Einladung an */
       if (topic === 'emo' && bots.length) { let best = bots[0], bd = 99; for (const b of bots) { const d = Math.hypot(b.x - me.x, b.z - me.z); if (d < bd) { bd = d; best = b; } } best.emoT = rand(.8, 1.5); best.wait = Math.max(best.wait, 2.5); best.face = true; } /* der nächste Probe-Gast antwortet mit einer Geste */
       if (topic === 'say' && bots.length) { let best = null, bd = 9; for (const b of bots) { const d = Math.hypot(b.x - me.x, b.z - me.z); if (d < bd) { bd = d; best = b; } } if (best) { best.reply = rand(.7, 1.3); best.wait = Math.max(best.wait, 2.2); best.face = true; } }
       if (topic === 't:state') for (const b of bots) b.job = data.turn === b.info.id && TBL_BRAIN[data.game] ? { t: TEST ? .05 : data.game === 'kniffel' ? rand(.6, 1.1) : rand(.9, 2.2), d: data } : null; },
@@ -7089,6 +7112,7 @@ function netLocal() {
         else { const dx = b.tx - b.x, dz = b.tz - b.z, d = Math.hypot(dx, dz); if (d < .25) { if (b.hold) { b.mv = false; b.dir = Math.abs(4.65 - b.x) > Math.abs(5.6 - b.z) ? (b.x < 4.65 ? 'r' : 'l') : 'u'; } else { b.wait = rand(2, 6); b.face = Math.random() < .4; } } else { const ox = b.x, oz = b.z, v = 2.5 * dt; b.x += dx / d * v; b.z += dz / d * v; pushRects(b, .3, CCOL, [0, .15, CROOM[0], CROOM[1]]); const moved = Math.hypot(b.x - ox, b.z - oz); b.mv = moved > v * .3; b.dir = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? 'r' : 'l') : dz > 0 ? 'd' : 'u'; if (moved < v * .5 && (b.stuck += dt) > .7) { if (b.hold) { b.tx = b.x; b.tz = b.z; } else spot(b); } } }
         if ((b.sendT -= dt) <= 0) { b.sendT = NET_RATE; const s = { x: +b.x.toFixed(2), z: +b.z.toFixed(2), d: b.dir, m: b.mv }; post(() => cb.state(b.info.id, s)); }
         if (b.job && (b.job.t -= dt) <= 0) { const j = b.job; b.job = null; const a = TBL_BRAIN[j.d.game](j.d, b.info.id); if (a) { a.k = j.d.k; post(() => cb.msg(b.info.id, 't:act', a), true); } }
+        if (b.rq && (b.rq.t -= dt) <= 0) { const id = b.rq.id; b.rq = null; post(() => cb.msg(b.info.id, 'rq:ans', { id, a: 'yes' }), true); }
         if (b.emoT > 0 && (b.emoT -= dt) <= 0) { const id = pick(EMO_FREE); post(() => cb.msg(b.info.id, 'emo', { e: id }), true); }
         if (b.reply > 0 && (b.reply -= dt) <= 0) { const tx = pick(BOT_BACK); post(() => cb.msg(b.info.id, 'say', { t: tx }), true); }
         if ((b.sayT -= dt) <= 0) { b.sayT = rand(9, 22); const tx = b.hi ? pick(BOT_HI) : pick(BOT_TALK); b.hi = false; post(() => cb.msg(b.info.id, 'say', { t: tx }), true); }
@@ -7143,9 +7167,10 @@ function knBrain(S) {
 }
 // wer am Tisch sitzt: du, dann alle Gäste, die gerade in der Crib sind
 // botsOnly: Poker und Imposter laufen für echte Mitspieler noch nicht über die Leitung, dort sitzen vorerst nur Probe-Gäste mit am Tisch
-function tblPlayers(max, botsOnly) { const L = [{ id: save.uid, name: netName(save.nick) || 'Du', ctrl: 'local' }]; for (const q of NET.peers.values()) if (L.length < max && (!botsOnly || q.bot)) L.push({ id: q.id, name: q.name, ctrl: 'net' }); return L; }
+function tblPlayers(max, botsOnly) { const L = [{ id: save.uid, name: netName(save.nick) || 'Du', ctrl: 'local' }]; for (const q of NET.peers.values()) if (L.length < max && (!botsOnly || q.bot) && !q.away && (!TBL.only || TBL.only.has(q.id))) L.push({ id: q.id, name: q.name, ctrl: 'net' }); return L; }
 function tblSit(on) { if (NET.tr && NET.tr.sit) NET.tr.sit(on); }
 function tblOff() { if (!TBL.on) return; const rem = TBL.remote; TBL.on = false; TBL.remote = false; TBL.game = ''; TBL.S = null; TBL.k = ''; tblSit(false); if (!rem) netEmit('t:state', { game: '', k: '', turn: null }); }
+const knInvite = stake => rqPick({ game: 'kniffel', label: 'Kniffel', stake, start: () => knStart(stake) });
 function knStart(stake) {
   if (save.coins < stake) return; const L = tblPlayers(5); if (L.length < 2) L.push({ id: 'haus', name: 'Haus', ctrl: 'ai' }); // allein am Tisch spielt das Haus mit
   save.coins -= stake; persist(); hubRefresh(); TBL.on = true; TBL.game = 'kniffel'; TBL.S = knNew(L, stake); TBL.k = ''; TBL.wait = 0; TBL.think = 1; TBL.paid = false; TBL.res = null; TBL.holdK = -1; tblSit(true); cribPanel('kniffel');
@@ -7160,9 +7185,10 @@ function knSettle(S) { if (!S || !S.over || TBL.paidG === S.gid) return; TBL.pai
 // Stand vom Gastgeber: alles, was ankommt, wird auf erlaubte Werte gestutzt, bevor es angezeigt wird
 function knClean(o) { if (!o || !Array.isArray(o.players) || o.players.length < 2 || o.players.length > 7) return null; const int = (v, a, b) => clamp(v | 0, a, b), five = (a, lo, hi) => [0, 1, 2, 3, 4].map(i => int(Array.isArray(a) ? a[i] : 0, lo, hi));
   return { players: o.players.map(p => { const sc = {}; if (p && p.sc) for (const c of KN_IDS) if (c in p.sc) sc[c] = int(p.sc[c], 0, 50); return { id: String(p && p.id).slice(0, 24), name: netName(p && p.name) || 'Gast', ctrl: 'net', sc }; }), turn: int(o.turn, 0, o.players.length - 1), dice: five(o.dice, 1, 6), held: five(o.held, 0, 1), rolled: (Array.isArray(o.rolled) ? o.rolled : []).filter(i => i >= 0 && i < 5).slice(0, 5), rolls: int(o.rolls, 0, 3), round: int(o.round, 1, 14), over: !!o.over, stake: int(o.stake, 0, 100000), seq: int(o.seq, 0, 1e6), last: String(o.last || '').slice(0, 60), gid: String(o.gid || '').slice(0, 8) }; }
-netOn('t:state', d => {
-  if (NET.host || !d) return; if (d.game === 'maumau') { mmRemote(d); return; } if (d.game === 'muehle') { muRemote(d); return; }
-  if (d.game === 'kniffel') { const S = knClean(d.pub); if (!S || S.gid === TBL.leftG || !S.players.some(p => p.id === save.uid)) return; const fresh = !TBL.S || TBL.S.gid !== S.gid || !TBL.on;
+netOn('t:state', (d, q) => {
+  if (!d || !q || (TBL.on && !TBL.remote)) return; /* wer selbst einen Tisch leitet, nimmt keinen fremden Stand an */ if (d.game === 'maumau') { mmRemote(d, q); return; } if (d.game === 'muehle') { muRemote(d, q); return; }
+  if (!d.game && !(TBL.remote && TBL.S && TBL.S.players && TBL.S.players[0] && TBL.S.players[0].id === q.id)) return; /* auflösen darf nur, wer meinen Tisch leitet */
+  if (d.game === 'kniffel') { const S = knClean(d.pub); if (!S || S.gid === TBL.leftG || S.players[0].id !== q.id || !S.players.some(p => p.id === save.uid)) return; const fresh = !TBL.S || TBL.S.gid !== S.gid || !TBL.on; if (fresh && !rqExpect('kniffel', q.id)) return;
     TBL.on = true; TBL.remote = true; TBL.game = 'kniffel'; TBL.S = S; TBL.k = String(d.k);
     if (fresh) { save.coins -= Math.min(save.coins, S.stake); persist(); hubRefresh(); TBL.res = null; TBL.holdK = -1; if (APP.state === 'CRIB' && !IMP.on && !PK.on) { cribPanel('kniffel'); cribSay('Kniffel! Einsatz ' + S.stake); } }
     knSettle(S); TBL.dirty = true; }
@@ -7211,7 +7237,7 @@ function knRender() {
     const rb = el('button', 'cbtn wide', mine ? (S.rolls >= 3 ? 'Kein Wurf mehr: trag etwas ein' : S.rolls ? 'NOCHMAL WÜRFELN · noch ' + (3 - S.rolls) : 'WÜRFELN') : cur.name + (S.rolls ? ' überlegt …' : ' würfelt …')); rb.disabled = !mine || S.rolls >= 3; rb.onclick = () => knMine({ a: 'roll', hold: TBL.hold.slice() }); B.append(rb);
     B.append(el('p', 'kn-hint', can ? (S.rolls < 3 ? 'Würfel antippen zum Halten. Zum Eintragen ein gelbes Feld antippen.' : 'Tipp ein gelbes Feld an.') : S.last || ' '));
   } else { const R = TBL.res || { win: [], pot: 0, share: 0, mine: false, net: 0 }; B.append(el('p', 'kn-res' + (R.mine ? ' win' : ''), (R.win.length > 1 ? R.win.join(' und ') + ' teilen sich den Topf' : R.win[0] + (R.mine ? ' (du) holt' : ' holt') + ' den Topf') + ' · ' + R.pot + (R.mine ? ' · für dich +' + R.net : ' · für dich ' + R.net)));
-    const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NOCHMAL · ' + S.stake), done = el('button', 'cbtn wide ghost2', 'FERTIG'); again.disabled = save.coins < S.stake || TBL.remote; if (TBL.remote) again.textContent = 'Gastgeber startet neu'; again.onclick = () => { audioInit(); sfx.buy(); const v = S.stake; tblOff(); knStart(v); }; done.onclick = () => { sfx.click(); if (TBL.remote) cribClose(); else { tblOff(); cribPanel('table'); } }; bt.append(again, done); B.append(bt); }
+    const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NOCHMAL · ' + S.stake), done = el('button', 'cbtn wide ghost2', 'FERTIG'); again.disabled = save.coins < S.stake || TBL.remote; if (TBL.remote) again.textContent = 'Gastgeber startet neu'; again.onclick = () => { audioInit(); sfx.buy(); const v = S.stake; tblOff(); knInvite(v); }; done.onclick = () => { sfx.click(); if (TBL.remote) cribClose(); else { tblOff(); cribPanel('table'); } }; bt.append(again, done); B.append(bt); }
   const T = el('table', 'kn-sheet'), hr = el('tr'); hr.append(el('th', '', '')); S.players.forEach((p, i) => hr.append(el('th', (i === S.turn && !S.over ? 'cur' : '') + (i === me ? ' me' : ''), p.name.slice(0, 6)))); T.append(hr);
   const line = (lab, fn, cls) => { const r = el('tr', cls || ''); r.append(el('td', '', lab)); S.players.forEach((p, i) => r.append(fn(p, i))); T.append(r); };
   KN_CATS.forEach(([c, lab], ci) => {
@@ -7461,7 +7487,7 @@ function piaPress(l) {
 }
 function piaEnd(how) { if (PIA.over) return; PIA.over = how; const won = how === 'win', coins = won ? 40 + Math.round(PIA.score * .08) : Math.round(PIA.score * .03), rp = won ? 2 : 0; PIA.pay = { won, coins, rep: rp }; save.coins += coins; save.rep = (save.rep | 0) + rp; gstat('piano', 1, coins); persist(); hubRefresh(); (won ? sfx.win : sfx.deny)(); piaSync();
   const E = $('piaEnd'); E.textContent = ''; E.hidden = false; E.append(el('h3', '', won ? 'GESCHAFFT' : how === 'bye' ? 'PARTNER IST RAUS' : 'AUS DEM TAKT'), el('p', 'im-sub', PIA_SONGS[PIA.song].name + ' · ' + PIA.score + ' Punkte mit ' + PIA.mate.name + ' · noch ' + Math.max(0, PIA.lives) + ' Leben'), el('p', 'im-pay' + (won ? ' win' : ''), '+' + coins + ' Geld' + (rp ? ' · +' + rp + ' Ansehen' : '')));
-  const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NOCHMAL'), done = el('button', 'cbtn wide ghost2', 'FERTIG'); again.disabled = !PIA.auth || how === 'bye'; if (!PIA.auth) again.textContent = 'Partner startet neu'; again.onclick = () => { audioInit(); sfx.buy(); piaStart(PIA.mate, PIA.song); }; done.onclick = () => { sfx.click(); piaOff(); }; bt.append(again, done); E.append(bt); }
+  const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NOCHMAL'), done = el('button', 'cbtn wide ghost2', 'FERTIG'); again.disabled = !PIA.auth || how === 'bye'; if (!PIA.auth) again.textContent = 'Partner startet neu'; again.onclick = () => { audioInit(); sfx.buy(); const m = PIA.mate, sg = PIA.song; if (m && !m.bot && NET.peers.has(m.id)) piaInvite(NET.peers.get(m.id), sg); else piaStart(m, sg); }; done.onclick = () => { sfx.click(); piaOff(); }; bt.append(again, done); E.append(bt); }
 // Begleitung im Takt: Bass auf die Eins, dazu ein leiser Quintton auf den übrigen Schlägen und ein Hauch Becken
 function piaBand() {
   const S = PIA_SONGS[PIA.song], beat = 60 / S.bpm; while (PIA.t >= 1.2 + PIA.beatI * beat && 1.2 + PIA.beatI * beat < PIA.end - .5) { const b = PIA.beatI++, bar = Math.floor(b / S.bar), root = S.bass[bar % S.bass.length], one = b % S.bar === 0;
@@ -7491,13 +7517,14 @@ function piaDraw() {
   if (t < 0) { c.fillStyle = '#fff6dd'; c.textAlign = 'center'; c.font = '400 ' + (W * .22) + 'px Bungee, sans-serif'; c.fillText('' + Math.ceil(-t), W / 2, H * .4); c.font = '700 ' + (W * .045) + 'px "Barlow Condensed", sans-serif'; c.fillStyle = '#ffd98a'; c.fillText('Drück, wenn das Licht auf der hellen Linie liegt.', W / 2, H * .5); c.fillText('Sprecht ab, wer welche Tasten nimmt.', W / 2, H * .56); c.fillText('Derselbe Ton von beiden kostet ein Leben.', W / 2, H * .62); }
 }
 function piaFrame(dt) { netTick(dt, cribMine(true)); piaTick(dt); if (PIA.on) piaDraw(); }
+const piaInvite = (q, song) => rqAsk({ game: 'piano', label: 'Piano Duo', who: [q], start: L => piaStart({ id: L[0].id, name: L[0].name, bot: !!L[0].bot }, song), solo: () => piaStart({ id: 'cpu', name: 'Computer', bot: true }, song) });
 function piaPanel(P) {
   P.append(el('p', 'cp-note first', 'Lichter fallen auf acht Tasten. Drück die Taste, wenn das Licht auf der hellen Linie liegt. Jeder Treffer spielt einen Ton, zusammen wird daraus das Stück. Ihr spielt zu zweit und habt drei gemeinsame Leben.'), el('p', 'cp-note', 'Der Haken: Jeden Ton darf nur einer nehmen. Drückt ihr beide dieselbe Taste für denselben Ton, ist ein Leben weg. Ein Ton, den keiner nimmt, kostet auch eins.'));
   P.append(el('h3', 'wr-h', 'Stück')); const sg = el('div', 'btabs'); PIA_SONGS.forEach((s, i) => { const b = el('button', 'cbtn' + (PIA.pick === i ? ' on' : ''), s.name); b.onclick = () => { audioInit(); sfx.click(); PIA.pick = i; cribPanel('piano'); }; sg.append(b); }); P.append(sg);
-  const peers = [...NET.peers.values()].slice(0, 5); for (const q of peers) { const b = el('button', 'cbtn wide', 'MIT ' + q.name.toUpperCase()); b.style.marginTop = '8px'; b.onclick = () => { audioInit(); menuTap(); piaStart({ id: q.id, name: q.name, bot: !!q.bot }); }; P.append(b); }
+  const peers = rqHere().slice(0, 5); for (const q of peers) { const b = el('button', 'cbtn wide', q.name.toUpperCase() + ' EINLADEN'); b.style.marginTop = '8px'; b.onclick = () => { audioInit(); menuTap(); piaInvite(q, PIA.pick); }; P.append(b); }
   const b = el('button', 'cbtn wide ghost2', 'MIT COMPUTER-PARTNER'); b.style.marginTop = '8px'; b.onclick = () => { audioInit(); menuTap(); piaStart({ id: 'cpu', name: 'Computer', bot: true }); }; P.append(b, el('p', 'cp-note', 'Probe-Gäste und der Computer-Partner nehmen die rechten vier Tasten.'));
 }
-netOn('p:start', (d, q) => { if (!d || APP.state !== 'CRIB' || cribBusy('PIA') || (PIA.on && !PIA.over)) { netEmit('p:bye', { g: d && d.g }, q.id); return; } piaOpen({ gid: String(d.g).slice(0, 9), song: clamp(d.song | 0, 0, PIA_SONGS.length - 1), auth: false, mate: { id: q.id, name: q.name, bot: false } }); });
+netOn('p:start', (d, q) => { if (!d || !rqExpect('piano', q.id) || APP.state !== 'CRIB' || cribBusy('PIA') || (PIA.on && !PIA.over)) { netEmit('p:bye', { g: d && d.g }, q.id); return; } piaOpen({ gid: String(d.g).slice(0, 9), song: clamp(d.song | 0, 0, PIA_SONGS.length - 1), auth: false, mate: { id: q.id, name: q.name, bot: false } }); });
 netOn('p:take', (d, q) => { if (PIA.on && d && d.g === PIA.gid && PIA.mate && q.id === PIA.mate.id) piaTake(d.i | 0, 2); });
 netOn('p:state', (d, q) => { if (!PIA.on || PIA.auth || !d || d.g !== PIA.gid || q.id !== PIA.mate.id) return; PIA.lives = clamp(d.lives | 0, 0, 3); PIA.score = clamp(d.score | 0, 0, 99999); piaHud(); if (d.over && !PIA.over) piaEnd(d.over === 'win' ? 'win' : 'lose'); });
 netOn('p:bye', (d, q) => { if (PIA.on && !PIA.over && PIA.mate && q.id === PIA.mate.id && d && d.g === PIA.gid) piaEnd('bye'); });
@@ -7590,6 +7617,7 @@ function mmClean(o) {
 }
 
 /* ---------- Ablauf beim Gastgeber ---------- */
+const mmInvite = stake => rqPick({ game: 'maumau', label: 'Mau Mau', stake, start: () => mmStart(stake) });
 function mmStart(stake) {
   if (save.coins < stake) return; const L = tblPlayers(7);
   if (L.length < 2) { const pool = mmShuffle(CHARS.filter(c => c.id !== save.char)); for (let i = 0; i < 2; i++) L.push({ id: 'crew' + i, name: pool[i].name, ctrl: 'ai', char: pool[i].id }); } /* allein am Tisch setzen sich zwei aus der Crew dazu */
@@ -7617,8 +7645,8 @@ function mmSettle(V) {
   if (!V || !V.over || MAU.paidG === V.gid) return; MAU.paidG = V.gid; const w = V.players[V.winner], pot = V.stake * V.players.length, mine = !!w && w.id === save.uid, net = (mine ? pot : 0) - V.stake;
   if (mine) { save.coins += pot; save.rep = (save.rep | 0) + 3; } gstat('maumau', 1, net); persist(); hubRefresh(); MAU.res = { name: w ? w.name : '?', pot, mine, net }; (mine ? sfx.win : sfx.deny)();
 }
-function mmRemote(d) {
-  const V = mmClean(d.pub); if (!V || V.gid === TBL.leftG || !V.players.some(p => p.id === save.uid)) return; const fresh = !TBL.on || TBL.game !== 'maumau' || !MAU.V || MAU.V.gid !== V.gid;
+function mmRemote(d, q) {
+  const V = mmClean(d.pub); if (!V || V.gid === TBL.leftG || V.players[0].id !== q.id || !V.players.some(p => p.id === save.uid)) return; const fresh = !TBL.on || TBL.game !== 'maumau' || !MAU.V || MAU.V.gid !== V.gid; if (fresh && !rqExpect('maumau', q.id)) return;
   if (fresh && (APP.state !== 'CRIB' || cribBusy('TBL') || (TBL.on && TBL.game !== 'maumau'))) return; /* gerade woanders beschäftigt: der Bot vertritt mich */
   TBL.on = true; TBL.remote = true; TBL.game = 'maumau'; TBL.S = V; TBL.k = String(d.k); MAU.V = V;
   if (fresh) { save.coins -= Math.min(save.coins, V.stake); persist(); hubRefresh(); mmShow(); }
@@ -7695,7 +7723,7 @@ function mmRender() {
   db.hidden = V.over || (mine && V.drew); db.disabled = !mine; db.textContent = V.draw2 > 0 ? 'ZIEH ' + V.draw2 : 'ZIEHEN'; db.classList.toggle('hot', mine && !can); pb.hidden = !(mine && V.drew); $('mmDeck').classList.toggle('can', mine && !V.drew);
   // Ende
   const E = $('mmEnd'); if (V.over) { if (E.hidden) { const R = MAU.res || { name: V.players[V.winner] ? V.players[V.winner].name : '?', pot: V.stake * N, mine: false, net: -V.stake }; E.textContent = ''; E.hidden = false; E.append(el('h3', '', R.mine ? 'MAU MAU! DU GEWINNST' : R.name.toUpperCase() + ' GEWINNT'), el('p', 'im-sub', 'Topf ' + R.pot + ' · ' + N + ' Spieler'), el('p', 'im-pay' + (R.mine ? ' win' : ''), R.mine ? '+' + R.net + ' Geld · +3 Ansehen' : R.net + ' Geld'));
-      const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NOCHMAL · ' + V.stake), done = el('button', 'cbtn wide ghost2', 'FERTIG'); again.disabled = TBL.remote || save.coins < V.stake; if (TBL.remote) again.textContent = 'Gastgeber startet neu'; again.onclick = () => { audioInit(); sfx.buy(); mmStart(V.stake); }; done.onclick = () => { sfx.click(); mmQuit(); }; bt.append(again, done); E.append(bt); } }
+      const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NOCHMAL · ' + V.stake), done = el('button', 'cbtn wide ghost2', 'FERTIG'); again.disabled = TBL.remote || save.coins < V.stake; if (TBL.remote) again.textContent = 'Gastgeber startet neu'; again.onclick = () => { audioInit(); sfx.buy(); const v = V.stake; mmQuit(); mmInvite(v); }; done.onclick = () => { sfx.click(); mmQuit(); }; bt.append(again, done); E.append(bt); } }
   else E.hidden = true;
   if (isNew) mmAnim(V, me); MAU.seen = V.seq; MAU.seenG = V.gid;
 }
@@ -7747,8 +7775,8 @@ function qzPick() {
 }
 
 /* ---------- Ablauf beim Gastgeber ---------- */
+const qzInvite = () => rqPick({ game: 'quiz', label: 'Quiz-Battle', start: () => qzStart() });
 function qzStart() {
-  if (NET.on && !NET.host) { sfx.deny(); cribSay('Diese Runde startet der Gastgeber'); return; }
   const L = tblPlayers(7); if (L.length < 2) { const pool = mmShuffle(CHARS.filter(c => c.id !== save.char)); for (let i = 0; i < 3; i++) L.push({ id: 'crew' + i, name: pool[i].name, ctrl: 'bot', char: pool[i].id }); } /* allein: drei aus der Crew raten mit */
   const S = { g: Math.random().toString(36).slice(2, 8), r: -1, n: QZ_ROUNDS, ph: 'cat', t: 0, askT: 0, qs: qzPick(), q: null, opts: [], right: -1, seq: 0,
     players: L.map(p => { const q = NET.peers.get(p.id); return { id: p.id, name: p.name, ctrl: p.ctrl === 'local' ? 'local' : p.ctrl === 'bot' || (q && q.bot) ? 'bot' : 'net', char: p.char || '', sc: 0, add: 0, pick: -1, el: 0, done: false, gone: false, skill: rand(.36, .72) }; }) };
@@ -7822,10 +7850,10 @@ function qzShow() { if (CRIB.panel !== 'quiz') cribClose(); CRIB.panel = 'quiz';
 function qzHide() { if (!QZ.on) return; QZ.on = false; QZ.auth = false; QZ.S = null; QZ.V = null; QZ.conf++; show('quizUi', false); musicMix(5200, 1, 0); if (CRIB.panel === 'quiz') cribClose(); }
 function qzQuit() { const V = QZ.V; if (QZ.on && V) { if (QZ.auth) netEmit('q:state', { g: V.g, ph: 'off' }); else { QZ.leftG = V.g; netEmit('q:bye', { g: V.g }); } } qzHide(); }
 netOn('q:state', (d, q) => {
-  if (NET.host || !d || !q) return; if (QZ.on && QZ.V && QZ.V.g === d.g && QZ.V.players[0].id !== q.id) return; if (d.ph !== 'off' && !(Array.isArray(d.players) && d.players[0] && d.players[0].id === q.id)) return; /* nur der Gastgeber des Quiz darf den Stand setzen */
+  if ((QZ.on && QZ.auth) || !d || !q) return; if (QZ.on && QZ.V && QZ.V.g === d.g && QZ.V.players[0].id !== q.id) return; if (d.ph !== 'off' && !(Array.isArray(d.players) && d.players[0] && d.players[0].id === q.id)) return; /* nur der Gastgeber des Quiz darf den Stand setzen */
   if (d.ph === 'off') { if (QZ.on && !QZ.auth && QZ.V && QZ.V.g === d.g) { if (QZ.V.ph !== 'end') cribSay('Der Gastgeber hat das Quiz beendet'); qzHide(); } return; }
   const V = qzClean(d); if (!V || V.g === QZ.leftG || !V.players.some(p => p.id === save.uid)) return; const fresh = !QZ.on || !QZ.V || QZ.V.g !== V.g;
-  if (fresh && (V.ph === 'end' || APP.state !== 'CRIB' || cribBusy('QZ'))) return; /* gerade woanders beschäftigt: ich bleibe mit 0 Punkten stehen */
+  if (fresh && (V.ph === 'end' || !rqExpect('quiz', q.id) || APP.state !== 'CRIB' || cribBusy('QZ'))) return; /* gerade woanders beschäftigt: ich bleibe mit 0 Punkten stehen */
   if (!fresh && V.seq <= QZ.V.seq) return; /* veralteter Stand */
   if (fresh) { QZ.auth = false; QZ.S = null; QZ.V = null; qzShow(); } qzTake(V);
 });
@@ -7878,7 +7906,7 @@ function qzRender() {
     for (const k of show) { const i = top[k], p = V.players[i], st = el('div', 'qz-step p' + (k + 1)); if (k === 0) st.append(el('i', 'qz-crown', '👑')); const av = qzHead(p, i); av.style.animationDelay = (.5 - k * .15 + .3) + 's'; const blk = el('div', 'blk', '' + (k + 1)); st.append(av, el('b', '', i === me ? 'Du' : p.name), el('em', '', '' + p.sc), blk); pod.append(st); } E.append(pod);
     if (ord.length > 3) { const rest = el('div', 'qz-rest'); ord.slice(3).forEach((i, k) => { const p = V.players[i], l = el('p', i === me ? 'me' : ''); l.append(el('span', '', (k + 4) + '.'), el('b', '', i === me ? 'Du' : p.name), el('span', '', '' + p.sc)); rest.append(l); }); E.append(rest); }
     const R = QZ.res; if (R) E.append(el('p', 'qz-pay', 'Platz ' + (R.place + 1) + ' · +' + R.coins + ' Geld' + (R.rep ? ' · +' + R.rep + ' Ansehen' : '')));
-    const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NOCHMAL'), done = el('button', 'cbtn wide ghost2', 'FERTIG'); if (!QZ.auth) { again.disabled = true; again.textContent = 'Gastgeber startet neu'; } again.onclick = () => { audioInit(); sfx.buy(); qzStart(); }; done.onclick = () => { sfx.click(); qzQuit(); }; bt.append(again, done); E.append(bt); IN.append(E);
+    const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NOCHMAL'), done = el('button', 'cbtn wide ghost2', 'FERTIG'); if (!QZ.auth) { again.disabled = true; again.textContent = 'Gastgeber startet neu'; } again.onclick = () => { audioInit(); sfx.buy(); qzQuit(); qzInvite(); }; done.onclick = () => { sfx.click(); qzQuit(); }; bt.append(again, done); E.append(bt); IN.append(E);
     qzFanfare(); qzConfetti(); return;
   }
 }
@@ -7886,7 +7914,7 @@ function qzPanel(P) {
   const L = tblPlayers(7), solo = L.length < 2; P.append(el('p', 'cp-note first', 'Zehn Fragen aus acht Kategorien, von kurios bis knifflig. Alle tippen gleichzeitig und haben zwölf Sekunden. Richtig gibt 400 Punkte, dazu bis zu 600 für Tempo.'));
   const who = el('div', 'im-who'); for (const p of L) who.append(el('span', '', p.name)); if (solo) for (let i = 0; i < 3; i++) who.append(el('span', 'bot', 'Crew')); P.append(who, el('p', 'cp-note', 'Nach jeder Frage seht ihr, wer was getippt hat, und die Rangliste. Platz 1 bekommt 120 Geld und 4 Ansehen, Platz 2 bekommt 70, Platz 3 bekommt 40.'));
   const seen = qzSeen().split('1').length - 1, n = qzPool().length; P.append(el('p', 'cp-note', n + ' Fragen im Topf, ' + (n - seen) + ' davon hast du noch nicht gesehen.'));
-  const b = el('button', 'cbtn wide start', NET.on && !NET.host ? 'DER GASTGEBER STARTET' : 'QUIZ STARTEN'); b.disabled = NET.on && !NET.host; b.onclick = () => { audioInit(); menuTap(); qzStart(); }; P.append(b);
+  const b = el('button', 'cbtn wide start', rqHere().length ? 'MITSPIELER EINLADEN' : 'QUIZ STARTEN'); b.onclick = () => { audioInit(); menuTap(); qzInvite(); }; P.append(b);
 }
 /* =====================================================================================================
    VIER GEWINNT (c4.js): Brett 7 mal 6, zwei Spieler, gespielt wird auf zwei Gewinnsätze. Der Verlierer eines Satzes fängt den nächsten an.
@@ -7965,7 +7993,7 @@ function c4Quit() { const V = C4.V; if (C4.on && V) { if (C4.auth) { const m = C
 netOn('c4:state', (d, q) => {
   if (!d || !q) return; if (d.off) { if (C4.on && !C4.auth && C4.V && C4.V.g === d.g && C4.V.players[0].id === q.id) { if (C4.V.over !== 'match') cribSay(q.name + ' hat die Partie beendet'); c4Hide(); } return; }
   const V = c4Clean(d); if (!V || V.g === C4.leftG || V.players[0].id !== q.id || V.players[1].id !== save.uid) return; const fresh = !C4.on || !C4.V || C4.V.g !== V.g;
-  if (fresh && (APP.state !== 'CRIB' || cribBusy('C4'))) { netEmit('c4:bye', { g: V.g }, q.id); return; } if (!fresh && V.seq <= C4.V.seq) return;
+  if (fresh && (!rqExpect('c4', q.id) || APP.state !== 'CRIB' || cribBusy('C4'))) { netEmit('c4:bye', { g: V.g }, q.id); return; } if (!fresh && V.seq <= C4.V.seq) return;
   if (fresh) { C4.auth = false; C4.S = null; C4.V = null; c4Show(); cribSay(q.name + ' fordert dich zu Vier gewinnt'); } c4Take(V);
 });
 netOn('c4:move', (d, q) => { const S = C4.S; if (!C4.auth || !S || !d || d.g !== S.g || (d.seq | 0) !== S.seq || S.players[1].id !== q.id || S.players[1].ctrl !== 'net') return; c4Drop(2, d.c | 0); });
@@ -7984,7 +8012,7 @@ function c4Render() {
   if (isNew && V.last >= 0 && V.board[V.last]) { const n = Math.floor(V.last / C4_W) + 1; setTimeout(() => { tone(150 - n * 6, .09, 'sine', .2, 70); noise(.04, .1, 900); }, 60 + n * 55); }
   c4Pre(mine ? C4.pre : -1);
   const E = $('c4End'); if (V.over === 'match') { if (E.hidden) { const R = C4.res || { won: false, coins: 0, rep: 0 }, w = V.sets[0] >= 2 ? 0 : 1; E.textContent = ''; E.hidden = false; E.append(el('h3', '', w === me ? 'DU GEWINNST!' : V.players[w].name.toUpperCase() + ' GEWINNT'), el('p', 'im-sub', 'Sätze ' + V.sets[me] + ' : ' + V.sets[1 - me] + (V.ai ? ' · Computer ' + C4_LVL[V.lvl] : '')), el('p', 'im-pay' + (R.won ? ' win' : ''), '+' + R.coins + ' Geld' + (R.rep ? ' · +' + R.rep + ' Ansehen' : '')));
-      const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NOCHMAL'), done = el('button', 'cbtn wide ghost2', 'FERTIG'); if (!C4.auth) { again.disabled = true; again.textContent = 'Gegner startet neu'; } again.onclick = () => { audioInit(); sfx.buy(); const S = C4.S, m = S.players[1]; c4Start(m.id === 'cpu' ? null : { id: m.id, name: m.name, bot: m.ctrl === 'ai' }, S.lvl); }; done.onclick = () => { sfx.click(); c4Quit(); }; bt.append(again, done); E.append(bt); } }
+      const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NOCHMAL'), done = el('button', 'cbtn wide ghost2', 'FERTIG'); if (!C4.auth) { again.disabled = true; again.textContent = 'Gegner startet neu'; } again.onclick = () => { audioInit(); sfx.buy(); const S = C4.S, m = S.players[1]; if (m.ctrl === 'net' && NET.peers.has(m.id)) c4Invite(NET.peers.get(m.id)); else c4Start(m.id === 'cpu' ? null : { id: m.id, name: m.name, bot: true }, S.lvl); }; done.onclick = () => { sfx.click(); c4Quit(); }; bt.append(again, done); E.append(bt); } }
   else E.hidden = true;
   C4.seen = V.seq; C4.seenG = V.g + ':' + V.setN;
 }
@@ -7999,14 +8027,15 @@ function c4Init() {
   W.addEventListener('pointercancel', () => { C4.hold = false; C4.pre = -1; c4Pre(-1); }); W.addEventListener('pointerleave', () => { if (!C4.hold) { C4.pre = -1; c4Pre(-1); } });
   $('c4Leave').onclick = () => { sfx.click(); c4Quit(); };
 }
+const c4Invite = q => rqAsk({ game: 'c4', label: 'Vier gewinnt', who: [q], start: L => c4Start({ id: L[0].id, name: L[0].name, bot: !!L[0].bot }, 1), solo: () => c4Start(null, 1) });
 function c4Panel(P) {
   P.append(el('p', 'cp-note first', 'Abwechselnd einen Stein in eine Spalte werfen. Wer zuerst vier in einer Reihe hat, waagerecht, senkrecht oder schräg, gewinnt den Satz. Gespielt wird auf zwei Gewinnsätze.'));
-  const peers = [...NET.peers.values()].slice(0, 6); if (peers.length) P.append(el('h3', 'wr-h', 'Gegen einen Freund'));
-  for (const q of peers) { const b = el('button', 'cbtn wide', 'GEGEN ' + q.name.toUpperCase()); b.style.marginTop = '8px'; b.onclick = () => { audioInit(); menuTap(); c4Start({ id: q.id, name: q.name, bot: !!q.bot }, 1); }; P.append(b); }
+  const peers = rqHere().slice(0, 6); if (peers.length) P.append(el('h3', 'wr-h', 'Gegen einen Freund'));
+  for (const q of peers) { const b = el('button', 'cbtn wide', q.name.toUpperCase() + ' EINLADEN'); b.style.marginTop = '8px'; b.onclick = () => { audioInit(); menuTap(); c4Invite(q); }; P.append(b); }
   P.append(el('h3', 'wr-h', 'Gegen den Computer')); const bt = el('div', 'games three'); C4_LVL.forEach((n, i) => { const b = el('button', 'cbtn wide ghost2', n.toUpperCase()); b.onclick = () => { audioInit(); menuTap(); c4Start(null, i); }; bt.append(b); }); P.append(bt, el('p', 'cp-note', 'Sieg gegen einen Freund: 80 Geld und 3 Ansehen. Gegen den Computer je nach Stufe 25, 50 oder 90.'));
 }
 // läuft gerade irgendein Spiel in der Crib? Dann werden neue Einladungen abgelehnt, statt etwas zu überdecken.
-function cribBusy(skip) { return PK.on || IMP.on || (PIA.on && !PIA.over && skip !== 'PIA') || (TBL.on && skip !== 'TBL') || (QZ.on && skip !== 'QZ') || (C4.on && skip !== 'C4') || (LG.on && skip !== 'LG') || (TW.on && skip !== 'TW'); }
+function cribBusy(skip) { return PK.on || IMP.on || (PIA.on && !PIA.over && skip !== 'PIA') || (TBL.on && skip !== 'TBL') || (QZ.on && skip !== 'QZ') || (C4.on && skip !== 'C4') || (LG.on && skip !== 'LG') || (TW.on && skip !== 'TW') || !!RQ.cur; }
 /* =====================================================================================================
    MÜHLE (muehle.js): klassische Regeln, zwei Spieler, geleitet vom Dealer-Bot wie Kniffel und Mau Mau.
    Themen: t:state (Bot → Gegner, das ganze Brett), t:act (Spieler → Bot: put, move, take), t:bye (ich stehe auf).
@@ -8109,8 +8138,8 @@ function muSettle(V) {
   if (!V.over || MU.paidG === V.gid) return; MU.paidG = V.gid; const me = V.players.findIndex(p => p.id === save.uid), draw = V.winner < 0, mine = V.winner === me, pot = V.stake * 2, net = draw ? 0 : mine ? V.stake : -V.stake;
   if (draw) save.coins += V.stake; else if (mine) { save.coins += pot; save.rep = (save.rep | 0) + 3; } gstat('muehle', 1, net); persist(); hubRefresh(); MU.res = { draw, mine, pot, net }; (mine ? sfx.win : draw ? sfx.click : sfx.deny)();
 }
-function muRemote(d) {
-  const V = muClean(d.pub); if (!V || V.gid === TBL.leftG || V.players[1].id !== save.uid) return; const fresh = !TBL.on || TBL.game !== 'muehle' || !MU.V || MU.V.gid !== V.gid;
+function muRemote(d, q) {
+  const V = muClean(d.pub); if (!V || V.gid === TBL.leftG || V.players[0].id !== q.id || V.players[1].id !== save.uid) return; const fresh = !TBL.on || TBL.game !== 'muehle' || !MU.V || MU.V.gid !== V.gid; if (fresh && !rqExpect('muehle', q.id)) return;
   if (fresh && (APP.state !== 'CRIB' || cribBusy('TBL') || (TBL.on && !(TBL.game === 'muehle' && TBL.remote)))) return; /* gerade woanders beschäftigt: der Bot vertritt mich */ if (!fresh && V.seq < MU.V.seq) return;
   TBL.on = true; TBL.remote = true; TBL.game = 'muehle'; TBL.S = V; TBL.k = String(d.k);
   if (fresh) { save.coins -= Math.min(save.coins, V.stake); persist(); hubRefresh(); muShow(); cribSay(V.players[0].name + ' fordert dich zu Mühle. Einsatz ' + V.stake); } muTake(V);
@@ -8152,7 +8181,7 @@ function muRender() {
   const E = $('muEnd'); if (V.over) { if (E.hidden) { const R = MU.res || { draw: false, mine: false, pot: 0, net: 0 }, loser = V.winner < 0 ? null : V.players[1 - V.winner], lm = loser && loser.id === save.uid; E.textContent = ''; E.hidden = false;
       E.append(el('h3', '', R.draw ? 'UNENTSCHIEDEN' : R.mine ? 'DU GEWINNST!' : V.players[V.winner].name.toUpperCase() + ' GEWINNT'), el('p', 'im-sub', V.why === 'draw' ? MU_QUIET + ' Züge ohne Mühle. Jeder bekommt seinen Einsatz zurück.' : V.why === 'two' ? (lm ? 'Du hast' : loser.name + ' hat') + ' nur noch zwei Steine.' : (lm ? 'Du kannst' : loser.name + ' kann') + ' keinen Stein mehr bewegen.'), el('p', 'im-pay' + (R.mine ? ' win' : ''), R.draw ? 'Einsatz zurück' : R.mine ? '+' + R.pot + ' Geld · +3 Ansehen' : 'Einsatz weg: ' + V.stake));
       const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NOCHMAL'), done = el('button', 'cbtn wide ghost2', 'AUFSTEHEN'); if (TBL.remote) { again.disabled = true; again.textContent = 'Gastgeber startet neu'; } else if (save.coins < V.stake) again.disabled = true;
-      again.onclick = () => { audioInit(); sfx.buy(); const m = MU.mate && NET.peers.has(MU.mate.id) ? MU.mate : null; TBL.on = false; TBL.game = ''; TBL.S = null; muStart(V.stake, m); }; done.onclick = () => { sfx.click(); muQuit(); }; bt.append(again, done); E.append(bt); } } else E.hidden = true;
+      again.onclick = () => { audioInit(); sfx.buy(); const m = MU.mate && NET.peers.has(MU.mate.id) ? NET.peers.get(MU.mate.id) : null; if (m) muInvite(m, V.stake); else { TBL.on = false; TBL.game = ''; TBL.S = null; muStart(V.stake, null); } }; done.onclick = () => { sfx.click(); muQuit(); }; bt.append(again, done); E.append(bt); } } else E.hidden = true;
   MU.seenK = key; MU.shown = { gid: V.gid };
 }
 function muTap(i) {
@@ -8169,10 +8198,11 @@ function muInit() {
   $('muLeave').onclick = () => { sfx.click(); muQuit(); }; $('muHelp').onclick = () => { sfx.click(); $('muRules').hidden = false; }; $('muRulesOk').onclick = () => { sfx.click(); $('muRules').hidden = true; };
 }
 // Gegnerwahl im Crib-Fenster: jeder, der gerade da ist, oder der Computer
-function muOpen(stake) { MU.stake = stake; if (!NET.peers.size) { muStart(stake, null); return; } cribPanel('muehle'); }
+const muInvite = (q, stake) => rqAsk({ game: 'muehle', label: 'Mühle', stake, who: [q], start: L => muStart(stake, { id: L[0].id, name: L[0].name }), solo: () => muStart(stake, null) });
+function muOpen(stake) { MU.stake = stake; if (!rqHere().length) { muStart(stake, null); return; } cribPanel('muehle'); }
 function muPanel(P) {
   P.append(el('p', 'cp-note first', 'Einsatz ' + MU.stake + ' pro Spieler, der Sieger bekommt beide. Gegen wen spielst du?'));
-  for (const q of [...NET.peers.values()].slice(0, 6)) { const b = el('button', 'cbtn wide', 'GEGEN ' + q.name.toUpperCase()); b.style.marginTop = '8px'; b.onclick = () => { audioInit(); sfx.buy(); muStart(MU.stake, { id: q.id, name: q.name }); }; P.append(b); }
+  for (const q of rqHere().slice(0, 6)) { const b = el('button', 'cbtn wide', q.name.toUpperCase() + ' EINLADEN'); b.style.marginTop = '8px'; b.onclick = () => { audioInit(); menuTap(); muInvite(q, MU.stake); }; P.append(b); }
   const c = el('button', 'cbtn wide ghost2', 'GEGEN DEN COMPUTER'); c.style.marginTop = '8px'; c.onclick = () => { audioInit(); sfx.buy(); muStart(MU.stake, null); }; P.append(c);
 }
 /* Begriffe für „Lügner“: je Kategorie Begriff|Hinweis. Der Hinweis ist das Einzige, was der Lügner sieht: grob genug, dass er den Begriff nicht kennt, nah genug, dass er mitreden kann. */
@@ -8214,10 +8244,11 @@ async function lgSeal(jwk, obj) { const key = await lgShared(jwk), iv = crypto.g
 async function lgUnseal(d) { const key = await lgShared(d.hk), pt = await lgSubtle().decrypt({ name: 'AES-GCM', iv: lgU64(d.iv) }, key, lgU64(d.ct)); return JSON.parse(new TextDecoder().decode(pt)); }
 
 /* ---------- Ablauf beim Gastgeber ---------- */
-const lgReal = () => [...NET.peers.values()].filter(q => !q.bot);
+const lgReal = () => [...NET.peers.values()].filter(q => !q.bot && !q.away && (!TBL.only || TBL.only.has(q.id)));
+const lgInvite = () => rqPick({ game: 'luegner', label: 'Lügner', who: rqHere().filter(q => !q.bot), min: 2, start: () => lgStart() });
 function lgStart() {
-  if (NET.on && !NET.host) { sfx.deny(); cribSay('Die Runde startet der Gastgeber'); return; } if (lgReal().length < 2) { sfx.deny(); cribSay('Für Lügner braucht ihr mindestens drei Leute in der Crib'); return; }
-  const r = LG.S && LG.S.mode === 'net' ? LG.S.r : 0; LG.S = { g: Math.random().toString(36).slice(2, 8), r, mode: 'net', ph: 'wait', t: TEST ? .5 : 1.8, keys: {}, players: [], left: LG_T, liar: -1 }; LG.auth = true; LG.V = null; LG.card = null; lgShow(); netEmit('l:hi', { g: LG.S.g }); lgKeys(); LG.dirty = true;
+  if (lgReal().length < 2) { sfx.deny(); cribSay('Für Lügner braucht ihr mindestens drei Leute in der Crib'); return; }
+  const r = LG.S && LG.S.mode === 'net' ? LG.S.r : 0; LG.S = { g: Math.random().toString(36).slice(2, 8), r, mode: 'net', ph: 'wait', t: TEST ? .5 : 1.8, keys: {}, allow: lgReal().map(q => q.id), players: [], left: LG_T, liar: -1 }; LG.auth = true; LG.V = null; LG.card = null; lgShow(); netEmit('l:hi', { g: LG.S.g }); lgKeys(); LG.dirty = true;
 }
 function lgCardFor(S, i) { const liar = i === S.liar; return { g: S.g, r: S.r, liar, text: liar ? S.hint : S.word, cat: liar ? '' : S.cat }; }
 function lgDeal() {
@@ -8249,7 +8280,7 @@ function lgPassNext() { const S = LG.S; if (!S || S.mode !== 'pass' || S.ph !== 
 function lgTick(dt) {
   if (!LG.on) return; const S = LG.S, V = LG.V;
   if (LG.auth && S) {
-    if (S.ph === 'wait') { if ((S.t -= dt) <= 0 || Object.keys(S.keys).length >= Math.min(6, lgReal().length)) lgDeal(); }
+    if (S.ph === 'wait') { if ((S.t -= dt) <= 0 || Object.keys(S.keys).length >= Math.min(6, S.allow.length)) lgDeal(); }
     else if (S.ph === 'play') { S.left = Math.max(0, S.left - dt); if (S.left <= 0) lgEnd('time'); else if (S.mode === 'net' && (LG.syncT -= dt) <= 0) { LG.syncT = 3; netEmit('l:state', lgPub()); } } /* alle drei Sekunden die Zeit nachreichen, damit die Uhren gleich laufen */
   }
   if (V && V.ph === 'play') { LG.left = Math.max(0, LG.left - dt); const s = Math.ceil(LG.left); if (s !== LG.sec) { LG.sec = s; lgClock(); if (s <= 10 && s > 0) tone(s <= 3 ? 990 : 660, .06, 'square', .05); } }
@@ -8264,14 +8295,14 @@ function lgGone(q) {
   if (!S || S.mode !== 'net') return; if (S.ph === 'wait') { delete S.keys[q.id]; return; } const i = S.players.findIndex(p => p.id === q.id); if (i < 0 || S.ph === 'end') return;
   if (i === S.liar || S.players.length <= 3) { lgEnd('left'); return; } S.players.splice(i, 1); if (S.liar > i) S.liar--; lgPush();
 }
-netOn('l:hi', (d, q) => { if (!d || !q || q.bot || NET.host || (NET.hostInfo && NET.hostInfo.uid && NET.hostInfo.uid !== q.id)) return; if (APP.state !== 'CRIB' || cribBusy('LG') || (LG.on && LG.auth)) return; LG.hostId = q.id; const g = String(d.g).slice(0, 8); lgKeys().then(kp => netEmit('l:key', { g, k: kp ? kp.pub : null }, q.id)); });
-netOn('l:key', (d, q) => { const S = LG.S; if (!LG.auth || !S || S.mode !== 'net' || S.ph !== 'wait' || !d || d.g !== S.g || !q || q.bot) return; S.keys[q.id] = d.k && typeof d.k === 'object' ? d.k : null; });
+netOn('l:hi', (d, q) => { if (!d || !q || q.bot || !rqExpect('luegner', q.id) || APP.state !== 'CRIB' || cribBusy('LG') || (LG.on && LG.auth)) return; LG.hostId = q.id; const g = String(d.g).slice(0, 8); lgKeys().then(kp => netEmit('l:key', { g, k: kp ? kp.pub : null }, q.id)); });
+netOn('l:key', (d, q) => { const S = LG.S; if (!LG.auth || !S || S.mode !== 'net' || S.ph !== 'wait' || !d || d.g !== S.g || !q || q.bot || !S.allow.includes(q.id)) return; S.keys[q.id] = d.k && typeof d.k === 'object' ? d.k : null; });
 netOn('l:deal', (d, q) => {
   if (!d || !q || LG.auth || q.id !== LG.hostId) return; const take = c => { if (!c || typeof c !== 'object') return; LG.card = { g: String(c.g).slice(0, 8), r: c.r | 0, liar: !!c.liar, text: String(c.text || '').slice(0, 40), cat: String(c.cat || '').slice(0, 24) }; LG.sawOnce = false; LG.dirty = true; };
   if (d.plain) take(d.plain); else if (d.ct && d.hk) lgUnseal(d).then(take).catch(() => { cribSay('Deine Karte kam nicht an. Bitte den Gastgeber um eine neue Runde'); });
 });
 netOn('l:state', (d, q) => {
-  if (!d || !q || LG.auth || NET.host || q.id !== LG.hostId) return; if (d.off) { if (LG.on && LG.V && LG.V.g === d.g) { cribSay(q.name + ' hat die Runde beendet'); lgHide(); } return; }
+  if (!d || !q || LG.auth || q.id !== LG.hostId) return; if (d.off) { if (LG.on && LG.V && LG.V.g === d.g) { cribSay(q.name + ' hat die Runde beendet'); lgHide(); } return; }
   const V = lgClean(d); if (!V || V.mode !== 'net' || V.players[0].id !== q.id) return; const inIt = V.players.some(p => p.id === save.uid), same = LG.on && LG.V && LG.V.g === V.g;
   if (!inIt) { if (same) { cribSay('Du bist aus der Runde raus'); lgHide(); } return; } if (!same) { if (APP.state !== 'CRIB' || cribBusy('LG')) return; lgShow(); } lgTake(V);
 });
@@ -8296,7 +8327,7 @@ function lgRender() {
   else if (!LG.auth && V.ph !== 'end') ctl.append(el('p', 'lg-note', 'Pause, Auflösen und neue Runde macht der Gastgeber.'));
   const E = $('lgEnd'); if (V.ph === 'end') { if (E.hidden || E.dataset.k !== V.g + V.r) { E.dataset.k = V.g + V.r; E.textContent = ''; E.hidden = false; const L = V.players.find(p => p.id === V.liar), mine = !pass && L && L.id === save.uid;
       E.append(el('small', 'lg-why', V.why === 'time' ? 'Die Zeit ist um' : V.why === 'left' ? 'Ein Spieler ist gegangen' : 'Aufgelöst'), el('p', 'lg-l1', 'Der Lügner war'), el('h3', '', mine ? 'DU' : L ? L.name.toUpperCase() : '?'), el('p', 'lg-l1', 'Der Begriff'), el('h4', '', V.word), el('p', 'im-sub', V.cat + ' · Hinweis für den Lügner: ' + V.hint));
-      const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NEUE RUNDE'), done = el('button', 'cbtn wide ghost2', 'FERTIG'); if (!LG.auth) { again.disabled = true; again.textContent = 'Gastgeber startet neu'; } again.onclick = () => { audioInit(); sfx.buy(); if (pass) lgPass(V.players.length); else lgStart(); }; done.onclick = () => { sfx.click(); lgQuit(); }; bt.append(again, done); E.append(bt); } } else E.hidden = true;
+      const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NEUE RUNDE'), done = el('button', 'cbtn wide ghost2', 'FERTIG'); if (!LG.auth) { again.disabled = true; again.textContent = 'Gastgeber startet neu'; } again.onclick = () => { audioInit(); sfx.buy(); if (pass) lgPass(V.players.length); else { lgQuit(); lgInvite(); } }; done.onclick = () => { sfx.click(); lgQuit(); }; bt.append(again, done); E.append(bt); } } else E.hidden = true;
 }
 function lgInit() {
   const c = $('lgCard'), up = () => { if (LG.open) lgOpenCard(false); };
@@ -8305,8 +8336,8 @@ function lgInit() {
 }
 function lgPanel(P) {
   P.append(el('p', 'cp-note first', 'Alle bekommen denselben geheimen Begriff. Nur der Lügner nicht: Er sieht bloß einen groben Hinweis und muss mitreden, ohne aufzufliegen. Danach läuft eine Uhr von zehn Minuten.'));
-  const real = lgReal().length, guest = NET.on && !NET.host; P.append(el('h3', 'wr-h', 'Jeder am eigenen Handy'));
-  const b = el('button', 'cbtn wide start', guest ? 'DER GASTGEBER STARTET' : real >= 2 ? 'RUNDE STARTEN · ' + Math.min(7, real + 1) + ' SPIELER' : 'AB DREI LEUTEN IN DER CRIB'); b.disabled = guest || real < 2; b.onclick = () => { audioInit(); menuTap(); lgStart(); }; P.append(b);
+  const real = rqHere().filter(q => !q.bot).length, guest = false; P.append(el('h3', 'wr-h', 'Jeder am eigenen Handy'));
+  const b = el('button', 'cbtn wide start', guest ? 'DER GASTGEBER STARTET' : real >= 2 ? 'MITSPIELER EINLADEN' : 'AB DREI LEUTEN IN DER CRIB'); b.disabled = guest || real < 2; b.onclick = () => { audioInit(); menuTap(); lgInvite(); }; P.append(b);
   if (real < 2 && !guest) P.append(el('p', 'cp-note', invOnline() ? 'Lad noch Freunde über den Brief an der Tür ein. Probe-Gäste zählen hier nicht, die können nicht reden.' : 'Dafür müssen deine Freunde online in deiner Crib sein. Bis dahin geht es mit einem Handy reihum.'));
   P.append(el('h3', 'wr-h', 'Ein Handy reihum')); const row = el('div', 'lg-step'), minus = el('button', 'cbtn mini', '−'), plus = el('button', 'cbtn mini', '+'), num = el('b', '', LG.n + ' Spieler'); minus.onclick = () => { sfx.click(); LG.n = clamp(LG.n - 1, 3, 7); num.textContent = LG.n + ' Spieler'; }; plus.onclick = () => { sfx.click(); LG.n = clamp(LG.n + 1, 3, 7); num.textContent = LG.n + ' Spieler'; }; row.append(minus, num, plus); P.append(row);
   const go = el('button', 'cbtn wide ghost2', 'KARTEN VERTEILEN'); go.style.marginTop = '8px'; go.onclick = () => { audioInit(); menuTap(); lgPass(LG.n); }; P.append(go);
@@ -8439,7 +8470,7 @@ netOn('join', (a, b) => { const q = b || a; if (q && q.id && !q.bot) netEmit('w:
 netOn('w:state', (d, q) => {
   if (!d || !q || TW.auth) return; if (d.off) { if (TW.on && TW.V && TW.V.g === d.g && TW.V.players[0].id === q.id) { if (TW.V.ph !== 'over') cribSay(q.name + ' hat das Duell beendet'); twHide(); } return; }
   const V = twClean(d); if (!V || V.g === TW.leftG || V.players[0].id !== q.id || V.players[1].id !== save.uid) return; const fresh = !TW.on || !TW.V || TW.V.g !== V.g;
-  if (fresh && (APP.state !== 'CRIB' || cribBusy('TW'))) { netEmit('w:bye', { g: V.g }, q.id); return; } if (!fresh && V.q <= TW.V.q) return;
+  if (fresh && (!rqExpect('turm', q.id) || APP.state !== 'CRIB' || cribBusy('TW'))) { netEmit('w:bye', { g: V.g }, q.id); return; } if (!fresh && V.q <= TW.V.q) return;
   if (fresh) { TW.me = 1; TW.S = null; twShow(); cribSay(q.name + ' fordert dich zum Blockkrieg'); } TW.V = V; twFx(V.F, false);
 });
 netOn('w:play', (d, q) => { const S = TW.S; if (!TW.auth || !S || !d || d.g !== S.g || S.players[1].id !== q.id || S.players[1].ctrl !== 'net') return; twPlay(S, 1, TW_KEYS[d.c | 0], +d.x, +d.y); });
@@ -8522,7 +8553,7 @@ function twHud(V) {
   const sel = TW.sel >= 0 ? TW_CARDS[V.hand[TW.sel]] : null; $('twTip').textContent = V.ph !== 'play' ? '' : sel ? (sel.t === 's' ? sel.n + ': tipp aufs Feld, egal wo. ' : sel.n + ': tipp auf deine Hälfte. ') + sel.tag : 'Karte antippen, dann aufs Feld tippen. Oder die Karte aufs Feld ziehen.';
   const E = $('twEnd'); if (V.ph === 'over' && !TW.endShown) { TW.endShown = true; TW.sel = -1; const R = TW.res || { draw: false, won: false, coins: 0, rep: 0 }; E.textContent = ''; E.hidden = false;
     E.append(el('h3', '', R.draw ? 'UNENTSCHIEDEN' : R.won ? 'DU GEWINNST!' : V.players[1 - me].name.toUpperCase() + ' GEWINNT'), el('p', 'tw-stars', '★'.repeat(V.sc[me]) + '☆'.repeat(3 - V.sc[me]) + '  :  ' + '★'.repeat(V.sc[1 - me]) + '☆'.repeat(3 - V.sc[1 - me])), el('p', 'im-sub', V.sc[me] === 3 || V.sc[1 - me] === 3 ? 'Das Hauptquartier ist gefallen.' : R.draw ? 'Gleich viele Läden, gleich viel Substanz.' : V.sc[0] === V.sc[1] ? 'Gleich viele Läden. Entschieden hat, wer mehr Substanz übrig hatte.' : 'Mehr Läden zerlegt.'), el('p', 'im-pay' + (R.won ? ' win' : ''), '+' + R.coins + ' Geld' + (R.rep ? ' · +' + R.rep + ' Ansehen' : '')));
-    const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NOCHMAL'), done = el('button', 'cbtn wide ghost2', 'FERTIG'); if (!TW.auth) { again.disabled = true; again.textContent = 'Gegner startet neu'; } again.onclick = () => { audioInit(); sfx.buy(); const m = TW.mate && NET.peers.has(TW.mate.id) ? TW.mate : null; twStart(m); }; done.onclick = () => { sfx.click(); twQuit(); }; bt.append(again, done); E.append(bt); }
+    const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NOCHMAL'), done = el('button', 'cbtn wide ghost2', 'FERTIG'); if (!TW.auth) { again.disabled = true; again.textContent = 'Gegner startet neu'; } again.onclick = () => { audioInit(); sfx.buy(); const m = TW.mate && !TW.mate.bot && NET.peers.has(TW.mate.id) ? NET.peers.get(TW.mate.id) : null; if (m) twInvite(m); else twStart(TW.mate && TW.mate.bot && NET.peers.has(TW.mate.id) ? TW.mate : null); }; done.onclick = () => { sfx.click(); twQuit(); }; bt.append(again, done); E.append(bt); }
 }
 function twInit() {
   const cv = $('twCv'), at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * TW_W, (e.clientY - r.top) / r.height * TW_H, e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom]; };
@@ -8532,11 +8563,12 @@ function twInit() {
   addEventListener('pointerup', e => { const d = TW.drag; TW.drag = null; if (!TW.on || !d || !d.moved) return; const p = at(e); if (p[2]) { TW.sel = d.i; place(e); } }); addEventListener('resize', () => { if (TW.on) twSize(); });
   $('twLeave').onclick = () => { sfx.click(); twQuit(); };
 }
+const twInvite = q => rqAsk({ game: 'turm', label: 'Blockkrieg', who: [q], start: L => twStart({ id: L[0].id, name: L[0].name, bot: !!L[0].bot }), solo: () => twStart(null) });
 function twPanel(P) {
   P.classList.add('tw-panel'); P.append(el('p', 'cp-note first', 'Zwei Gassen, pro Seite zwei Eckläden und ein Hauptquartier. Spiel Karten mit Energie aus und zerleg mehr Läden als dein Gegner. Drei Minuten, bei Gleichstand eine Minute Verlängerung mit doppelter Energie.'));
   const deck = TW.deck || (TW.deck = twDeck()), head = el('h3', 'wr-h', ''), grid = el('div', 'tw-deck'), btns = el('div', ''), upd = () => { head.textContent = 'Dein Deck: ' + deck.length + ' von 8'; [...grid.children].forEach(t => t.classList.toggle('on', deck.includes(t.dataset.k))); [...btns.querySelectorAll('button')].forEach(b => { b.disabled = deck.length !== 8; }); if (deck.length === 8) { save.twdeck = deck.slice(); persist(); netEmit('w:deck', { d: deck }); } };
   for (const key of TW_PICK) { const d = TW_CARDS[key], t = el('button', 'tw-pick'), im = el('img', ''); im.src = twIcon(key); im.alt = ''; t.dataset.k = key; const st = d.t === 's' ? 'Wurf · Schaden ' + d.d : d.t === 'b' ? 'Gebäude · Leben ' + d.hp : (d.cnt ? d.cnt + ' × ' : '') + 'Leben ' + d.hp + ' · Schaden ' + d.d + ' · ' + (d.sp >= 2 ? 'schnell' : d.sp >= 1.3 ? 'normal' : 'langsam') + (d.rg >= 2 ? ' · Reichweite ' + d.rg : ''); t.append(el('u', '', String(d.c)), im, el('b', '', d.n), el('small', '', st), el('span', '', d.tag)); t.onclick = () => { const i = deck.indexOf(key); if (i >= 0) deck.splice(i, 1); else if (deck.length < 8) deck.push(key); else { sfx.deny(); cribSay('Acht Karten sind voll. Tipp erst eine an, die raus soll'); return; } sfx.click(); upd(); }; grid.append(t); }
-  P.append(head, grid); for (const q of [...NET.peers.values()].slice(0, 6)) { const b = el('button', 'cbtn wide', 'GEGEN ' + q.name.toUpperCase()); b.style.marginTop = '8px'; b.onclick = () => { audioInit(); menuTap(); twStart({ id: q.id, name: q.name, bot: !!q.bot }); }; btns.append(b); }
+  P.append(head, grid); for (const q of rqHere().slice(0, 6)) { const b = el('button', 'cbtn wide', q.name.toUpperCase() + ' EINLADEN'); b.style.marginTop = '8px'; b.onclick = () => { audioInit(); menuTap(); twInvite(q); }; btns.append(b); }
   const c = el('button', 'cbtn wide ghost2', 'GEGEN DEN COMPUTER'); c.style.marginTop = '8px'; c.onclick = () => { audioInit(); menuTap(); twStart(null); }; btns.append(c); P.append(btns, el('p', 'cp-note', 'Sieg gegen einen Freund: 100 Geld und 4 Ansehen. Gegen den Computer 60 und 2.')); upd();
 }
 /* =====================================================================================================
@@ -8605,6 +8637,94 @@ function emoPanel(P) {
   P.append(grid, el('p', 'cp-note', 'Gekaufte Emotes bleiben dir für immer.'));
 }
 /* =====================================================================================================
+   EINLADEN (invite.js): Niemand wird ungefragt in ein Spiel gezogen.
+   Wer am Tisch ein Spiel wählt, schickt eine Anfrage. Die Eingeladenen nehmen an oder lehnen ab, alle warten gemeinsam im Warteraum,
+   und erst wenn jeder geantwortet hat, läuft auf allen Geräten derselbe Countdown. Dann startet das Spiel auf dem Gerät des Einladenden.
+   Themen:
+     rq:ask   Einladender → Eingeladener   { id, game, label, stake, n }
+     rq:ans   Eingeladener → Einladender   { id, a }   yes, no oder busy. Zählt nur von Leuten, die wirklich eingeladen wurden.
+     rq:list  Einladender → Beteiligte     der Stand im Warteraum
+     rq:go    Einladender → alle, die dabei sind: Countdown läuft
+     rq:off   Einladender → Beteiligte     abgebrochen oder zu wenige
+   Der Einsatz wird erst beim Start abgezogen: beim Einladenden in der Startfunktion des Spiels, bei den anderen, wenn der erste Spielstand ankommt.
+   ===================================================================================================== */
+const RQ = { cur: null, pass: null, pick: null, dirty: false, shown: '' };
+const RQ_T = 20, rqFast = () => TEST && !window.__RQREAL;
+const rqHere = () => [...NET.peers.values()].filter(q => !q.away);
+// läuft bei mir gerade etwas, das man nicht unterbrechen soll? Beendete Partien mit offener Abrechnung zählen nicht.
+function rqRunning() { return IMP.on || PK.on || (PIA.on && !PIA.over) || (C4.on && C4.V && C4.V.over !== 'match') || (MU.on && MU.V && !MU.V.over) || (TW.on && TW.V && TW.V.ph !== 'over') || (QZ.on && (!QZ.V || QZ.V.ph !== 'end')) || (MAU.on && MAU.V && !MAU.V.over) || (TBL.on && TBL.game === 'kniffel' && TBL.S && !TBL.S.over) || (LG.on && (!LG.V || LG.V.ph !== 'end')); }
+// offene Abrechnungen und Fenster schließen, bevor Einladung oder Warteraum aufgeht
+function rqClearOld() { if (C4.on) c4Quit(); if (MU.on) muQuit(); if (TW.on) twQuit(); if (QZ.on) qzQuit(); if (MAU.on) mmQuit(); if (LG.on) lgQuit(); if (PIA.on) piaOff(true); if (TBL.on && TBL.game === 'kniffel') { if (TBL.remote) { TBL.on = false; TBL.remote = false; TBL.game = ''; TBL.S = null; } else tblOff(); } if (CRIB.panel) cribClose(); }
+// Einladung verschicken. spec: { game, label, stake, who: [Mitspieler], min: so viele müssen mindestens annehmen, start(Liste), solo() }
+function rqAsk(spec) {
+  if (APP.state !== 'CRIB' || RQ.cur || rqRunning()) { sfx.deny(); return false; } const who = (spec.who || []).filter(q => q && NET.peers.has(q.id) && !NET.peers.get(q.id).away).slice(0, 6);
+  if (!who.length) { sfx.deny(); cribSay('Gerade ist niemand da, den du einladen kannst'); return false; } if (spec.stake && save.coins < spec.stake) { sfx.deny(); cribSay('Für diesen Einsatz reicht dein Geld nicht'); return false; }
+  rqClearOld(); const id = Math.random().toString(36).slice(2, 10); RQ.cur = { id, role: 'host', spec, game: spec.game, label: spec.label, stake: spec.stake | 0, hostId: save.uid, hostName: netName(save.nick) || 'Du', ph: 'wait', t: RQ_T + 1.5, list: who.map(q => ({ id: q.id, name: q.name, st: 'wait' })) };
+  for (const q of who) netEmit('rq:ask', { id, game: spec.game, label: spec.label, stake: spec.stake | 0, n: who.length }, q.id); rqShow(); rqPush(); tone(660, .08, 'triangle', .08, 880); return true;
+}
+function rqPush() { const c = RQ.cur; if (!c || c.role !== 'host') return; const msg = { id: c.id, list: c.list.map(e => [e.id, e.name, e.st]) }; for (const e of c.list) if (e.st === 'wait' || e.st === 'yes') netEmit('rq:list', msg, e.id); RQ.dirty = true; }
+function rqOff(why) { const c = RQ.cur; if (!c || c.role !== 'host') return; for (const e of c.list) if (e.st === 'wait' || e.st === 'yes') netEmit('rq:off', { id: c.id, why }, e.id); }
+function rqCancel() { const c = RQ.cur; if (!c) return; if (c.role === 'host') { if (c.ph !== 'fail') rqOff('cancel'); } else netEmit('rq:ans', { id: c.id, a: 'no' }, c.hostId); rqHide(); }
+function rqAnswer(a) { const c = RQ.cur; if (!c || c.role !== 'guest' || c.ph !== 'card') return; netEmit('rq:ans', { id: c.id, a }, c.hostId); if (a === 'yes') { c.ph = 'wait'; c.t = RQ_T + 3; RQ.dirty = true; tone(660, .08, 'triangle', .08, 990); } else rqHide(); }
+function rqShow() { hJoyEnd(); $('joy').hidden = true; CRIB.keys = {}; CRIB.panel = 'rq'; RQ.shown = ''; show('rqUi', true); RQ.dirty = true; }
+function rqHide() { RQ.cur = null; show('rqUi', false); if (CRIB.panel === 'rq') cribClose(); }
+// der erste Spielstand eines neuen Spiels kommt an: Habe ich dafür zugesagt? Sonst wird er verworfen.
+function rqExpect(game, from) {
+  if (rqFast()) { if (RQ.cur) rqHide(); return true; } const c = RQ.cur; if (c && c.role === 'guest' && c.game === game && c.hostId === from && c.ph === 'go') { rqHide(); return true; }
+  const p = RQ.pass; return !!p && p.game === game && p.from === from && Date.now() < p.until;
+}
+function rqStart(c) {
+  const L = c.list.filter(e => e.st === 'yes' && NET.peers.has(e.id) && !NET.peers.get(e.id).away).map(e => NET.peers.get(e.id)), spec = c.spec;
+  if (L.length < (spec.min || 1) || (spec.stake && save.coins < spec.stake)) { rqOff('few'); c.ph = 'fail'; c.why = L.length < (spec.min || 1) ? 'few' : 'coins'; RQ.dirty = true; return; }
+  rqHide(); TBL.only = new Set(L.map(q => q.id)); try { spec.start(L); } finally { TBL.only = null; }
+}
+function rqTick(dt) {
+  const c = RQ.cur; if (!c) return;
+  if (c.role === 'host') {
+    if (c.ph === 'wait') { c.t -= dt; let ch = false; for (const e of c.list) if (e.st === 'wait' && c.t <= 0) { e.st = 'no'; e.late = true; ch = true; } if (ch) rqPush();
+      if (!c.list.some(e => e.st === 'wait')) { const yes = c.list.filter(e => e.st === 'yes'); if (yes.length >= (c.spec.min || 1)) { c.ph = 'go'; c.goT = rqFast() ? .2 : 3; for (const e of yes) netEmit('rq:go', { id: c.id }, e.id); tone(523, .1, 'square', .06); } else { rqOff('few'); c.ph = 'fail'; c.why = 'few'; sfx.deny(); } RQ.dirty = true; } }
+    else if (c.ph === 'go') { const b = Math.ceil(c.goT); c.goT -= dt; if (Math.ceil(c.goT) !== b && c.goT > 0) { tone(523, .1, 'square', .06); RQ.dirty = true; } if (c.goT <= 0) { tone(1046, .18, 'square', .07); rqStart(c); } }
+  } else {
+    if (c.ph === 'card') { c.t -= dt; if (c.t <= 0) { rqAnswer('no'); cribSay('Einladung abgelaufen'); } }
+    else if (c.ph === 'wait') { if ((c.t -= dt) <= 0) { rqHide(); cribSay('Die Runde ist nicht zustande gekommen'); } }
+    else if (c.ph === 'go') { const b = Math.ceil(c.goT); c.goT -= dt; if (Math.ceil(c.goT) !== b && c.goT > 0) { tone(523, .1, 'square', .06); RQ.dirty = true; } if (c.goT <= 0 && !c.armed) { c.armed = true; RQ.pass = { game: c.game, from: c.hostId, until: Date.now() + 15000 }; tone(1046, .18, 'square', .07); RQ.dirty = true; } if (c.goT < -6) { rqHide(); cribSay('Das Spiel ist nicht gestartet'); } }
+  }
+  if (RQ.dirty && RQ.cur) { RQ.dirty = false; rqRender(); }
+}
+netOn('rq:ask', (d, q) => {
+  if (!d || !q) return; const id = String(d.id).slice(0, 10); if (APP.state !== 'CRIB' || RQ.cur || rqRunning() || NET.away) { netEmit('rq:ans', { id, a: 'busy' }, q.id); return; }
+  rqClearOld(); RQ.cur = { id, role: 'guest', game: String(d.game).slice(0, 12), label: String(d.label || 'Spiel').slice(0, 24), stake: clamp(d.stake | 0, 0, 100000), hostId: q.id, hostName: q.name, ph: 'card', t: RQ_T, n: clamp(d.n | 0, 1, 6), list: [] }; rqShow(); tone(784, .1, 'triangle', .1); tone(988, .14, 'triangle', .1, 0, .12);
+  if (rqFast()) rqAnswer(save.coins >= RQ.cur.stake ? 'yes' : 'no');
+});
+netOn('rq:ans', (d, q) => { const c = RQ.cur; if (!c || c.role !== 'host' || !d || d.id !== c.id || !q) return; const e = c.list.find(e => e.id === q.id); if (!e) return; /* nicht eingeladen: verfällt */ const a = d.a === 'yes' ? 'yes' : d.a === 'busy' ? 'busy' : 'no'; if (c.ph === 'wait' && e.st === 'wait') e.st = a; else if (e.st === 'yes' && a === 'no' && (c.ph === 'wait' || c.ph === 'go')) e.st = 'no'; else return; rqPush(); });
+netOn('rq:list', (d, q) => { const c = RQ.cur; if (!c || c.role !== 'guest' || !d || d.id !== c.id || q.id !== c.hostId || !Array.isArray(d.list)) return; c.list = d.list.slice(0, 6).filter(Array.isArray).map(e => ({ id: String(e[0]).slice(0, 24), name: netName(e[1]) || 'Gast', st: ['wait', 'yes', 'no', 'busy'].includes(e[2]) ? e[2] : 'wait' })); RQ.dirty = true; });
+netOn('rq:go', (d, q) => { const c = RQ.cur; if (!c || c.role !== 'guest' || !d || d.id !== c.id || q.id !== c.hostId || c.ph !== 'wait') return; c.ph = 'go'; c.goT = rqFast() ? .2 : 3; tone(523, .1, 'square', .06); RQ.dirty = true; });
+netOn('rq:off', (d, q) => { const c = RQ.cur; if (!c || c.role !== 'guest' || !d || d.id !== c.id || q.id !== c.hostId) return; rqHide(); cribSay(d.why === 'cancel' ? q.name + ' hat die Einladung zurückgezogen' : 'Zu wenige dabei. Die Runde startet nicht'); });
+netOn('leave', q => { const c = RQ.cur; if (!c) return; if (c.role === 'guest') { if (q.id === c.hostId) { rqHide(); cribSay(q.name + ' ist weg. Die Einladung ist hinfällig'); } } else { const e = c.list.find(e => e.id === q.id); if (e && (e.st === 'wait' || e.st === 'yes')) { e.st = 'no'; rqPush(); } } });
+
+/* ---------- Oberfläche ---------- */
+const RQ_ST = { wait: 'wartet …', yes: 'dabei', no: 'abgelehnt', busy: 'beschäftigt' };
+function rqRender() {
+  const c = RQ.cur, B = $('rqBox'); if (!c) return; const key = c.ph + c.list.map(e => e.st).join('') + (c.ph === 'go' ? Math.ceil(c.goT) : ''); if (key === RQ.shown) return; RQ.shown = key; B.textContent = ''; B.className = 'cpanel rq-' + c.ph;
+  const stake = c.stake ? 'Einsatz ' + c.stake + ' Geld. Abgezogen wird erst beim Start.' : 'Ohne Einsatz.', bar = s => { const t = el('div', 'rq-time'), i = el('i', ''); i.style.animationDuration = s + 's'; t.append(i); return t; };
+  if (c.ph === 'card') { const poor = save.coins < c.stake, bt = el('div', 'games two'), yes = el('button', 'cbtn wide', 'ANNEHMEN'), no = el('button', 'cbtn wide ghost2', 'ABLEHNEN'); yes.disabled = poor; yes.onclick = () => { audioInit(); rqAnswer('yes'); }; no.onclick = () => { sfx.click(); rqAnswer('no'); }; bt.append(yes, no);
+    B.append(el('small', 'rq-top', c.hostName + ' lädt dich ein'), el('h3', '', c.label.toUpperCase()), el('p', 'rq-sub', stake + (c.n > 1 ? ' Insgesamt ' + c.n + ' eingeladen.' : '')), bar(Math.max(1, c.t))); if (poor) B.append(el('p', 'rq-warn', 'Dafür hast du zu wenig Geld.')); B.append(bt); return; }
+  if (c.ph === 'go') { const n = Math.ceil(c.goT); B.append(el('small', 'rq-top', c.label), el('b', 'rq-num', n > 0 ? String(n) : 'LOS'), el('p', 'rq-sub', n > 0 ? 'Alle sind drin. Gleich geht es los.' : 'Das Spiel wird aufgebaut …')); return; }
+  const L = el('div', 'rq-list'), row = (name, st, txt) => { const r = el('div', 'rq-row ' + st); r.append(el('b', '', name), el('small', '', txt)); L.append(r); }; row(c.role === 'host' ? 'Du' : c.hostName, 'yes', 'lädt ein'); for (const e of c.list) row(e.id === save.uid ? 'Du' : e.name, e.st, RQ_ST[e.st]);
+  if (c.ph === 'fail') { B.append(el('small', 'rq-top', c.label), el('h3', '', c.why === 'coins' ? 'ZU WENIG GELD' : 'ZU WENIGE DABEI'), el('p', 'rq-sub', c.why === 'coins' ? 'Dein Geld reicht nicht mehr für den Einsatz.' : 'Die Runde startet nicht. Niemand hat etwas bezahlt.'), L); const bt = el('div', 'games two'), ok = el('button', 'cbtn wide ghost2', 'OK'); ok.onclick = () => { sfx.click(); rqHide(); };
+    if (c.spec.solo && c.why !== 'coins') { const solo = el('button', 'cbtn wide', 'GEGEN DEN COMPUTER'); solo.onclick = () => { audioInit(); sfx.buy(); const f = c.spec.solo; rqHide(); TBL.only = new Set(); try { f(); } finally { TBL.only = null; } }; bt.append(solo); } bt.append(ok); B.append(bt); return; }
+  const out = el('button', 'cbtn wide ghost2', c.role === 'host' ? 'ABBRECHEN' : 'DOCH NICHT'); out.onclick = () => { sfx.click(); rqCancel(); };
+  B.append(el('small', 'rq-top', 'Warteraum'), el('h3', '', c.label.toUpperCase()), el('p', 'rq-sub', stake + ' Es geht los, sobald alle geantwortet haben.'), L, out);
+}
+// Auswahl für Gruppenspiele: alle sind angehakt, wer nicht mit soll, wird abgewählt
+function rqPick(spec) { const who = (spec.who || rqHere()).filter(q => !q.away); if (!who.length) { TBL.only = new Set(); try { spec.start([]); } finally { TBL.only = null; } return; } RQ.pick = { spec, who, sel: new Set(who.map(q => q.id)) }; cribPanel('rqpick'); }
+function rqPickPanel(P) {
+  const K = RQ.pick; if (!K) return; const s = K.spec, go = el('button', 'cbtn wide start', ''), upd = () => { go.textContent = K.sel.size ? 'EINLADEN · ' + K.sel.size + (K.sel.size === 1 ? ' PERSON' : ' LEUTE') : 'NIEMAND GEWÄHLT'; go.disabled = K.sel.size < (s.min || 1); };
+  P.append(el('p', 'cp-note first', s.label + (s.stake ? ' · Einsatz ' + s.stake : '') + '. Wen lädst du ein? Abgezogen wird erst beim Start, und nur bei denen, die annehmen.')); const L = el('div', 'rq-list');
+  for (const q of K.who) { const r = el('button', 'rq-row yes pick'), tick = el('small', '', '✓ dabei'); r.append(el('b', '', q.name), tick); r.onclick = () => { sfx.click(); if (K.sel.has(q.id)) K.sel.delete(q.id); else K.sel.add(q.id); const on = K.sel.has(q.id); r.className = 'rq-row pick ' + (on ? 'yes' : 'no'); tick.textContent = on ? '✓ dabei' : 'nicht'; upd(); }; L.append(r); }
+  go.onclick = () => { audioInit(); menuTap(); rqAsk(Object.assign({}, s, { who: K.who.filter(q => K.sel.has(q.id)) })); }; P.append(L, go); if ((s.min || 1) > 1) P.append(el('p', 'cp-note', 'Für ' + s.label + ' müssen mindestens ' + s.min + ' annehmen.')); upd();
+}
+/* =====================================================================================================
    HUB: Titelbild, Hauptmenü, Crib, Shop und Tasche im Comic-Stil (2D-Canvas und HTML).
    Eine Zustandsmaschine führt durch alles: TITLE → MENU → CRIB / SHOP / BAG / CREW / COUP → HEIST → ESCAPE.
    Hauptspiel sind Menü, Crib und die Coups. „Coup“ im Menü und der Coup-Tisch in der Crib öffnen dieselbe Auswahl (Bank, Underground-Poker,
@@ -8631,6 +8751,8 @@ function teamRow() { const r = $('teamRow'); r.textContent = ''; const team = sa
 const ENTER = {
   TITLE() { show('title', true); },
   MENU() { if (!save.avDone && (!TEST || window.__AVATAR)) { AV.first = true; AV.back = 'MENU'; setTimeout(() => go('AVATAR', true), 0); return; } // allererster Start: erst die eigene Figur bauen
+    setTimeout(() => { if (APP.state === 'MENU' && NET.on) { netClose(); roomMark(''); } }, 0); /* wer wirklich im Menü landet, hat den Raum verlassen */
+    if (!APP.rejoined && (!TEST || window.__REJOIN)) { APP.rejoined = true; const r = roomLast(); if (r && !INV.code && invOnline()) INV.code = r; } /* Seite neu geladen: zurück in den Raum von eben */
     if (idInit()) persist(); if (INV.code) { const c = INV.code; INV.code = ''; if (c === save.code) { setTimeout(() => go('CRIB', true), 0); return; } if (invOnline()) { NET.visit = c; setTimeout(() => go('CRIB', true), 0); return; } setTimeout(() => toast('EINLADUNG ' + c, onlineUrl() ? 'Online ist ausgeschaltet: unter Freunde einschalten' : 'Online ist in dieser Datei noch nicht eingerichtet'), save.gifted ? 3600 : 600); } /* über einen Einladungslink gekommen: direkt in die Crib des Freundes */
     show('hmenu', true); hubRefresh(); const m = $('hmenu'); m.classList.remove('in'); void m.offsetWidth; m.classList.add('in'); if (save.gifted) { delete save.gifted; persist(); setTimeout(() => toast('+' + GIFT + ' STARTGELD', 'Für Möbel, Klamotten und den ersten Einsatz am Tisch'), 700); } },
   CRIB() { cribEnter(); }, SHOP() { shopOpen(); }, BAG() { bagOpen(); },
@@ -8638,15 +8760,15 @@ const ENTER = {
   COUP() { coupOpen(); }, FRIENDS() { frOpen(); }, BUILD() { buildOpen(); }, AVATAR() { avOpen(); },
 };
 const LEAVE = {
-  TITLE() { show('title', false); }, MENU() { show('hmenu', false); }, CRIB() { cribLeave(); }, SHOP() { show('shopUi', false); $('shopBody').textContent = ''; }, BAG() { show('bagUi', false); },
+  TITLE() { show('title', false); }, MENU() { show('hmenu', false); }, CRIB() { cribLeave(APP.next !== 'MENU' && APP.next !== 'TITLE'); }, SHOP() { show('shopUi', false); $('shopBody').textContent = ''; }, BAG() { show('bagUi', false); },
   CREW() { show('crew', false); setChar(save.char); }, COUP() { show('coupUi', false); }, FRIENDS() { show('frUi', false); $('frBody').textContent = ''; }, BUILD() { show('buildUi', false); $('buildBody').textContent = ''; }, AVATAR() { show('avUi', false); $('avBody').textContent = ''; },
 };
 // Coup und Flucht übernehmen: 2D-Fläche und Menü-Musik aus
-function hubGame(state) { APP.seq++; if (PK.on && PK.cfg && PK.cfg.mode === 'crib') pkClose('off'); if (APP.state === 'CRIB') cribLeave(); APP.state = state; APP.busy = false; $('wipe').className = ''; hc.hidden = true; $('hubTop').hidden = true; for (const id of ['title', 'hmenu', 'cribUi', 'shopUi', 'bagUi', 'coupUi', 'frUi', 'buildUi', 'avUi']) show(id, false); hubSound(false); }
+function hubGame(state) { APP.seq++; if (PK.on && PK.cfg && PK.cfg.mode === 'crib') pkClose('off'); if (APP.state === 'CRIB') cribLeave(true); APP.state = state; APP.busy = false; $('wipe').className = ''; hc.hidden = true; $('hubTop').hidden = true; for (const id of ['title', 'hmenu', 'cribUi', 'shopUi', 'bagUi', 'coupUi', 'frUi', 'buildUi', 'avUi']) show(id, false); hubSound(false); }
 function go(next, quick) {
   if (next === APP.state || (APP.busy && !quick)) return;
   const id = ++APP.seq; hJoyEnd(); // jeder Wechsel bekommt eine Nummer: ein verspäteter Wechsel, der inzwischen überholt wurde, verpufft
-  const sw = () => { if (H.on) heistOff(); if (JAGD.on) chaseOff(); /* ein Wechsel ins Menü beendet immer, was im 3D-Teil noch läuft */ if (LEAVE[APP.state]) LEAVE[APP.state](); APP.prev = APP.state; APP.state = next; APP.t = 0; const two = !!HUB2D[next]; hc.hidden = !two; if (two) G.state = 'hub'; const top = $('hubTop'); top.hidden = !(two || next === 'CREW'); top.dataset.s = next; if (ENTER[next]) ENTER[next](); hubRefresh(); };
+  const sw = () => { if (H.on) heistOff(); if (JAGD.on) chaseOff(); /* ein Wechsel ins Menü beendet immer, was im 3D-Teil noch läuft */ APP.next = next; if (LEAVE[APP.state]) LEAVE[APP.state](); APP.prev = APP.state; APP.state = next; APP.t = 0; const two = !!HUB2D[next]; hc.hidden = !two; if (two) G.state = 'hub'; const top = $('hubTop'); top.hidden = !(two || next === 'CREW'); top.dataset.s = next; if (ENTER[next]) ENTER[next](); hubRefresh(); };
   if (quick || TEST) { APP.busy = false; $('wipe').className = ''; sw(); return; }
   APP.busy = true; const w = $('wipe'); w.className = 'in'; sfx.whoosh && tone(180, .25, 'sine', .08, 520);
   setTimeout(() => { if (APP.seq !== id) return; sw(); w.className = 'out'; setTimeout(() => { if (APP.seq !== id) return; w.className = ''; APP.busy = false; }, 340); }, 280);
@@ -8897,8 +9019,8 @@ function tableMove(move) { const S = TABLE.session; if (!S || !CARD_GAMES[S.game
 
 // Maßstab: S = Pixel pro Meter in der Breite, T = in der Tiefe (gestaucht), U = in der Höhe. Deutlich näher dran als die alte Gesamtansicht.
 function cribLayout() { CRIB.dirty = false; CRIB.bgDirty = true; const S = CRIB.S = Math.min(HW / 5.2, HH / 5.4); CRIB.T = S * .74; CRIB.U = S * .92; CRIB.cy = HH * (HW < HH ? .5 : .6); CRIB.snap = true; }
-function cribEnter() { const p = CRIB.p; p.x = 5; p.z = 9.6; p.vx = p.vz = 0; p.dir = 'u'; p.sit = false; CRIB.keys = {}; CRIB.panel = ''; CRIB.bsel = false; CRIB.snap = true; CRIB.look = dudeLook(save.char, save.wear, save.av); { const d = CRIB.dog; d.mode = 'greet'; d.wait = 5; d.cd = 0; d.st = 'walk'; d.begged = false; } CRIB.placing = CRIB.want && save.crib.furn[CRIB.want] !== undefined && cribFree().length ? CRIB.want : ''; CRIB.want = ''; if (CRIB.placing) setTimeout(() => cribSay('Lauf zu einem grünen Kreis und stell es hin'), 600); cribCol(); cribBtn(); CRIB.say = ''; CRIB.sayT = 0; if (idInit()) persist(); netOpen(NET.visit || save.code); NET.visit = ''; $('cribUi').classList.toggle('guest', !NET.host); if (!NET.host) setTimeout(() => cribSay('Zu Besuch in Crib ' + NET.room), 500); $('cribChips').hidden = true; /* beim Heimkommen wird begrüßt */ show('cribUi', true); show('cribPanel', false); $('joy').hidden = false; cribSay(matchMedia('(pointer:coarse)').matches ? 'Links ziehen: laufen' : 'WASD: laufen · E: Aktion'); }
-function cribLeave() { piaOff(true); impOff(true); if (MAU.on) mmQuit(); if (MU.on) muQuit(); if (QZ.on) qzQuit(); if (C4.on) c4Quit(); if (LG.on) lgQuit(); if (TW.on) twQuit(); netClose(); if (PK.on && PK.cfg && PK.cfg.mode === 'crib') pkClose('off'); cribClose(); show('cribUi', false); $('joy').hidden = true; hJoyEnd(); CRIB.keys = {}; }
+function cribEnter() { const p = CRIB.p; p.x = 5; p.z = 9.6; p.vx = p.vz = 0; p.dir = 'u'; p.sit = false; CRIB.keys = {}; CRIB.panel = ''; CRIB.bsel = false; CRIB.snap = true; CRIB.look = dudeLook(save.char, save.wear, save.av); { const d = CRIB.dog; d.mode = 'greet'; d.wait = 5; d.cd = 0; d.st = 'walk'; d.begged = false; } CRIB.placing = CRIB.want && save.crib.furn[CRIB.want] !== undefined && cribFree().length ? CRIB.want : ''; CRIB.want = ''; if (CRIB.placing) setTimeout(() => cribSay('Lauf zu einem grünen Kreis und stell es hin'), 600); cribCol(); cribBtn(); CRIB.say = ''; CRIB.sayT = 0; if (idInit()) persist(); const back = NET.on && NET.away && !NET.visit; if (back) { NET.away = false; NET.last = ''; } else netOpen(NET.visit || save.code); NET.visit = ''; roomMark(NET.room); $('cribUi').classList.toggle('guest', !NET.host); if (!NET.host) setTimeout(() => cribSay((back ? 'Zurück in Crib ' : 'Zu Besuch in Crib ') + NET.room), 500); $('cribChips').hidden = true; /* beim Heimkommen wird begrüßt */ show('cribUi', true); show('cribPanel', false); $('joy').hidden = false; cribSay(matchMedia('(pointer:coarse)').matches ? 'Links ziehen: laufen' : 'WASD: laufen · E: Aktion'); }
+function cribLeave(keep) { if (RQ.cur) rqCancel(); piaOff(true); impOff(true); if (MAU.on) mmQuit(); if (MU.on) muQuit(); if (QZ.on) qzQuit(); if (C4.on) c4Quit(); if (LG.on) lgQuit(); if (TW.on) twQuit(); if (keep && NET.on) { NET.away = true; NET.awayPos = Object.assign(cribMine(true), { a: 1 }); NET.last = ''; NET.tr.presence(NET.awayPos); } else { netClose(); roomMark(''); } if (PK.on && PK.cfg && PK.cfg.mode === 'crib') pkClose('off'); cribClose(); show('cribUi', false); $('joy').hidden = true; hJoyEnd(); CRIB.keys = {}; }
 function cribSay(t) { const e = $('cribTip'); e.textContent = t; e.classList.remove('show'); void e.offsetWidth; e.classList.add('show'); }
 function cribFx(kind, x, z, n) { for (let i = 0; i < n; i++) CRIB.fx.push({ kind, x: x + rand(-.3, .3), z, h: rand(.5, .9), vx: rand(-.4, .4), vh: rand(.8, 1.5), life: rand(.8, 1.3), r: rand(6) }); }
 /* Brösel hat seinen eigenen Tagesablauf und klebt nicht mehr an deinen Fersen.
@@ -8947,7 +9069,8 @@ function cribAct(a) {
 function cribMine(still) { const p = CRIB.p; return { x: +p.x.toFixed(2), z: +(p.sit ? 4.3 : p.z).toFixed(2), d: p.dir, m: !still && p.mv > .3 }; }
 function cribTick(dt) {
   const p = CRIB.p, d = CRIB.dog, K = CRIB.keys, j = H.joy; CRIB.t += dt; if (CRIB.sayT > 0) CRIB.sayT -= dt;
-  tblTick(dt); qzTick(dt); c4Tick(dt); lgTick(dt); twTick(dt); emoTick(dt); invTick(dt); netTick(dt, cribMine());
+  if ((NET.markT = (NET.markT || 0) - dt) <= 0) { NET.markT = 15; roomMark(NET.room); }
+  tblTick(dt); qzTick(dt); c4Tick(dt); lgTick(dt); twTick(dt); emoTick(dt); rqTick(dt); invTick(dt); netTick(dt, cribMine());
   let ix = j.x + (K.right ? 1 : 0) - (K.left ? 1 : 0), iz = j.y + (K.down ? 1 : 0) - (K.up ? 1 : 0), m = Math.hypot(ix, iz); if (m > 1) { ix /= m; iz /= m; m = 1; } if (m < .12 || CRIB.panel) ix = iz = m = 0;
   if (m > 0 && p.sit) { p.sit = false; p.z = 4.3; }
   const k = 1 - Math.exp(-dt * (m > 0 ? 12 : 16)); p.vx += (ix * 3.7 - p.vx) * k; p.vz += (iz * 3.7 - p.vz) * k;
@@ -9073,7 +9196,7 @@ function cribDraw(dt, c) {
   if (CRIB.placing) for (const si of cribFree()) { const q = CSLOT[si], pu = .5 + Math.sin(CRIB.t * 5) * .5; L.push([q[1] - .5, () => { c.save(); c.globalAlpha = .5 + pu * .4; c.strokeStyle = '#3dffb0'; c.lineWidth = lw * 1.3; c.setLineDash([S * .16, S * .12]); c.beginPath(); c.ellipse(X(q[0]), Y(q[1]), S * (.62 + pu * .06), T * .5, 0, 0, 7); c.stroke(); c.setLineDash([]); c.fillStyle = 'rgba(61,255,176,.18)'; c.fill(); c.fillStyle = '#3dffb0'; c.font = '400 ' + (S * .5) + 'px Bungee, sans-serif'; c.textAlign = 'center'; c.fillText('+', X(q[0]), Y(q[1]) + S * .16); c.restore(); }]); }
   L.push([d.z, () => drawDog(c, X(d.x), Y(d.z), S, d.face, d.st, d.t, d.wag, PETS[cribOf().pet] || PETS.brosel)]);
   // Gäste: kommen über die Leitung (net.js). Name und Rang stehen über dem Kopf, Gesagtes als Sprechblase.
-  for (const q of NET.peers.values()) if (q.show) L.push([q.z, () => { const eo = emoPose(q.emo, q.dir); drawDude(c, X(q.x + (eo ? eo.dx : 0)), Y(q.z) - (eo ? eo.dy * S : 0), S, q.look, eo ? eo.dir : q.dir, q.ph, q.mv, false); if (eo) emoDraw(c, X(q.x), Y(q.z), S, eo); cribTag(c, X(q.x), Y(q.z) - S * 1.62, q.name, rankOf(q.rep).name, S); if (q.sayT > 0) cribBubble(c, X(q.x), Y(q.z) - S * 1.9, q.say, S, Math.min(1, q.sayT * 3)); }]);
+  for (const q of NET.peers.values()) if (q.show) L.push([q.z, () => { const eo = q.away ? null : emoPose(q.emo, q.dir); if (q.away) { c.save(); c.globalAlpha = .36; } drawDude(c, X(q.x + (eo ? eo.dx : 0)), Y(q.z) - (eo ? eo.dy * S : 0), S, q.look, eo ? eo.dir : q.dir, q.ph, q.mv && !q.away, false); if (q.away) c.restore(); if (eo) emoDraw(c, X(q.x), Y(q.z), S, eo); cribTag(c, X(q.x), Y(q.z) - S * 1.62, q.name, q.away ? 'unterwegs' : rankOf(q.rep).name, S); if (q.sayT > 0) cribBubble(c, X(q.x), Y(q.z) - S * 1.9, q.say, S, Math.min(1, q.sayT * 3)); }]);
   if (CRIB.sayT > 0) L.push([98, () => cribBubble(c, X(p.x), Y(p.sit ? 3.6 : p.z) - S * (p.sit ? 2.2 : 1.86), CRIB.say, S, Math.min(1, CRIB.sayT * 3))]);
   L.push([p.sit ? 3.6 : p.z, () => { const eo = emoPose(EMO.mine, p.dir); drawDude(c, X(p.x + (eo && !p.sit ? eo.dx : 0)), Y(p.z) - (p.sit ? U * .42 : 0) - (eo && !p.sit ? eo.dy * S : 0), S, CRIB.look, eo && !p.sit ? eo.dir : p.dir, p.ph, p.mv > .3, p.sit); if (eo) emoDraw(c, X(p.x), Y(p.z) - (p.sit ? U * .42 : 0), S, eo); }]);
   // vordere Wand als niedrige Kante mit Türlücke: sie liegt vor allem anderen
@@ -9088,7 +9211,7 @@ function cribDraw(dt, c) {
   hubVignette(c, .5);
 }
 // Schrank, Bunker, Kartentisch und Coup-Tisch öffnen ein Blatt über der Bude. Solange es offen ist, steht die Figur still.
-const PANEL_NAME = { ward: 'KLEIDERSCHRANK', table: 'KARTENTISCH', bunker: 'BUNKER', coup: 'COUPS', plan: 'COUP-TISCH', games: 'GAMES', trade: 'TAUSCHEN', invite: 'FREUNDE EINLADEN', c4: 'VIER GEWINNT', luegner: 'LÜGNER', emo: 'EMOTES', turm: 'BLOCKKRIEG', muehle: 'MÜHLE', piano: 'PIANO DUO', quiz: 'QUIZ-BATTLE', build: 'CRIB-AUSBAU', kniffel: 'KNIFFEL', imp: 'IMPOSTER', duel: 'DUELL' };
+const PANEL_NAME = { ward: 'KLEIDERSCHRANK', table: 'KARTENTISCH', bunker: 'BUNKER', coup: 'COUPS', plan: 'COUP-TISCH', games: 'GAMES', trade: 'TAUSCHEN', invite: 'FREUNDE EINLADEN', c4: 'VIER GEWINNT', luegner: 'LÜGNER', emo: 'EMOTES', rqpick: 'WEN EINLADEN?', turm: 'BLOCKKRIEG', muehle: 'MÜHLE', piano: 'PIANO DUO', quiz: 'QUIZ-BATTLE', build: 'CRIB-AUSBAU', kniffel: 'KNIFFEL', imp: 'IMPOSTER', duel: 'DUELL' };
 /* =====================================================================================================
    CRIB-AUSBAU: Stufen, Möbel, Haustier
    Kreislauf: Coups bringen Geld → Möbel bringen Wohnwert → genug Wohnwert plus Geld hebt die Crib eine Stufe →
@@ -9356,6 +9479,7 @@ function cribPanel(kind) {
   else if (kind === 'luegner') lgPanel(P);
   else if (kind === 'turm') twPanel(P);
   else if (kind === 'emo') emoPanel(P);
+  else if (kind === 'rqpick') rqPickPanel(P);
   else if (kind === 'muehle') muPanel(P);
   else if (kind === 'trade') tradeBody(P);
   else if (kind === 'plan' || kind === 'games') { const list = kind === 'plan' ? [['coup', '💰', 'COUPS', 'Allein losziehen: Geld und Ansehen für deine Crib'], ['games', '🎮', 'GAMES', 'Imposter, 1 gegen 1, Piano Duo und Quiz-Battle']] : [['imp', '🎭', 'IMPOSTER', 'Einer spielt falsch. Aufgaben, Sitzungen, Abstimmung'], ['duel', '⚔️', '1 GEGEN 1', 'Duell in der Arena, mit Spezialattacke'], ['piano', '🎹', 'PIANO DUO', 'Zu zweit ein Stück spielen. Derselbe Ton von beiden kostet ein Leben'], ['quiz', '🧠', 'QUIZ-BATTLE', 'Zehn Fragen, alle tippen gleichzeitig. Tempo gibt Punkte, am Ende steht das Siegertreppchen'], ['c4', '🔴', 'VIER GEWINNT', 'Vier in eine Reihe, auf zwei Gewinnsätze. Gegen einen Freund oder den Computer'], ['luegner', '🤥', 'LÜGNER', 'Alle kennen den geheimen Begriff, nur einer blufft sich mit einem Hinweis durch. Zehn Minuten, 3 bis 7 Spieler'], ['turm', '🏪', 'BLOCKKRIEG', 'Echtzeit-Duell um zwei Gassen: Karten ausspielen, Läden zerlegen. Acht Karten wählst du selbst']];
@@ -9375,7 +9499,7 @@ function cribPanel(kind) {
       for (const [id, sym, name, desc, col] of [['poker', '♠', 'Texas Hold’em', 'Deine Gäste sitzen mit am Tisch, freie Plätze füllt die Crew. Wer alle ausnimmt, kassiert alles.', '#1c6a48'], ['kniffel', '⚄', 'Kniffel', '13 Runden, drei Würfe pro Zug. Jeder zahlt ein, die höchste Summe holt den Topf. Deine Gäste würfeln mit.', '#e08a1e'], ['maumau', '7♥', 'Mau Mau', 'Farbe auf Farbe, Wert auf Wert. 7 zieht zwei, auf 6 nur eine 6, 8 nochmal, 10 setzt aus, Bube wünscht. Wer zuerst keine Karte mehr hat, holt den Topf.', '#c2478f'], ['muehle', '◎', 'Mühle', 'Neun Steine setzen, dann ziehen. Drei in einer Reihe sind eine Mühle und kosten den Gegner einen Stein. Gegen einen Freund oder den Computer.', '#8a5a2b'], ['blackjack', '21', 'Blackjack', 'Näher an 21 als die Bank, ohne dich zu überkaufen. Verdoppeln erlaubt.', '#6b4bd6'], ['dice', '⚅', 'Over/Under 7', 'Zwei Würfel, drei Tipps. Genau sieben zahlt vierfach.', '#d8432e'], ['hilo', '▲▼', 'Hi-Lo', 'Kommt die nächste Karte höher oder tiefer? Schnell und simpel.', '#1fa39a']]) {
         const t = el('div', 'gtile'), st = (save.gstat || {})[id], ic = el('i', 'gic', sym), bt = el('div', 'gbtns'); t.style.setProperty('--gc', col); t.append(ic, el('b', '', name), el('p', '', desc));
         t.append(el('small', st && st.n ? (st.net > 0 ? 'plus' : st.net < 0 ? 'minus' : '') : '', st && st.n ? st.n + (id === 'poker' ? ' Hände' : ' Runden') + ' · Bilanz ' + (st.net > 0 ? '+' : '') + st.net : 'Noch nie gespielt'));
-        bt.append(el('span', '', id === 'poker' ? 'Tisch' : 'Einsatz')); for (const v of id === 'poker' ? [100, 250, 500] : TABLE.stakes) { const b = el('button', 'cbtn' + (id === 'poker' ? '' : ' ghost2')); b.append(coinBit(v)); b.disabled = save.coins < v; b.onclick = () => { audioInit(); if (!NET.host && (id === 'poker' || id === 'kniffel' || id === 'maumau' || id === 'muehle')) { sfx.deny(); cribSay('Diese Runde startet der Gastgeber'); } else if (id === 'poker') { sfx.buy(); pokerSit(v); } else if (id === 'kniffel') { sfx.buy(); knStart(v); } else if (id === 'maumau') { sfx.buy(); mmStart(v); } else if (id === 'muehle') { sfx.click(); muOpen(v); } else { sfx.click(); tableStart(id, v); cribPanel('table'); } }; bt.append(b); }
+        bt.append(el('span', '', id === 'poker' ? 'Tisch' : 'Einsatz')); for (const v of id === 'poker' ? [100, 250, 500] : TABLE.stakes) { const b = el('button', 'cbtn' + (id === 'poker' ? '' : ' ghost2')); b.append(coinBit(v)); b.disabled = save.coins < v; b.onclick = () => { audioInit(); if (!NET.host && id === 'poker') { sfx.deny(); cribSay('Poker startet nur der Gastgeber'); } else if (id === 'poker') { sfx.buy(); pokerSit(v); } else if (id === 'kniffel') { sfx.click(); knInvite(v); } else if (id === 'maumau') { sfx.click(); mmInvite(v); } else if (id === 'muehle') { sfx.click(); muOpen(v); } else { sfx.click(); tableStart(id, v); cribPanel('table'); } }; bt.append(b); }
         t.append(bt); tiles.append(t); }
       P.append(tiles);
     }
@@ -9689,7 +9813,7 @@ function coupOpen() { show('coupUi', true); const b = $('coupBody'); b.textConte
 
 /* ---------- Bildschleife und Eingabe des Hubs ---------- */
 function hubFrame(dt) {
-  APP.t += dt; const c = h2; c.setTransform(HD, 0, 0, HD, 0, 0);
+  APP.t += dt; if (APP.state !== 'CRIB') netAway(dt); const c = h2; c.setTransform(HD, 0, 0, HD, 0, 0);
   if (APP.state === 'CRIB') { if (PIA.on) { piaFrame(dt); return; } if (IMP.on) { impFrame(dt, c); return; } cribTick(dt); cribDraw(dt, c); if (PK.on) pkTick(dt); else if (CRIB.panel === 'bunker') shopDraw(dt); return; }
   skyDraw(dt, c); const st = APP.state; if (SKY.menu > .02) { c.fillStyle = 'rgba(10,6,30,' + (.4 * SKY.menu) + ')'; c.fillRect(0, 0, HW, HH); } menuDraw(dt, c); // im Menü ist es Nacht: der Himmel wird abgedunkelt, Neon und Laterne leuchten davor
   if (st !== 'TITLE' && st !== 'MENU') { c.fillStyle = 'rgba(14,8,28,' + (.78 * SKY.menu) + ')'; c.fillRect(0, 0, HW, HH); }
@@ -9699,7 +9823,7 @@ function hubFrame(dt) {
 function hubKey(e, down) {
   if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; // beim Tippen in ein Textfeld gehören die Tasten dem Textfeld
   const k = e.key, st = APP.state;
-  if (st === 'CRIB') { if (HKEY[k] && HKEY[k] !== 'sneak') { CRIB.keys[HKEY[k]] = down; e.preventDefault(); return; } if (!down || e.repeat) return; if (PK.on || MAU.on || MU.on || QZ.on || C4.on || LG.on || TW.on) return; if (k === 'Escape') { if (CRIB.panel) cribClose(); else go('MENU'); } else if ((k === 'e' || k === 'E' || k === ' ' || k === 'Enter') && CRIB.acts[0]) { cribAct(CRIB.acts[0]); e.preventDefault(); } else if ((k === 'q' || k === 'Q' || k === 'f' || k === 'F') && CRIB.acts[1]) cribAct(CRIB.acts[1]); return; }
+  if (st === 'CRIB') { if (HKEY[k] && HKEY[k] !== 'sneak') { CRIB.keys[HKEY[k]] = down; e.preventDefault(); return; } if (!down || e.repeat) return; if (PK.on || MAU.on || MU.on || QZ.on || C4.on || LG.on || TW.on || RQ.cur) return; if (k === 'Escape') { if (CRIB.panel) cribClose(); else go('MENU'); } else if ((k === 'e' || k === 'E' || k === ' ' || k === 'Enter') && CRIB.acts[0]) { cribAct(CRIB.acts[0]); e.preventDefault(); } else if ((k === 'q' || k === 'Q' || k === 'f' || k === 'F') && CRIB.acts[1]) cribAct(CRIB.acts[1]); return; }
   if (!down || e.repeat) return;
   if (st === 'TITLE') $('title').dispatchEvent(new Event('pointerdown')); else if (st === 'MENU') { const m = { Enter: 'COUP', '1': 'COUP', '2': 'CRIB', '3': 'CREW', '4': 'BAG', '5': 'SHOP' }[k]; if (m) { audioInit(); menuTap(); go(m); } } else if (k === 'Escape') go('MENU');
 }
