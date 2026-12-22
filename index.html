@@ -526,7 +526,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 /* Blockkrieg */
 #twUi{display:flex;justify-content:center;align-items:stretch;background:radial-gradient(120% 70% at 50% 0%,#28364a,#151c28 60%,#0b0f16);padding:max(6px,env(safe-area-inset-top)) 6px max(8px,env(safe-area-inset-bottom));z-index:6;color:#f4e9cd}
 .tw-box{position:relative;width:min(100%,520px);display:flex;flex-direction:column;gap:5px;min-height:0}
-.tw-top{display:flex;align-items:center;gap:6px;flex:none}.tw-who{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.tw-who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 14px/1 var(--display);font-weight:400}.tw-who i{font-style:normal;font-size:15px;line-height:1;letter-spacing:1px}
+.tw-top{display:flex;align-items:center;gap:6px;flex:none}.tw-who{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.tw-who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 13px/1 var(--display);font-weight:400}.tw-who i{font-style:normal;font-size:15px;line-height:1;letter-spacing:1px}
 .tw-who.foe i{color:#ff5a4e}.tw-who.me{text-align:right}.tw-who.me i{color:#39a7ff}
 .tw-time{flex:none;min-width:74px;text-align:center;font:400 26px/1 var(--display);font-weight:400;text-shadow:2px 2px 0 #17121f;font-variant-numeric:tabular-nums}.tw-time.low{color:#ffd23a}.tw-time.ot{color:#ff5a4e}
 .tw-field{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}#twCv{display:block;border:3px solid #17121f;border-radius:10px;touch-action:none;box-sizing:content-box;background:#3b4a3a}
@@ -1260,7 +1260,7 @@ function mergeSave(s) {
     for (const k of WEAR_KEYS) { own[k] = (cur[k] || []).filter(ok); for (const id of (so && Array.isArray(so[k]) ? so[k] : []).concat(save.outfits)) if (ok(id) && !own[k].includes(id)) own[k].push(id); const v = sw ? sw[k] : cw[k] || save.outfit; wear[k] = ok(v) && own[k].includes(v) ? v : ''; }
     save.own = own; save.wear = wear; }
   save.heat = {}; if (s.heat && typeof s.heat === 'object') for (const k of ['bank', 'poker', 'gas', 'meet', 'duel', 'juwel', 'club', 'hafen']) { const h = s.heat[k]; if (Array.isArray(h) && isFinite(h[0]) && isFinite(h[1])) save.heat[k] = [clamp(h[0] | 0, 0, 3), +h[1]]; }
-  save.qseen = s.qv === 2 && typeof s.qseen === 'string' ? s.qseen.replace(/[^01]/g, '').slice(0, 3000) : ''; save.qv = 2; save.sid = typeof s.sid === 'string' && /^[A-HJ-NP-Z2-9]{8}$/.test(s.sid) ? s.sid : save.sid || ''; save.emotes = (Array.isArray(s.emotes) ? s.emotes : []).filter((k, i, a) => typeof k === 'string' && k.length < 12 && a.indexOf(k) === i).slice(0, 40); save.twdeck = Array.isArray(s.twdeck) ? s.twdeck.filter(k => typeof k === 'string').slice(0, 8) : null; save.lseen = (Array.isArray(s.lseen) ? s.lseen : []).filter((v, i, a) => Number.isInteger(v) && v >= 0 && v < 2000 && a.indexOf(v) === i).slice(0, 2000); /* neuer Fragentopf: die Merkliste fängt einmal von vorn an */ save.gave = Array.isArray(s.gave) && typeof s.gave[0] === 'string' ? [s.gave[0].slice(0, 20), clamp(s.gave[1] | 0, 0, 1e6)] : ['', 0]; save.got = Array.isArray(s.got) && typeof s.got[0] === 'string' ? [s.got[0].slice(0, 20), clamp(s.got[1] | 0, 0, 1e6)] : ['', 0];
+  save.qseen = s.qv === 2 && typeof s.qseen === 'string' ? s.qseen.replace(/[^01]/g, '').slice(0, 3000) : ''; save.qv = 2; save.freewin = Array.isArray(s.freewin) && s.freewin.length === 2 ? [String(s.freewin[0]).slice(0, 20), clamp(s.freewin[1] | 0, 0, 100000)] : ['', 0]; save.sid = typeof s.sid === 'string' && /^[A-HJ-NP-Z2-9]{8}$/.test(s.sid) ? s.sid : save.sid || ''; save.emotes = (Array.isArray(s.emotes) ? s.emotes : []).filter((k, i, a) => typeof k === 'string' && k.length < 12 && a.indexOf(k) === i).slice(0, 40); save.twdeck = Array.isArray(s.twdeck) ? s.twdeck.filter(k => typeof k === 'string').slice(0, 8) : null; save.lseen = (Array.isArray(s.lseen) ? s.lseen : []).filter((v, i, a) => Number.isInteger(v) && v >= 0 && v < 2000 && a.indexOf(v) === i).slice(0, 2000); /* neuer Fragentopf: die Merkliste fängt einmal von vorn an */ save.gave = Array.isArray(s.gave) && typeof s.gave[0] === 'string' ? [s.gave[0].slice(0, 20), clamp(s.gave[1] | 0, 0, 1e6)] : ['', 0]; save.got = Array.isArray(s.got) && typeof s.got[0] === 'string' ? [s.got[0].slice(0, 20), clamp(s.got[1] | 0, 0, 1e6)] : ['', 0];
   save.online = s.online === 0 ? 0 : 1; save.av = avClean(s.av); save.avDone = s.avDone !== undefined ? (s.avDone ? 1 : 0) : s.gift ? 1 : 0; /* wer schon vor dem Editor gespielt hat, behält seinen Look und wird nicht gefragt */ save.specials = (Array.isArray(s.specials) ? s.specials : []).filter((k, i, a) => SPECIALS[k] && a.indexOf(k) === i); save.special = save.specials.includes(s.special) ? s.special : save.specials[0] || '';
   save.rep = clamp(s.rep | 0, 0, 999999); save.coups = clamp(s.coups | 0, 0, 999999); save.nick = typeof s.nick === 'string' ? s.nick.slice(0, 12) : ''; save.guests = s.guests === undefined ? 2 : clamp(s.guests | 0, 0, 4);
   save.uid = typeof s.uid === 'string' && /^[a-z0-9]{8}$/.test(s.uid) ? s.uid : ''; save.code = typeof s.code === 'string' && /^[A-Z2-9]{5}$/.test(s.code) ? s.code : '';
@@ -4906,7 +4906,7 @@ function boot() {
   makeActors(); setChar(save.char); applyQuality(); setMute(save.mute);
   if (PREVIEW) { document.title = 'Big Fart · Preview'; document.querySelector('.brand p').textContent = 'PREVIEW · ALLES FREI'; }
   goMenu(); initCloud(); csInit();
-  window.__game = { HQ, hubPace, CS, csLoad, csPush, csSid, csInit, csFmt, cribCovered, RQ, rqAsk, rqAnswer, rqCancel, rqHere, rqPick, rqRunning, c4Invite, muInvite, twInvite, piaInvite, qzInvite, knInvite, mmInvite, lgInvite, knStart, netRejoin, roomLast, roomMark, netAway, EMOTES, EMO, EMO_FREE, emoDo, emoBuy, emoOwn, emoPose, TW, TW_CARDS, TW_KEYS, TW_PICK, twNew, twStep, twPlay, twAi, twStart, twQuit, twDeck, twMine, twDraw, twView, twTick, LG, LG_WORDS, LG_RAW, lgStart, lgPass, lgPassNext, lgPause, lgEnd, lgQuit, lgPick, lgOpenCard, lgTick, MU, MU_ADJ, MU_MILLS, muNew, muAct, muBrain, muMoves, muTakes, muCount, muStart, muOpen, muTap, muQuit, muPub, muClean, C4, c4Start, c4Drop, c4Bot, c4Win, c4Row, c4Mine, c4Quit, cribBusy, invJoin, invCheck, JAGD, chaseTick, INV, invLink, PIA_SONGS, drawDude, AV, qzStart, qzPick, qzPool, qzSeen, qzAnswer, qzMine, qzQuit, QZ_CATS, MAU, QZ, mmNew, mmAct, mmBrain, mmPub, mmCan, mmStart, mmQuit, mmClean, mmTake, PIA, piaStart, piaPress, piaChart, piaTick, piaOff, TRD, trOffer, heatOf, heatAdd, heatTip, heatKey, HEAT_STEP, CLIST, gaveToday, gotToday, IMP_PROPS, IMP_MINI, impSee, impMiniOpen, impMiniWin, impMiniClose, AV, avOpen, SPECIALS, duelSpecial, duelStart, duelName, netCloud, cribOf, knSettle, frOpen2: () => frOpen(), IMP, IMP_CFG, IMP_SPOTS, IMP_ROOMS, impStart, impAct, impTick, impOff, impPath, impOk, impP: id => impP(id), wearUI, piecePrice, dudeLook, TBL, KN_CATS, knScore, knAct, knBrain, knNew, knStart, knRender, knTotal, tblTick, tblOff, NET, netOpen, netClose, netEmit, netLocal, RANKS, rankOf, coupPay, frOpen, cribSayOut, CRIB_LV, FURN, PETS, CSLOT, cribVal, cribFree, cribCol, JAGD, chaseFire, chaseStart, chaseAct, chaseOff, INTRO, SET, INTRO_FOR, INTRO_POOL, introPick, renderer, G, P, L: () => L, tick, render: () => renderer.render(scene, camera), act, obstacles: () => obstacles, coins: () => coins, gems: () => gems, pows: () => pows, startCoup, setupLevel, save, laneX, sectionAt, speedAt, inTunnel, elev, airAt, GEN, scene, camera, skipIntro, activate, goMenu, setLv: v => { curLv = v; }, sun, INTRO, SET, C, AU, SONG, rig: () => rig, cop: () => copRig, OB, beginRun, audio: { musicStep, sirenMix, musicMix, sfx }, setChar, useItem, ITEMS, CHARS, AZ, flow, CRE, POW, hook: () => hook, itemInit, H, startHeist: id => { hideAll(); H.pick = id || 'bank'; heistStart(); }, startEscape, APP, go, hubFrame, CRIB, SHOP, SKY, TABLE, CARD_GAMES, cribAct, tableStart, tableMove, shopOpen, bagOpen, WEAPONS, OUTFITS, dudeLook, heistOff, PK, pkOpen, pkAct, pkTick, pkEval, pkDeal, pkClose, pkStrength, COUPS, coupOpen, cribPanel, cribClose, pokerSit, MENU, RADIO, hx: { hDodge, hReload, hReloadTry, hFire, hGangWake, hHurt, hCow, hBail, hAim, hRetry2: hRetry, hReset, hPhase, hTaskDone, hGetGun, hDrillStart, hThreat, hShoot, hPressA, hMiniHit, hDescend, hFinish, hRetry, hSee, hPath, hPush, COUPS } };
+  window.__game = { twStart4, twInvite4, twNames, freePay, FREE_CAP, pkInvite, pkView, pkRemote, pkCloseRemote, pkKey, HQ, hubPace, CS, csLoad, csPush, csSid, csInit, csFmt, cribCovered, RQ, rqAsk, rqAnswer, rqCancel, rqHere, rqPick, rqRunning, c4Invite, muInvite, twInvite, piaInvite, qzInvite, knInvite, mmInvite, lgInvite, knStart, netRejoin, roomLast, roomMark, netAway, EMOTES, EMO, EMO_FREE, emoDo, emoBuy, emoOwn, emoPose, TW, TW_CARDS, TW_KEYS, TW_PICK, twNew, twStep, twPlay, twAi, twStart, twQuit, twDeck, twMine, twDraw, twView, twTick, LG, LG_WORDS, LG_RAW, lgStart, lgPass, lgPassNext, lgPause, lgEnd, lgQuit, lgPick, lgOpenCard, lgTick, MU, MU_ADJ, MU_MILLS, muNew, muAct, muBrain, muMoves, muTakes, muCount, muStart, muOpen, muTap, muQuit, muPub, muClean, C4, c4Start, c4Drop, c4Bot, c4Win, c4Row, c4Mine, c4Quit, cribBusy, invJoin, invCheck, JAGD, chaseTick, INV, invLink, PIA_SONGS, drawDude, AV, qzStart, qzPick, qzPool, qzSeen, qzAnswer, qzMine, qzQuit, QZ_CATS, MAU, QZ, mmNew, mmAct, mmBrain, mmPub, mmCan, mmStart, mmQuit, mmClean, mmTake, PIA, piaStart, piaPress, piaChart, piaTick, piaOff, TRD, trOffer, heatOf, heatAdd, heatTip, heatKey, HEAT_STEP, CLIST, gaveToday, gotToday, IMP_PROPS, IMP_MINI, impSee, impMiniOpen, impMiniWin, impMiniClose, AV, avOpen, SPECIALS, duelSpecial, duelStart, duelName, netCloud, cribOf, knSettle, frOpen2: () => frOpen(), IMP, IMP_CFG, IMP_SPOTS, IMP_ROOMS, impStart, impAct, impTick, impOff, impPath, impOk, impP: id => impP(id), wearUI, piecePrice, dudeLook, TBL, KN_CATS, knScore, knAct, knBrain, knNew, knStart, knRender, knTotal, tblTick, tblOff, NET, netOpen, netClose, netEmit, netLocal, RANKS, rankOf, coupPay, frOpen, cribSayOut, CRIB_LV, FURN, PETS, CSLOT, cribVal, cribFree, cribCol, JAGD, chaseFire, chaseStart, chaseAct, chaseOff, INTRO, SET, INTRO_FOR, INTRO_POOL, introPick, renderer, G, P, L: () => L, tick, render: () => renderer.render(scene, camera), act, obstacles: () => obstacles, coins: () => coins, gems: () => gems, pows: () => pows, startCoup, setupLevel, save, laneX, sectionAt, speedAt, inTunnel, elev, airAt, GEN, scene, camera, skipIntro, activate, goMenu, setLv: v => { curLv = v; }, sun, INTRO, SET, C, AU, SONG, rig: () => rig, cop: () => copRig, OB, beginRun, audio: { musicStep, sirenMix, musicMix, sfx }, setChar, useItem, ITEMS, CHARS, AZ, flow, CRE, POW, hook: () => hook, itemInit, H, startHeist: id => { hideAll(); H.pick = id || 'bank'; heistStart(); }, startEscape, APP, go, hubFrame, CRIB, SHOP, SKY, TABLE, CARD_GAMES, cribAct, tableStart, tableMove, shopOpen, bagOpen, WEAPONS, OUTFITS, dudeLook, heistOff, PK, pkOpen, pkAct, pkTick, pkEval, pkDeal, pkClose, pkStrength, COUPS, coupOpen, cribPanel, cribClose, pokerSit, MENU, RADIO, hx: { hDodge, hReload, hReloadTry, hFire, hGangWake, hHurt, hCow, hBail, hAim, hRetry2: hRetry, hReset, hPhase, hTaskDone, hGetGun, hDrillStart, hThreat, hShoot, hPressA, hMiniHit, hDescend, hFinish, hRetry, hSee, hPath, hPush, COUPS } };
   if (save.refund) { const r = save.refund; delete save.refund; save.stamp = Date.now(); persist(); setTimeout(() => toast('+' + r + ' MÜNZEN', 'Erstattung für alte Items'), 900); }
   if (TEST) { const l = $('loader'); if (l) l.remove(); } else requestAnimationFrame(frame);
 }
@@ -6836,7 +6836,7 @@ const PK_CAT = 759375; // 15 hoch 5: teilt den Wert auf seine Kategorie herunter
 const pkCan = s => s.in && !s.folded && !s.allin;
 function pkPut(s, n) { n = Math.max(0, Math.min(n, s.chips)); s.chips -= n; s.bet += n; s.total += n; PK.pot += n; if (s.chips === 0) s.allin = true; return n; }
 function pkDeal() {
-  const S = PK.seats; for (const s of S) { s.in = s.chips > 0; s.folded = !s.in; s.allin = false; s.bet = 0; s.total = 0; s.cards = []; s.acted = false; s.last = ''; s.win = 0; s.show = false; s.best = ''; s.say = ''; s.pfr = false; s.shown = false; }
+  const S = PK.seats; for (const s of S) { if (s.leaving) s.chips = 0; /* aufgestanden: seine Chips hat er mitgenommen */ s.in = s.chips > 0; s.folded = !s.in; s.allin = false; s.bet = 0; s.total = 0; s.cards = []; s.acted = false; s.last = ''; s.win = 0; s.show = false; s.best = ''; s.say = ''; s.pfr = false; s.shown = false; }
   const live = S.filter(s => s.in); if (!S[0].in || live.length < 2) { PK.phase = 'over'; PK.over = S[0].in ? 'won' : 'bust'; PK.turn = -1; (S[0].in ? pks.win : pks.lose)(); return pkRender(); }
   PK.hands++; PK.board = []; PK.pot = 0; PK.street = 0; PK.msg = ''; PK.deck = [];
   for (let s = 0; s < 4; s++) for (let r = 2; r <= 14; r++) PK.deck.push([r, s]); for (let i = PK.deck.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [PK.deck[i], PK.deck[j]] = [PK.deck[j], PK.deck[i]]; }
@@ -6861,6 +6861,7 @@ function pkStreet() {
 }
 // Der einzige Weg, den Tisch zu verändern. kind: 'fold', 'call' (auch Check) oder 'raise' mit Zielbetrag für diese Runde.
 function pkAct(i, kind, amt) {
+  if (PK.remote) { if (i === 0 && PK.on && PK.phase === 'bet' && PK.turn === 0) { netEmit('t:act', { k: TBL.k, a: kind, amt: Math.round(amt || 0) }, PK.hostId); PK.turn = -1; PK.msg = 'Zug ist raus …'; pkRender(); } return true; } /* als Gast: der Zug geht an das Gerät, das den Tisch leitet */
   const s = PK.seats[i]; if (!PK.on || PK.phase !== 'bet' || i !== PK.turn || !s) return false; const need = PK.call - s.bet;
   if (kind === 'fold' && need <= 0) kind = 'call';
   if (kind === 'raise') { const max = s.bet + s.chips, to = clamp(Math.round(amt || 0), Math.min(max, PK.call + PK.minR), max); if (to <= PK.call) kind = 'call'; else { const was = PK.call; pkPut(s, to - s.bet); PK.minR = Math.max(PK.minR, to - was); PK.call = to; s.last = s.allin ? 'All-in ' + to : (was > 0 ? 'Raise ' : 'Bet ') + to; for (const o of PK.seats) if (o !== s) o.acted = false; (s.allin ? pks.allin : pks.raise)(); if (PK.street === 0) { for (const o of PK.seats) o.pfr = false; s.pfr = true; } } }
@@ -6924,8 +6925,9 @@ function pkAi(i) {
 
 /* ---------- Takt: Bedenkzeit der Gegner und Pausen zwischen den Karten ---------- */
 function pkTick(dt) {
-  if (!PK.on) return;
-  if (PK.phase === 'bet') { const s = PK.seats[PK.turn]; if (s && s.ctrl === 'ai') { PK.think -= dt; if (PK.think <= 0) pkAi(PK.turn); } }
+  if (!PK.on || PK.remote) return;
+  if (PK.phase === 'bet') { const s = PK.seats[PK.turn]; if (s && s.leaving) pkAct(PK.turn, 'fold'); else if (s && s.ctrl === 'ai') { PK.think -= dt; if (PK.think <= 0) pkAi(PK.turn); } PK.autoT = 0; }
+  else if (PK.phase === 'end' && PK.multi) { if ((PK.autoT = (PK.autoT || 0) + dt) > (TEST ? .6 : 7)) { PK.autoT = 0; pkDeal(); } } /* mit echten Mitspielern kommt die nächste Hand von selbst */
   else if (PK.phase === 'deal') { PK.pause -= dt; if (PK.pause <= 0) pkStreet(); }
 }
 
@@ -6969,7 +6971,8 @@ function pkRender() {
     if (need > 0) row.append(btn('PASSEN', 'ghost2', () => pkAct(0, 'fold')));
     row.append(btn(need <= 0 ? 'SCHIEBEN' : need >= me.chips ? 'ALL-IN ' + me.chips : 'MITGEHEN ' + need, 'teal', () => pkAct(0, 'call')));
     if (canRaise) row.append(btn((PK.call > 0 ? 'ERHÖHEN ' : 'SETZEN ') + PK.raiseTo, '', () => pkAct(0, 'raise', PK.raiseTo)));
-  } else if (PK.phase === 'end') row.append(btn('NÄCHSTE HAND', '', () => { sfx.click(); pkDeal(); }));
+  } else if (PK.phase === 'end') row.append(PK.remote ? el('span', 'pk-wait', 'Gleich kommt die nächste Hand …') : btn('NÄCHSTE HAND', '', () => { sfx.click(); pkDeal(); }));
+  else if (PK.phase === 'over' && PK.remote) row.append(btn('AUFSTEHEN UND KASSIEREN', '', () => pkClose('leave')));
   else if (PK.phase === 'over') {
     $('pkMsg').textContent = PK.over === 'won' ? 'Der Tisch ist leer geräumt. Alles deins.' : 'Du bist pleite.';
     if (PK.over === 'won') row.append(btn(C.mode === 'coup' ? 'KASSIEREN UND GEHEN' : 'KASSIEREN', '', () => pkClose('won')));
@@ -6982,16 +6985,49 @@ function pkRender() {
   if (C.mode === 'coup') { const g = el('button', 'cbtn pk-gun'), cv = document.createElement('canvas'); cv.width = 132; cv.height = 76; weaponPaint(cv.getContext('2d'), save.weapon in WEAPONS ? save.weapon : 'pistol', 132, 76, 0, 2, false); g.append(cv, el('span', '', 'WAFFE ZIEHEN')); g.onclick = () => { audioInit(); pkClose('gun'); }; A.append(g); }
 }
 function pkOpen(cfg) {
+  PK.remote = false; PK.gid = Math.random().toString(36).slice(2, 8); PK.sentKey = ''; PK.sendT = 0; PK.autoT = 0; PK.multi = cfg.foes.some(f => f.pid && NET.peers.has(f.pid) && !NET.peers.get(f.pid).bot);
   PK.cfg = cfg; PK.on = true; PK.read = { faced: 0, folds: 0, calls: 0 }; PK.seenB = 0; PK.seenH = -1; PK.seenPot = -1; PK.thinkMax = 0; $('pkFx').textContent = ''; PK.bb = cfg.bb; PK.sb = Math.max(1, cfg.bb / 2 | 0); PK.hands = 0; PK.msg = ''; PK.over = '';
   PK.seats = [{ name: 'Du', ctrl: 'local', chips: cfg.buyin, col: '#f2b632' }].concat(cfg.foes.map(f => ({ name: f.name, ctrl: f.pid ? 'net' : 'ai', pid: f.pid || '', look: f.look || null, ai: f.ai, chips: f.chips, col: f.col })));
   PK.btn = Math.random() * PK.seats.length | 0; $('pkTitle').textContent = cfg.title; $('poker').dataset.m = cfg.mode; show('poker', true); pkDeal();
 }
 // aufstehen. why: 'leave' (freiwillig), 'won' (Tisch leer), 'gun' (Waffe gezogen), 'off'/'fail' (von außen beendet). Gemeldet werden die eigenen Chips und alles, was sonst noch auf dem Tisch liegt.
 function pkClose(why) {
+  if (PK.on && PK.remote) return pkCloseRemote(why);
   if (!PK.on) return; const S = PK.seats, me = S[0]; let table = PK.pot; for (let i = 1; i < S.length; i++) table += S[i].chips;
   PK.on = false; PK.phase = 'idle'; PK.turn = -1; show('poker', false); const cb = PK.cfg && PK.cfg.onClose; PK.cfg = null; if (cb) cb({ why, chips: me.chips, table, hands: PK.hands });
 }
 $('pkLeave').onclick = () => { audioInit(); sfx.click(); pkClose('leave'); };
+
+/* ---------- Poker mit echten Mitspielern ----------
+   Der Tisch läuft auf dem Gerät dessen, der eingeladen hat. Jeder Mitspieler bekommt seine eigene Ansicht: der Tisch so gedreht, dass er selbst unten sitzt,
+   und von den anderen nur die Karten, die offen liegen. Seine Züge schickt er als t:act zurück, geprüft wird dort. */
+const pkKey = () => 'p' + PK.hands + ':' + PK.street + ':' + PK.turn + ':' + PK.call + ':' + PK.phase;
+function pkView(i) {
+  const S = PK.seats, n = S.length, host = netName(save.nick) || 'Gastgeber';
+  return { gid: PK.gid, title: PK.cfg.title, buy: PK.cfg.buyin, bb: PK.bb, sb: PK.sb, hands: PK.hands, pot: PK.pot, street: PK.street, call: PK.call, minR: PK.minR, phase: PK.phase, btn: (PK.btn - i + n) % n, turn: PK.turn < 0 ? -1 : (PK.turn - i + n) % n, board: PK.board,
+    seats: S.map((x, j) => S[(j + i) % n]).map((s, j) => ({ name: s.ctrl === 'local' ? host : s.name, pid: s.ctrl === 'local' ? save.uid : s.pid || 'c' + ((j + i) % n), chips: s.chips, bet: s.bet, total: s.total, folded: !!s.folded, in: !!s.in, allin: !!s.allin, show: !!s.show, cards: j === 0 || s.show ? s.cards : [], win: s.win | 0, best: s.best || '', last: s.last || '', say: s.say || '', sayN: s.sayN | 0, col: s.col })) };
+}
+function pkNetTick(dt) {
+  if (!PK.on || PK.remote || !PK.multi) return; const k = pkKey(), key = k + ':' + PK.pot + ':' + PK.seats.map(s => (s.sayN | 0) + (s.win | 0)).join(); if (key === PK.sentKey && (PK.sendT += dt) < 2.5) return; PK.sentKey = key; PK.sendT = 0;
+  const t = PK.phase === 'bet' ? PK.seats[PK.turn] : null; PK.seats.forEach((s, i) => { if (i && s.pid && !s.leaving && NET.peers.has(s.pid) && !NET.peers.get(s.pid).bot) netEmit('t:state', { game: 'poker', k, turn: t && t.pid ? t.pid : null, pub: pkView(i) }, s.pid); });
+}
+function pkRemoteMsg() { const S = PK.seats, w = S.filter(s => s.win > 0); if (PK.phase === 'end' || w.length) return w.map((s, j) => (s === S[0] ? 'Du holst ' : s.name + ' holt ') + s.win + (s.best ? ' mit ' + s.best : '')).join(' · '); if (PK.phase === 'bet') return PK.turn === 0 ? 'Du bist dran.' : PK.turn > 0 && S[PK.turn] ? S[PK.turn].name + ' ist dran.' : ''; return PK.phase === 'over' ? 'Der Tisch ist zu Ende.' : ''; }
+function pkRemote(d, q) {
+  const v = d.pub; if (!v || !Array.isArray(v.seats) || v.seats.length < 2 || v.seats.length > 6) return; const gid = String(v.gid).slice(0, 8), fresh = !PK.on || !PK.remote || PK.gid !== gid, int = (x, a, b) => clamp(x | 0, a, b), card = c => Array.isArray(c) ? [int(c[0], 2, 14), int(c[1], 0, 3)] : null;
+  if (fresh) { if (gid === PK.leftG || !rqExpect('poker', q.id) || APP.state !== 'CRIB' || cribBusy('TBL') || PK.on) return; const buy = int(v.buy, 0, 100000); if (save.coins < buy) { netEmit('t:bye', { g: gid }, q.id); return; }
+    save.coins -= buy; persist(); hubRefresh(); cribClose(); CRIB.panel = 'poker'; $('joy').hidden = true; Object.assign(PK, { on: true, remote: true, gid, hostId: q.id, spent: buy, cfg: { mode: 'crib', buyin: buy, title: String(v.title || 'POKER').slice(0, 30), bb: int(v.bb, 1, 1e5) }, seats: [], seenB: 0, seenH: -1, seenPot: -1, thinkMax: 0, raiseTo: 0, over: '' }); $('pkFx').textContent = ''; $('pkTitle').textContent = PK.cfg.title; $('poker').dataset.m = 'crib'; show('poker', true); TBL.on = true; TBL.remote = true; TBL.game = 'poker'; TBL.S = null; }
+  else if (q.id !== PK.hostId) return;
+  const old = PK.seats; TBL.k = String(d.k); PK.bb = int(v.bb, 1, 1e5); PK.sb = int(v.sb, 1, 1e5); PK.hands = int(v.hands, 0, 1e6); PK.pot = int(v.pot, 0, 1e7); PK.street = int(v.street, 0, 4); PK.call = int(v.call, 0, 1e7); PK.minR = int(v.minR, 1, 1e7); PK.phase = ['bet', 'deal', 'end', 'over'].includes(v.phase) ? v.phase : 'deal'; PK.btn = int(v.btn, 0, 5); PK.turn = int(v.turn, -1, 5); PK.board = (Array.isArray(v.board) ? v.board : []).slice(0, 5).map(card).filter(Boolean);
+  PK.seats = v.seats.map((s, j) => { const pid = String(s.pid || '').slice(0, 24), o = old[j] && old[j].pid === pid ? old[j] : {}, pe = NET.peers.get(pid); if (!s.show) o.shown = false; return Object.assign(o, { name: j === 0 ? 'Du' : netName(s.name) || 'Gast', pid, ctrl: 'net', chips: int(s.chips, 0, 1e7), bet: int(s.bet, 0, 1e7), total: int(s.total, 0, 1e7), folded: !!s.folded, in: !!s.in, allin: !!s.allin, show: !!s.show, cards: (Array.isArray(s.cards) ? s.cards : []).slice(0, 2).map(card).filter(Boolean), win: int(s.win, 0, 1e7), best: String(s.best || '').slice(0, 24), last: String(s.last || '').slice(0, 20), say: String(s.say || '').slice(0, 40), sayN: int(s.sayN, 0, 1e6), col: /^#[0-9a-f]{6}$/i.test(s.col) ? s.col : '#6b4bd6', look: pe ? pe.look : null }); });
+  PK.msg = pkRemoteMsg(); pkRender();
+}
+// als Gast aufstehen: Die Chips vor mir nehme ich mit. Wird der Tisch mitten in einer Hand aufgelöst, kommt mein Einsatz dieser Hand zurück.
+function pkCloseRemote(why) {
+  if (!PK.on || !PK.remote) return; const me = PK.seats[0] || { chips: 0, total: 0 }, back = me.chips + (why === 'off' && (PK.phase === 'bet' || PK.phase === 'deal') ? me.total : 0), d = back - (PK.spent | 0);
+  if (why !== 'off') { PK.leftG = PK.gid; netEmit('t:bye', { g: PK.gid }, PK.hostId); } PK.on = false; PK.remote = false; PK.phase = 'idle'; PK.turn = -1; PK.cfg = null; show('poker', false); TBL.on = false; TBL.remote = false; TBL.game = ''; TBL.k = '';
+  save.coins += back; gstat('poker', PK.hands, d); persist(); hubRefresh(); CRIB.panel = ''; $('joy').hidden = APP.state !== 'CRIB'; if (APP.state === 'CRIB') cribClose(); if (d > 0) { sfx.coin(); toast('+' + d, 'am Pokertisch gewonnen'); } else cribSay(why === 'off' ? 'Der Tisch wurde aufgelöst. Du hast ' + back + ' mitgenommen' : d < 0 ? d + ' am Pokertisch. Passiert den Besten' : 'Plus minus null');
+}
+const pkInvite = buy => rqPick({ game: 'poker', label: 'Texas Hold’em', stake: buy, who: rqHere().slice(0, 3), start: () => pokerSit(buy) });
 /* =====================================================================================================
    LEITUNG (net.js): alles, was mehrere Spieler betrifft, läuft über diese Schicht.
    Das Spiel kennt nur vier Dinge: netOpen(Raum), netEmit(Thema, Daten), netOn(Thema, fn) und NET.peers (wer ist da, wo steht er).
@@ -7068,10 +7104,10 @@ function netCloud(base) {
   const req = (method, sub, body, keep) => fetch(url(sub), { method, body: body === undefined ? undefined : JSON.stringify(body), keepalive: !!keep }).then(r => r.ok ? r.json() : null).catch(() => { NET.stats.err = (NET.stats.err | 0) + 1; return null; });
   const sync = () => {
     const P = tree.p = tree.p && typeof tree.p === 'object' ? tree.p : {}, E = tree.ev = tree.ev && typeof tree.ev === 'object' ? tree.ev : {};
-    if (tree.host && typeof tree.host === 'object' && JSON.stringify(tree.host) !== hostSent) { hostSent = JSON.stringify(tree.host); NET.hostInfo = tree.host; netFire('host', tree.host, null); }
+    if (tree.host && typeof tree.host === 'object' && JSON.stringify(tree.host) !== hostSent) { hostSent = JSON.stringify(tree.host); let h = tree.host; if (typeof h.j === 'string') { try { h = JSON.parse(h.j); } catch (x) { h = null; } } if (h && typeof h === 'object') { NET.hostInfo = h; netFire('host', h, null); } }
     for (const id in P) { const v = P[id]; if (id === me.id || !v || typeof v !== 'object' || live[id] === undefined) continue; if (!known[id]) { known[id] = ' '; cb.join({ id, name: v.n, char: v.c, fit: v.f, rep: v.r, av: v.a }); } const key = v.x + ',' + v.z + v.d + v.m + (v.a ? 'a' : ''); if (v.x !== undefined && key !== known[id]) { known[id] = key; cb.state(id, { x: v.x, z: v.z, d: v.d, m: v.m, a: v.a }); } }
     for (const id in known) if (!P[id]) { delete known[id]; delete live[id]; cb.leave(id); }
-    for (const k in E) { if (seen[k]) continue; seen[k] = 1; const e = E[k]; if (first || !e || typeof e !== 'object' || e.f === me.id || (e.to && e.to !== me.id) || !known[e.f]) continue; cb.msg(String(e.f), String(e.t), e.d); }
+    for (const k in E) { if (seen[k]) continue; seen[k] = 1; const e = E[k]; if (first || !e || typeof e !== 'object' || e.f === me.id || (e.to && e.to !== me.id) || !known[e.f]) continue; let d = e.d; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { continue; } } cb.msg(String(e.f), String(e.t), d); }
   };
   const apply = (path, data, patch) => {
     const parts = String(path || '/').split('/').filter(Boolean);
@@ -7083,9 +7119,9 @@ function netCloud(base) {
     kind: 'cloud', rate: .2, back: .45,
     open(r, who, c) { room = r; me = who; cb = c; req('PUT', 'p/' + me.id, { n: who.name, c: who.char, f: who.fit, r: who.rep, a: who.av || null, x: 5, z: 10.2, d: 'u', m: false, t: 0 }); if (NET.host) { req('DELETE', 'ev'); this.info({ uid: me.id, name: who.name, crib: save.crib }); } // der Gastgeber räumt beim Öffnen alte Ereignisse weg
       es = new EventSource(url('')); es.addEventListener('put', e => { const m = JSON.parse(e.data); apply(m.path, m.data, false); first = false; }); es.addEventListener('patch', e => { const m = JSON.parse(e.data); apply(m.path, m.data, true); }); es.onerror = () => { NET.stats.err = (NET.stats.err | 0) + 1; }; },
-    info(o) { req('PUT', 'host', o); },
+    info(o) { req('PUT', 'host', { j: JSON.stringify(o) }); },
     presence(s) { req('PATCH', 'p/' + me.id, { x: s.x, z: s.z, d: s.d, m: !!s.m, a: s.a ? 1 : 0, t: ++n }); },
-    send(topic, data, to) { const e = { f: me.id, t: topic, d: data }; if (to) e.to = to; req('POST', 'ev', e).then(r => { if (r && r.name) mine.push([clock + 8, r.name]); }); },
+    send(topic, data, to) { const e = { f: me.id, t: topic, d: JSON.stringify(data === undefined ? null : data) }; /* als Text: Die Datenbank wirft leere Listen, leere Objekte und null sonst einfach weg */ if (to) e.to = to; req('POST', 'ev', e).then(r => { if (r && r.name) mine.push([clock + 8, r.name]); }); },
     tick(dt) { clock += dt; for (const id in known) if (clock - live[id] > 12) { delete known[id]; delete live[id]; cb.leave(id); if (NET.host) req('DELETE', 'p/' + id); } while (mine.length && mine[0][0] < clock) req('DELETE', 'ev/' + mine.shift()[1]); },
     close() { if (es) es.close(); es = null; req('DELETE', 'p/' + me.id, undefined, true); },
   };
@@ -7235,7 +7271,8 @@ function knSettle(S) { if (!S || !S.over || TBL.paidG === S.gid) return; TBL.pai
 function knClean(o) { if (!o || !Array.isArray(o.players) || o.players.length < 2 || o.players.length > 7) return null; const int = (v, a, b) => clamp(v | 0, a, b), five = (a, lo, hi) => [0, 1, 2, 3, 4].map(i => int(Array.isArray(a) ? a[i] : 0, lo, hi));
   return { players: o.players.map(p => { const sc = {}; if (p && p.sc) for (const c of KN_IDS) if (c in p.sc) sc[c] = int(p.sc[c], 0, 50); return { id: String(p && p.id).slice(0, 24), name: netName(p && p.name) || 'Gast', ctrl: 'net', sc }; }), turn: int(o.turn, 0, o.players.length - 1), dice: five(o.dice, 1, 6), held: five(o.held, 0, 1), rolled: (Array.isArray(o.rolled) ? o.rolled : []).filter(i => i >= 0 && i < 5).slice(0, 5), rolls: int(o.rolls, 0, 3), round: int(o.round, 1, 14), over: !!o.over, stake: int(o.stake, 0, 100000), seq: int(o.seq, 0, 1e6), last: String(o.last || '').slice(0, 60), gid: String(o.gid || '').slice(0, 8) }; }
 netOn('t:state', (d, q) => {
-  if (!d || !q || (TBL.on && !TBL.remote)) return; /* wer selbst einen Tisch leitet, nimmt keinen fremden Stand an */ if (d.game === 'maumau') { mmRemote(d, q); return; } if (d.game === 'muehle') { muRemote(d, q); return; }
+  if (!d || !q || (TBL.on && !TBL.remote)) return; /* wer selbst einen Tisch leitet, nimmt keinen fremden Stand an */ if (d.game === 'maumau') { mmRemote(d, q); return; } if (d.game === 'muehle') { muRemote(d, q); return; } if (d.game === 'poker') { if (d.pub && Array.isArray(d.pub.seats)) pkRemote(d, q); return; }
+  if (!d.game && TBL.remote && TBL.game === 'poker') { if (q.id === PK.hostId) pkCloseRemote('off'); return; }
   if (!d.game && !(TBL.remote && TBL.S && TBL.S.players && TBL.S.players[0] && TBL.S.players[0].id === q.id)) return; /* auflösen darf nur, wer meinen Tisch leitet */
   if (d.game === 'kniffel') { const S = knClean(d.pub); if (!S || S.gid === TBL.leftG || S.players[0].id !== q.id || !S.players.some(p => p.id === save.uid)) return; const fresh = !TBL.S || TBL.S.gid !== S.gid || !TBL.on; if (fresh && !rqExpect('kniffel', q.id)) return;
     TBL.on = true; TBL.remote = true; TBL.game = 'kniffel'; TBL.S = S; TBL.k = String(d.k);
@@ -7253,7 +7290,7 @@ function tblTick(dt) {
   if (TBL.game === 'kniffel') { const S = TBL.S, p = S.players[S.turn];
     if (!S.over) { TBL.wait += dt; if (p.ctrl === 'ai') { if ((TBL.think -= dt) <= 0) { knAct(S, p.id, knBrain(S)); knAfter(); } } else if (p.ctrl === 'net' && TBL.wait > (p.afk ? 1.2 : 20)) { p.afk = true; knAct(S, p.id, knBrain(S.rolls ? Object.assign({}, S, { rolls: 3 }) : S)); knAfter(); } } // wer einmal nicht reagiert hat, wird für den Rest seines Zugs zügig vertreten
     const k = 'k' + S.seq; if (k !== TBL.k) { TBL.k = k; const q = S.players[S.turn]; netEmit('t:state', { game: 'kniffel', k, turn: S.over ? null : q.id, pub: JSON.parse(JSON.stringify(S)) }); } }
-  else if (TBL.game === 'poker') { if (!PK.on) { tblOff(); return; } const s = PK.phase === 'bet' ? PK.seats[PK.turn] : null, k = 'p' + PK.hands + ':' + PK.street + ':' + PK.turn + ':' + PK.call + ':' + PK.phase;
+  else if (TBL.game === 'poker') { if (!PK.on) { tblOff(); return; } pkNetTick(dt); const s = PK.phase === 'bet' ? PK.seats[PK.turn] : null, k = 'p' + PK.hands + ':' + PK.street + ':' + PK.turn + ':' + PK.call + ':' + PK.phase;
     if (k !== TBL.k) { TBL.k = k; TBL.wait = 0; netEmit('t:state', { game: 'poker', k, turn: s && s.ctrl === 'net' ? s.pid : null, pub: { pot: PK.pot, call: PK.call, street: PK.street } }); } else if (s && s.ctrl === 'net' && (TBL.wait += dt) > 20) pkAct(PK.turn, 'fold'); }
   if (TBL.dirty && CRIB.panel === 'kniffel') { TBL.dirty = false; knRender(); }
 }
@@ -7295,6 +7332,9 @@ function knRender() {
   });
   line('Summe', (p, i) => el('td', 'sum' + (i === me ? ' me' : ''), '' + knTotal(p)), 'sum'); B.append(T); PN.scrollTop = st;
 }
+/* Poker mit echten Mitspielern: aufstehen und Gastgeber weg (steht hier, weil die Leitung erst nach poker.js geladen wird) */
+netOn('t:bye', (d, q) => { if (TBL.game !== 'poker' || TBL.remote || !PK.on) return; const s = PK.seats.find(s => s.pid === q.id); if (!s || s.leaving) return; s.leaving = true; s.ctrl = 'ai'; s.ai = s.ai || { tight: .5, aggr: .5, bluff: .2 }; cribSay(q.name + ' ist vom Tisch aufgestanden'); PK.sentKey = ''; });
+netOn('leave', q => { if (PK.on && PK.remote && q.id === PK.hostId) pkCloseRemote('off'); });
 /* =====================================================================================================
    IMPOSTER (imp.js): Spielmodus für 5 bis 7 Leute. Die Crew bereitet in einem Versteck einen Coup vor, einer arbeitet heimlich dagegen.
    Crew: alle Aufgaben erledigen oder den Imposter per Abstimmung rauswerfen.  Imposter: Leute ausschalten, bis er nicht mehr überstimmt werden kann.
@@ -7534,7 +7574,7 @@ function piaPress(l) {
   if (!PIA.on || PIA.over || PIA.t < 0) return false; PIA.lit[l] = .14; let best = -1, bd = PIA_WIN; for (let i = PIA.next; i < PIA.notes.length; i++) { const n = PIA.notes[i]; if (n.t - PIA.t > PIA_WIN) break; const d = Math.abs(n.t - PIA.t); if (n.l === l && !(PIA.by[i] & 1) && d <= bd) { bd = d; best = i; } }
   if (best < 0) { tone(110, .05, 'square', .03); return false; } piaTake(best, 1); if (!PIA.mate.bot) netEmit('p:take', { g: PIA.gid, i: best }, PIA.mate.id); return true;
 }
-function piaEnd(how) { if (PIA.over) return; PIA.over = how; const won = how === 'win', coins = won ? 40 + Math.round(PIA.score * .08) : Math.round(PIA.score * .03), rp = won ? 2 : 0; PIA.pay = { won, coins, rep: rp }; save.coins += coins; save.rep = (save.rep | 0) + rp; gstat('piano', 1, coins); persist(); hubRefresh(); (won ? sfx.win : sfx.deny)(); piaSync();
+function piaEnd(how) { if (PIA.over) return; PIA.over = how; const won = how === 'win', coins = freePay(won ? 40 + Math.round(PIA.score * .08) : Math.round(PIA.score * .03)), rp = won ? 2 : 0; PIA.pay = { won, coins, rep: rp }; save.coins += coins; save.rep = (save.rep | 0) + rp; gstat('piano', 1, coins); persist(); hubRefresh(); (won ? sfx.win : sfx.deny)(); piaSync();
   const E = $('piaEnd'); E.textContent = ''; E.hidden = false; E.append(el('h3', '', won ? 'GESCHAFFT' : how === 'bye' ? 'PARTNER IST RAUS' : 'AUS DEM TAKT'), el('p', 'im-sub', PIA_SONGS[PIA.song].name + ' · ' + PIA.score + ' Punkte mit ' + PIA.mate.name + ' · noch ' + Math.max(0, PIA.lives) + ' Leben'), el('p', 'im-pay' + (won ? ' win' : ''), '+' + coins + ' Geld' + (rp ? ' · +' + rp + ' Ansehen' : '')));
   const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NOCHMAL'), done = el('button', 'cbtn wide ghost2', 'FERTIG'); again.disabled = !PIA.auth || how === 'bye'; if (!PIA.auth) again.textContent = 'Partner startet neu'; again.onclick = () => { audioInit(); sfx.buy(); const m = PIA.mate, sg = PIA.song; if (m && !m.bot && NET.peers.has(m.id)) piaInvite(NET.peers.get(m.id), sg); else piaStart(m, sg); }; done.onclick = () => { sfx.click(); piaOff(); }; bt.append(again, done); E.append(bt); }
 // Begleitung im Takt: Bass auf die Eins, dazu ein leiser Quintton auf den übrigen Schlägen und ein Hauch Becken
@@ -7867,7 +7907,7 @@ const qzOrder = (V, prev) => V.players.map((p, i) => i).sort((a, b) => (V.player
 // Abrechnung, auf jedem Gerät für sich: Geld und Ansehen nach Platz. Pro Quiz nur einmal.
 function qzSettle(V) {
   if (QZ.paidG === V.g) return; QZ.paidG = V.g; const me = V.players.findIndex(p => p.id === save.uid); if (me < 0 || V.players[me].gone) { QZ.res = null; return; }
-  const place = qzOrder(V).indexOf(me), pay = QZ_PAY[place] || [15, 0]; save.coins += pay[0]; save.rep = (save.rep | 0) + pay[1]; gstat('quiz', 1, pay[0]); persist(); hubRefresh(); QZ.res = { place, coins: pay[0], rep: pay[1] };
+  const place = qzOrder(V).indexOf(me), pay = (QZ_PAY[place] || [15, 0]).slice(); pay[0] = freePay(pay[0]); save.coins += pay[0]; save.rep = (save.rep | 0) + pay[1]; gstat('quiz', 1, pay[0]); persist(); hubRefresh(); QZ.res = { place, coins: pay[0], rep: pay[1] };
 }
 /* Musik zum Nachdenken: leise gezupfte Akkordtöne über vier Akkorde, dazu ein Bass auf die Eins und ein Ticken wie eine Uhr.
    Sie läuft nur, solange die Frage offen ist. In den letzten drei Sekunden wird sie schneller und heller. Auflösung und Rangliste bleiben still. */
@@ -8023,7 +8063,7 @@ function c4Clean(o) {
 function c4Push() { const S = C4.S; S.seq++; const pub = c4Pub(), m = S.players[1]; if (m.ctrl === 'net') netEmit('c4:state', pub, m.id); c4Take(c4Clean(JSON.parse(JSON.stringify(pub)))); }
 function c4Take(V) { if (!V) return; C4.V = V; C4.left = V.left; if (V.over === 'match') c4Settle(V); C4.dirty = true; }
 function c4Settle(V) {
-  if (C4.paidG === V.g) return; C4.paidG = V.g; const me = V.players.findIndex(p => p.id === save.uid), won = V.sets[me] >= 2, pay = won ? (V.ai ? C4_PAY[V.lvl] : [80, 3]) : [10, 0]; save.coins += pay[0]; save.rep = (save.rep | 0) + pay[1]; gstat('c4', 1, pay[0]); persist(); hubRefresh(); C4.res = { won, coins: pay[0], rep: pay[1] }; (won ? sfx.win : sfx.deny)();
+  if (C4.paidG === V.g) return; C4.paidG = V.g; const me = V.players.findIndex(p => p.id === save.uid), won = V.sets[me] >= 2, pay = (won ? (V.ai ? C4_PAY[V.lvl] : [80, 3]) : [10, 0]).slice(); pay[0] = freePay(pay[0]); save.coins += pay[0]; save.rep = (save.rep | 0) + pay[1]; gstat('c4', 1, pay[0]); persist(); hubRefresh(); C4.res = { won, coins: pay[0], rep: pay[1] }; (won ? sfx.win : sfx.deny)();
 }
 function c4Tick(dt) {
   if (!C4.on) return; const V = C4.V;
@@ -8425,18 +8465,18 @@ const TW_CARDS = {
 const TW_KEYS = Object.keys(TW_CARDS), TW_PICK = TW_KEYS.filter(k => !TW_CARDS[k].hid), TW_DEF = TW_PICK.slice(0, 8), TW_SPOT = [[4.5, 24.5, 0], [13.5, 24.5, 0], [9, 27.6, 1], [4.5, 5.5, 0], [13.5, 5.5, 0], [9, 2.4, 1]];
 function twDeck() { const d = (Array.isArray(save.twdeck) ? save.twdeck : []).filter((k, i, a) => TW_PICK.includes(k) && a.indexOf(k) === i); return d.length === 8 ? d : TW_DEF.slice(); }
 function twNew(players, decks) {
-  const S = { g: Math.random().toString(36).slice(2, 8), t: 0, ph: 'play', ot: false, en: [5, 5], sc: [0, 0], win: -2, nid: 7, ents: [], tw: [], ev: [], out: [], players, hand: [], queue: [], think: [2, 2] };
-  for (let s = 0; s < 2; s++) { const q = decks[s].slice(); for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [q[i], q[j]] = [q[j], q[i]]; } S.hand[s] = q.splice(0, 4); S.queue[s] = q; }
+  const S = { g: Math.random().toString(36).slice(2, 8), t: 0, ph: 'play', ot: false, en: players.map(() => 5), sc: [0, 0], win: -2, nid: 7, ents: [], tw: [], ev: [], out: [], players, hand: [], queue: [], think: players.map(() => 2) };
+  for (let s = 0; s < players.length; s++) { const q = decks[s].slice(); for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [q[i], q[j]] = [q[j], q[i]]; } S.hand[s] = q.splice(0, 4); S.queue[s] = q; }
   TW_SPOT.forEach(([x, y, main], i) => { const e = { id: i + 1, s: i < 3 ? 0 : 1, k: -1, kind: 't', main, x, y, hp: main ? 2600 : 1500, mx: main ? 2600 : 1500, d: main ? 95 : 75, iv: main ? 1 : .9, rg: 6.2, at: 0, r: main ? 1.25 : 1, awake: !main, stun: 0 }; S.ents.push(e); S.tw.push(e); }); return S;
 }
 function twSpawn(S, side, key, x, y) { const c = TW_CARDS[key]; S.ents.push({ id: S.nid++, s: side, k: TW_KEYS.indexOf(key), kind: c.t === 'b' ? 'b' : 'u', x: clamp(x, .6, TW_W - .6), y: clamp(y, .6, TW_H - .6), hp: c.hp, mx: c.hp, d: c.d || 0, iv: c.iv || 1, rg: c.rg || 0, sp: c.sp || 0, at: .6, r: c.sz || (c.t === 'b' ? .85 : .42), air: !!c.air, onlyB: !!c.onlyB, spl: c.spl || 0, life: c.life || 0, sw: c.spawn ? c.every : 0, swT: 1.2, stun: 0, lane: x < 9 ? 0 : 1 }); }
 // darf Seite s hier etwas hinstellen? Figuren und Gebäude nur auf die eigene Hälfte, Würfe überallhin.
 const twZone = (s, c, y) => c.t === 's' ? y >= .5 && y <= TW_H - .5 : s ? y >= .8 && y <= 13.3 : y >= 16.7 && y <= TW_H - .8;
 // eine Karte ausspielen. false = nicht erlaubt (nicht auf der Hand, zu wenig Energie, falsche Hälfte).
-function twPlay(S, side, key, x, y) {
-  const c = TW_CARDS[key]; if (!S || S.ph !== 'play' || !c || c.hid || !(side === 0 || side === 1) || !isFinite(x) || !isFinite(y)) return false; const h = S.hand[side], i = h.indexOf(key); if (i < 0 || S.en[side] < c.c) return false; x = clamp(x, .8, TW_W - .8); if (!twZone(side, c, y)) return false;
+function twPlay(S, pl, key, x, y) {
+  const c = TW_CARDS[key]; if (!S || S.ph !== 'play' || !c || c.hid || !S.players[pl] || !isFinite(x) || !isFinite(y)) return false; const side = pl % 2, h = S.hand[pl], i = h.indexOf(key); if (i < 0 || S.en[pl] < c.c) return false; x = clamp(x, .8, TW_W - .8); if (!twZone(side, c, y)) return false;
   if (c.t !== 's') for (const t of S.tw) if (t.hp > 0 && Math.hypot(t.x - x, t.y - y) < t.r + .7) { const a = Math.atan2(y - t.y, x - t.x) || (side ? 1.57 : -1.57); x = t.x + Math.cos(a) * (t.r + .75); y = t.y + Math.sin(a) * (t.r + .75); }
-  S.en[side] -= c.c; S.queue[side].push(key); h[i] = S.queue[side].shift(); S.ev.push(['p', TW_KEYS.indexOf(key), +x.toFixed(1), +y.toFixed(1), side]);
+  S.en[pl] -= c.c; S.queue[pl].push(key); h[i] = S.queue[pl].shift(); S.ev.push(['p', TW_KEYS.indexOf(key), +x.toFixed(1), +y.toFixed(1), side]);
   if (c.t === 's') { for (const o of S.ents) { if (o.s === side || o.hp <= 0) continue; if (Math.hypot(o.x - x, o.y - y) > c.r + o.r * .6) continue; twDmg(S, o, o.kind === 't' ? c.d * .35 : c.d); if (c.stun && o.kind !== 't') o.stun = Math.max(o.stun, c.stun); } }
   else { const n = c.cnt || 1; for (let j = 0; j < n; j++) { const a = j / n * 6.283 + .5; twSpawn(S, side, key, x + (n > 1 ? Math.cos(a) * .55 : 0), y + (n > 1 ? Math.sin(a) * .55 : 0)); } }
   return true;
@@ -8449,7 +8489,7 @@ function twHit(S, e, tg) {
 function twOver(S, win) { S.ph = 'over'; S.win = win; S.ev.push(['e']); }
 // ein Rechenschritt
 function twStep(S, dt) {
-  if (S.ph !== 'play') return; S.t += dt; const rate = TW_REGEN * (S.ot ? 2 : 1), E = S.ents; for (let s = 0; s < 2; s++) { S.en[s] = Math.min(TW_EMAX, S.en[s] + rate * dt); if (S.players[s].ctrl === 'ai' && (S.think[s] -= dt) <= 0) { S.think[s] = rand(.8, 1.5); twAi(S, s); } }
+  if (S.ph !== 'play') return; S.t += dt; const rate = TW_REGEN * (S.ot ? 2 : 1) * (S.players.length > 2 ? .7 : 1), E = S.ents; for (let s = 0; s < S.players.length; s++) { S.en[s] = Math.min(TW_EMAX, S.en[s] + rate * dt); if (S.players[s].ctrl === 'ai' && (S.think[s] -= dt) <= 0) { S.think[s] = rand(.8, 1.5); twAi(S, s); } }
   for (let n = E.length, i = 0; i < n; i++) { const e = E[i]; if (e.hp <= 0) continue; if (e.stun > 0) { e.stun -= dt; continue; } if (e.at > 0) e.at -= dt;
     if (e.kind === 'b') { e.hp -= e.mx / e.life * dt; if (e.sw && (e.swT -= dt) <= 0) { e.swT = e.sw; twSpawn(S, e.s, 'gast', e.x, e.y + (e.s ? 1 : -1)); } if (!e.d) continue; }
     if (e.kind === 't' && !e.awake) continue;
@@ -8471,40 +8511,44 @@ function twStep(S, dt) {
   else if (S.ot && S.t >= TW_TIME + TW_OT) { const hp = s => S.tw.slice(s * 3, s * 3 + 3).reduce((a, t) => a + Math.max(0, t.hp), 0), a = hp(0), b = hp(1); twOver(S, Math.abs(a - b) < 1 ? -1 : a > b ? 0 : 1); } /* immer noch gleich: wer mehr Substanz übrig hat */
 }
 // Computer-Gegner: verteidigt, wenn jemand auf seiner Hälfte steht, sonst spart er und drückt dann eine Gasse
-function twAi(S, s) {
-  const en = S.en[s], hand = S.hand[s].filter(k => TW_CARDS[k].c <= en), fwd = s ? 1 : -1, home = y => s ? y < 15 : y > 15; if (!hand.length) return;
+function twAi(S, pl) {
+  const s = pl % 2, en = S.en[pl], hand = S.hand[pl].filter(k => TW_CARDS[k].c <= en), fwd = s ? 1 : -1, home = y => s ? y < 15 : y > 15; if (!hand.length) return;
   const foes = S.ents.filter(e => e.s !== s && e.hp > 0 && e.kind === 'u'), near = foes.filter(e => home(e.y)), by = (a, f) => a.slice().sort((x, y) => f(y) - f(x))[0];
-  for (const k of hand) { const c = TW_CARDS[k]; if (c.t !== 's') continue; for (const f of foes) { const n = foes.filter(o => Math.hypot(o.x - f.x, o.y - f.y) < c.r).length; if (n >= 3 || (n >= 2 && en >= 8)) { twPlay(S, s, k, f.x, f.y); return; } } const low = S.tw.find(t => t.s !== s && t.hp > 0 && t.hp <= c.d * .35); if (low && c.d) { twPlay(S, s, k, low.x, low.y); return; } }
+  for (const k of hand) { const c = TW_CARDS[k]; if (c.t !== 's') continue; for (const f of foes) { const n = foes.filter(o => Math.hypot(o.x - f.x, o.y - f.y) < c.r).length; if (n >= 3 || (n >= 2 && en >= 8)) { twPlay(S, pl, k, f.x, f.y); return; } } const low = S.tw.find(t => t.s !== s && t.hp > 0 && t.hp <= c.d * .35); if (low && c.d) { twPlay(S, pl, k, low.x, low.y); return; } }
   const units = hand.filter(k => TW_CARDS[k].t === 'u'), blds = hand.filter(k => TW_CARDS[k].t === 'b');
-  if (near.length) { const f = by(near, e => (s ? -e.y : e.y)), pool = units.filter(k => !TW_CARDS[k].onlyB), k = f.air ? pool.find(k => TW_CARDS[k].rg >= 2) || blds.find(k => TW_CARDS[k].d) : pool.length ? pick(pool) : blds[0]; if (k) { twPlay(S, s, k, f.x + rand(-.8, .8), clamp(f.y - fwd * 2.4, s ? 1.5 : 17, s ? 13 : 28.5)); return; } }
+  if (near.length) { const f = by(near, e => (s ? -e.y : e.y)), pool = units.filter(k => !TW_CARDS[k].onlyB), k = f.air ? pool.find(k => TW_CARDS[k].rg >= 2) || blds.find(k => TW_CARDS[k].d) : pool.length ? pick(pool) : blds[0]; if (k) { twPlay(S, pl, k, f.x + rand(-.8, .8), clamp(f.y - fwd * 2.4, s ? 1.5 : 17, s ? 13 : 28.5)); return; } }
   const push = S.ents.some(e => e.s === s && e.kind === 'u' && e.hp > 0 && !home(e.y)); if (en < (push ? 4 : S.ot ? 5 : 6.5) && S.t > 4) return; /* sparen für einen ordentlichen Angriff, aber einen laufenden Angriff sofort nachfüttern */
   const lane = (() => { const t0 = S.tw[(1 - s) * 3], t1 = S.tw[(1 - s) * 3 + 1]; if (t0.hp <= 0 && t1.hp > 0) return 0; if (t1.hp <= 0 && t0.hp > 0) return 1; const mine = S.ents.filter(e => e.s === s && e.kind === 'u' && e.hp > 0); if (mine.length) return mine[0].lane; return t0.hp / t0.mx < t1.hp / t1.mx - .1 ? 0 : t1.hp / t1.mx < t0.hp / t0.mx - .1 ? 1 : Math.random() < .5 ? 0 : 1; })(), lx = TW_BR[lane];
-  if (blds.length && Math.random() < .35 && !S.ents.some(e => e.s === s && e.kind === 'b' && e.hp > 0)) { twPlay(S, s, blds[0], 9 + rand(-2, 2), s ? 9 : 21); return; }
-  if (!units.length) return; const tank = units.find(k => TW_CARDS[k].hp >= 1200), k = tank && Math.random() < .6 ? tank : pick(units), c = TW_CARDS[k]; twPlay(S, s, k, lx + rand(-.9, .9), c.hp >= 1200 ? (s ? 6.5 : 23.5) : (s ? 11.5 : 18.5));
+  if (blds.length && Math.random() < .35 && !S.ents.some(e => e.s === s && e.kind === 'b' && e.hp > 0)) { twPlay(S, pl, blds[0], 9 + rand(-2, 2), s ? 9 : 21); return; }
+  if (!units.length) return; const tank = units.find(k => TW_CARDS[k].hp >= 1200), k = tank && Math.random() < .6 ? tank : pick(units), c = TW_CARDS[k]; twPlay(S, pl, k, lx + rand(-.9, .9), c.hp >= 1200 ? (s ? 6.5 : 23.5) : (s ? 11.5 : 18.5));
 }
 
 /* ---------- Start, Leitung, Abrechnung ---------- */
-function twStart(mate) {
-  const ai = !mate || mate.bot, L = [{ id: save.uid, name: netName(save.nick) || 'Du', ctrl: 'local' }, { id: mate ? mate.id : 'cpu', name: mate ? mate.name : 'Computer', ctrl: ai ? 'ai' : 'net' }], mine = twDeck(), other = ai ? TW_PICK.slice().sort(() => Math.random() - .5).slice(0, 8) : (TW.decks && TW.decks[mate.id]) || TW_DEF.slice();
-  TW.S = twNew(L, [mine, other]); TW.auth = true; TW.me = 0; TW.mate = mate || null; TW.q = 0; TW.snapT = 0; twShow(); TW.V = twView(); if (!ai) twSend();
+function twStart(mate) { twBegin([twSeat(mate)]); TW.mate = mate || null; TW.four = false; }
+// zu viert: der Erste aus der Liste spielt mit mir, die anderen gegen uns. Freie Plätze übernimmt der Computer.
+function twStart4(list) { const L = (list || []).slice(0, 3); twBegin([twSeat(L[1], 'Computer 1'), twSeat(L[0], 'Computer-Partner'), twSeat(L[2], 'Computer 2')]); TW.mate = null; TW.four = true; }
+const twSeat = (q, cpu) => q && !q.bot ? { id: q.id, name: q.name, ctrl: 'net' } : { id: 'cpu' + Math.random().toString(36).slice(2, 6), name: q ? q.name : cpu || 'Computer', ctrl: 'ai' };
+function twBegin(others) {
+  const L = [{ id: save.uid, name: netName(save.nick) || 'Du', ctrl: 'local' }].concat(others), decks = L.map((p, i) => i === 0 ? twDeck() : p.ctrl === 'ai' ? TW_PICK.slice().sort(() => Math.random() - .5).slice(0, 8) : (TW.decks && TW.decks[p.id]) || TW_DEF.slice());
+  TW.S = twNew(L, decks); TW.auth = true; TW.me = 0; TW.pi = 0; TW.q = 0; TW.snapT = 0; twShow(); TW.V = twView(); twSend();
 }
 // was der Gegner bekommt: nur seine eigene Hand und Energie, dazu alles, was auf dem Feld steht
-function twSnap(S) { const r1 = v => Math.round(v * 10) / 10; return { g: S.g, q: ++TW.q, t: r1(S.t), ph: S.ph, ot: S.ot ? 1 : 0, sc: S.sc.slice(), win: S.win, en: r1(S.en[1]), h: S.hand[1].map(k => TW_KEYS.indexOf(k)), nx: TW_KEYS.indexOf(S.queue[1][0]), T: S.tw.map(t => [Math.max(0, Math.round(t.hp)), t.awake ? 1 : 0]), E: S.ents.filter(e => e.kind !== 't' && e.hp > 0).slice(0, 70).map(e => [e.id, e.k, e.s, Math.round(e.x * 10), Math.round(e.y * 10), Math.max(1, Math.round(e.hp / e.mx * 100)), e.stun > 0 ? 1 : 0]), F: S.out.splice(0, 40), p: S.players.map(p => ({ id: p.id, name: p.name })) }; }
-function twSend() { const S = TW.S, m = S.players[1]; if (m.ctrl !== 'net') { S.out.length = 0; return; } netEmit('w:state', twSnap(S), m.id); }
+function twSnap(S, i, F) { const r1 = v => Math.round(v * 10) / 10; return { g: S.g, q: TW.q, me: i, t: r1(S.t), ph: S.ph, ot: S.ot ? 1 : 0, sc: S.sc.slice(), win: S.win, en: r1(S.en[i]), h: S.hand[i].map(k => TW_KEYS.indexOf(k)), nx: TW_KEYS.indexOf(S.queue[i][0]), T: S.tw.map(t => [Math.max(0, Math.round(t.hp)), t.awake ? 1 : 0]), E: S.ents.filter(e => e.kind !== 't' && e.hp > 0).slice(0, 70).map(e => [e.id, e.k, e.s, Math.round(e.x * 10), Math.round(e.y * 10), Math.max(1, Math.round(e.hp / e.mx * 100)), e.stun > 0 ? 1 : 0]), F, p: S.players.map(p => ({ id: p.id, name: p.name })) }; }
+function twSend() { const S = TW.S, F = S.out.splice(0, 40); TW.q++; S.players.forEach((p, i) => { if (i && p.ctrl === 'net') netEmit('w:state', twSnap(S, i, F), p.id); }); }
 // Ansicht für die Anzeige, auf beiden Geräten gleich aufgebaut
 function twView() { const S = TW.S; return { g: S.g, t: S.t, ph: S.ph, ot: S.ot, sc: S.sc, win: S.win, en: S.en[0], hand: S.hand[0], next: S.queue[0][0], T: S.tw.map(t => ({ x: t.x, y: t.y, s: t.s, main: t.main, hp: Math.max(0, t.hp), mx: t.mx, awake: t.awake })), E: S.ents.filter(e => e.kind !== 't' && e.hp > 0).map(e => ({ id: e.id, k: e.k, s: e.s, x: e.x, y: e.y, hp: e.hp / e.mx * 100, stun: e.stun > 0 })), players: S.players }; }
 function twClean(o) {
-  if (!o || !Array.isArray(o.T) || o.T.length !== 6 || !Array.isArray(o.E) || !Array.isArray(o.p) || o.p.length !== 2 || !Array.isArray(o.h)) return null; const int = (v, a, b) => clamp(v | 0, a, b), key = i => TW_PICK[TW_PICK.indexOf(TW_KEYS[i | 0])] || TW_PICK[0];
-  return { g: String(o.g).slice(0, 8), q: int(o.q, 0, 1e7), t: clamp(+o.t || 0, 0, 999), ph: o.ph === 'over' ? 'over' : 'play', ot: !!o.ot, sc: [int(o.sc && o.sc[0], 0, 3), int(o.sc && o.sc[1], 0, 3)], win: int(o.win, -2, 1), en: clamp(+o.en || 0, 0, TW_EMAX), hand: o.h.slice(0, 4).map(key), next: key(o.nx), T: o.T.map((t, i) => ({ x: TW_SPOT[i][0], y: TW_SPOT[i][1], s: i < 3 ? 0 : 1, main: TW_SPOT[i][2], mx: TW_SPOT[i][2] ? 2600 : 1500, hp: int(t && t[0], 0, 2600), awake: !!(t && t[1]) })),
+  if (!o || !Array.isArray(o.T) || o.T.length !== 6 || !Array.isArray(o.E) || !Array.isArray(o.p) || (o.p.length !== 2 && o.p.length !== 4) || !Array.isArray(o.h)) return null; const int = (v, a, b) => clamp(v | 0, a, b), key = i => TW_PICK[TW_PICK.indexOf(TW_KEYS[i | 0])] || TW_PICK[0];
+  return { g: String(o.g).slice(0, 8), q: int(o.q, 0, 1e7), me: int(o.me, 1, 3), t: clamp(+o.t || 0, 0, 999), ph: o.ph === 'over' ? 'over' : 'play', ot: !!o.ot, sc: [int(o.sc && o.sc[0], 0, 3), int(o.sc && o.sc[1], 0, 3)], win: int(o.win, -2, 1), en: clamp(+o.en || 0, 0, TW_EMAX), hand: o.h.slice(0, 4).map(key), next: key(o.nx), T: o.T.map((t, i) => ({ x: TW_SPOT[i][0], y: TW_SPOT[i][1], s: i < 3 ? 0 : 1, main: TW_SPOT[i][2], mx: TW_SPOT[i][2] ? 2600 : 1500, hp: int(t && t[0], 0, 2600), awake: !!(t && t[1]) })),
     E: o.E.slice(0, 80).filter(e => Array.isArray(e) && TW_KEYS[e[1] | 0]).map(e => ({ id: e[0] | 0, k: int(e[1], 0, TW_KEYS.length - 1), s: e[2] ? 1 : 0, x: clamp(e[3] / 10 || 0, 0, TW_W), y: clamp(e[4] / 10 || 0, 0, TW_H), hp: int(e[5], 1, 100), stun: !!e[6] })), F: (Array.isArray(o.F) ? o.F : []).slice(0, 40).filter(Array.isArray), players: o.p.map(p => ({ id: String(p && p.id).slice(0, 24), name: netName(p && p.name) || 'Gast' })) };
 }
 function twSettle(V) {
-  if (V.ph !== 'over' || TW.paidG === V.g) return; TW.paidG = V.g; const draw = V.win < 0, won = V.win === TW.me, ai = TW.auth && TW.S.players[1].ctrl === 'ai', pay = draw ? [30, 1] : won ? (ai ? [60, 2] : [100, 4]) : [15, 0]; save.coins += pay[0]; save.rep = (save.rep | 0) + pay[1]; gstat('turm', 1, pay[0]); persist(); hubRefresh(); TW.res = { draw, won, coins: pay[0], rep: pay[1] }; (won ? sfx.win : sfx.deny)();
+  if (V.ph !== 'over' || TW.paidG === V.g) return; TW.paidG = V.g; const draw = V.win < 0, won = V.win === TW.me, ai = TW.auth && TW.S.players.slice(1).every(p => p.ctrl === 'ai'), pay = draw ? [30, 1] : won ? (ai ? [60, 2] : [100, 4]) : [15, 0]; pay[0] = freePay(pay[0]); save.coins += pay[0]; save.rep = (save.rep | 0) + pay[1]; gstat('turm', 1, pay[0]); persist(); hubRefresh(); TW.res = { draw, won, coins: pay[0], rep: pay[1] }; (won ? sfx.win : sfx.deny)();
 }
 function twTick(dt) {
   if (!TW.on) return; const S = TW.S;
   if (TW.auth && S) { const steps = Math.max(1, Math.min(4, Math.round(dt / (1 / 30)))); for (let i = 0; i < steps; i++) twStep(S, dt / steps); twFx(S.ev, true); for (const e of S.ev) S.out.push(e); S.ev.length = 0; if (S.out.length > 80) S.out.splice(0, S.out.length - 80); TW.V = twView(); if ((TW.snapT -= dt) <= 0 || (S.ph === 'over' && !TW.sentOver)) { TW.snapT = .2; if (S.ph === 'over') TW.sentOver = true; twSend(); } }
-  else if (TW.V && TW.V.ph === 'play') { TW.V.t += dt; TW.V.en = Math.min(TW_EMAX, TW.V.en + TW_REGEN * (TW.V.ot ? 2 : 1) * dt); }
+  else if (TW.V && TW.V.ph === 'play') { TW.V.t += dt; TW.V.en = Math.min(TW_EMAX, TW.V.en + TW_REGEN * (TW.V.ot ? 2 : 1) * (TW.V.players.length > 2 ? .7 : 1) * dt); }
   const V = TW.V; if (!V) return; twSettle(V); twHud(V); twDraw(V, dt);
 }
 function twMine(key, vx, vy) { // vx, vy in meiner Ansicht
@@ -8513,17 +8557,17 @@ function twMine(key, vx, vy) { // vx, vy in meiner Ansicht
 }
 function twShow() { if (!TW.on) cribClose(); CRIB.panel = 'turm'; hJoyEnd(); $('joy').hidden = true; CRIB.keys = {}; TW.on = true; TW.sel = -1; TW.fx = []; TW.disp = {}; TW.res = null; TW.handK = ''; TW.sentOver = false; TW.endShown = false; show('twUi', true); $('twEnd').hidden = true; musicMix(900, 1, .8); twSize(); }
 function twHide() { if (!TW.on) return; TW.on = false; TW.auth = false; TW.S = null; TW.V = null; show('twUi', false); musicMix(5200, 1, 0); if (CRIB.panel === 'turm') cribClose(); }
-function twQuit() { const V = TW.V; if (TW.on && V) { if (TW.auth) { const m = TW.S.players[1]; if (m.ctrl === 'net') netEmit('w:state', { g: V.g, off: 1 }, m.id); } else { TW.leftG = V.g; netEmit('w:bye', { g: V.g }, V.players[0].id); } } twHide(); }
+function twQuit() { const V = TW.V; if (TW.on && V) { if (TW.auth) { for (const m of TW.S.players) if (m.ctrl === 'net') netEmit('w:state', { g: V.g, off: 1 }, m.id); } else { TW.leftG = V.g; netEmit('w:bye', { g: V.g }, V.players[0].id); } } twHide(); }
 netOn('w:deck', (d, q) => { if (!d || !q || !Array.isArray(d.d)) return; const k = d.d.filter((x, i, a) => TW_PICK.includes(x) && a.indexOf(x) === i); (TW.decks || (TW.decks = {}))[q.id] = k.length === 8 ? k : null; });
 netOn('join', (a, b) => { const q = b || a; if (q && q.id && !q.bot) netEmit('w:deck', { d: twDeck() }, q.id); }); /* jeder Neue erfährt mein Deck, damit ein Duell sofort damit starten kann */
 netOn('w:state', (d, q) => {
   if (!d || !q || TW.auth) return; if (d.off) { if (TW.on && TW.V && TW.V.g === d.g && TW.V.players[0].id === q.id) { if (TW.V.ph !== 'over') cribSay(q.name + ' hat das Duell beendet'); twHide(); } return; }
-  const V = twClean(d); if (!V || V.g === TW.leftG || V.players[0].id !== q.id || V.players[1].id !== save.uid) return; const fresh = !TW.on || !TW.V || TW.V.g !== V.g;
+  const V = twClean(d); if (!V || V.g === TW.leftG || V.players[0].id !== q.id || !V.players[V.me] || V.players[V.me].id !== save.uid) return; const fresh = !TW.on || !TW.V || TW.V.g !== V.g;
   if (fresh && (!rqExpect('turm', q.id) || APP.state !== 'CRIB' || cribBusy('TW'))) { netEmit('w:bye', { g: V.g }, q.id); return; } if (!fresh && V.q <= TW.V.q) return;
-  if (fresh) { TW.me = 1; TW.S = null; twShow(); cribSay(q.name + ' fordert dich zum Blockkrieg'); } TW.V = V; twFx(V.F, false);
+  if (fresh) { TW.me = V.me % 2; TW.pi = V.me; TW.S = null; twShow(); cribSay(q.name + ' fordert dich zum Blockkrieg'); } TW.V = V; twFx(V.F, false);
 });
-netOn('w:play', (d, q) => { const S = TW.S; if (!TW.auth || !S || !d || d.g !== S.g || S.players[1].id !== q.id || S.players[1].ctrl !== 'net') return; twPlay(S, 1, TW_KEYS[d.c | 0], +d.x, +d.y); });
-function twGone(q) { const S = TW.S; if (!TW.on) return; if (TW.auth && S && S.players[1].id === q.id && S.players[1].ctrl === 'net') { S.players[1].ctrl = 'ai'; cribSay(q.name + ' ist raus. Der Computer übernimmt'); } else if (!TW.auth && TW.V && TW.V.players[0].id === q.id) { if (TW.V.ph !== 'over') cribSay(q.name + ' ist weg. Das Duell ist vorbei'); twHide(); } }
+netOn('w:play', (d, q) => { const S = TW.S; if (!TW.auth || !S || !d || d.g !== S.g) return; const i = S.players.findIndex((p, j) => j && p.id === q.id && p.ctrl === 'net'); if (i > 0) twPlay(S, i, TW_KEYS[d.c | 0], +d.x, +d.y); });
+function twGone(q) { const S = TW.S; if (!TW.on) return; if (TW.auth && S && S.players.some((p, j) => j && p.id === q.id && p.ctrl === 'net')) { for (const p of S.players) if (p.id === q.id) p.ctrl = 'ai'; cribSay(q.name + ' ist raus. Der Computer übernimmt'); } else if (!TW.auth && TW.V && TW.V.players[0].id === q.id) { if (TW.V.ph !== 'over') cribSay(q.name + ' ist weg. Das Duell ist vorbei'); twHide(); } }
 netOn('w:bye', (d, q) => { if (d && TW.V && d.g === TW.V.g) twGone(q); }); netOn('leave', twGone);
 
 /* ---------- Effekte ---------- */
@@ -8595,17 +8639,19 @@ function twDraw(V, dt) {
   c.restore();
 }
 // Leiste oben, Energie und Hand. Wird nur angefasst, wenn sich etwas geändert hat.
+// Namen einer Seite für die Leiste: der eigene Platz heißt „Du“
+const twNames = (V, side) => V.players.map((p, i) => i % 2 === side ? (i === (TW.pi | 0) && side === TW.me ? 'Du' : p.name) : '').filter(Boolean).join(' & ');
 function twHud(V) {
   const me = TW.me, left = V.ot ? TW_TIME + TW_OT - V.t : TW_TIME - V.t, sec = Math.max(0, Math.ceil(left)), en = Math.floor(V.en), hk = V.hand.join() + '|' + V.next + '|' + en + '|' + TW.sel + '|' + V.ph + V.sc + sec + V.ot;
   if (hk === TW.handK) { $('twEnFill').style.width = (V.en / TW_EMAX * 100).toFixed(1) + '%'; return; } TW.handK = hk;
-  $('twTime').textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); $('twTime').className = 'tw-time' + (V.ot ? ' ot' : sec <= 30 ? ' low' : ''); $('twFoe').textContent = V.players[1 - me].name; $('twMe').textContent = 'Du'; $('twScF').textContent = '★'.repeat(V.sc[1 - me]) + '☆'.repeat(3 - V.sc[1 - me]); $('twScM').textContent = '★'.repeat(V.sc[me]) + '☆'.repeat(3 - V.sc[me]);
+  $('twTime').textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); $('twTime').className = 'tw-time' + (V.ot ? ' ot' : sec <= 30 ? ' low' : ''); $('twFoe').textContent = twNames(V, 1 - me); $('twMe').textContent = twNames(V, me); $('twScF').textContent = '★'.repeat(V.sc[1 - me]) + '☆'.repeat(3 - V.sc[1 - me]); $('twScM').textContent = '★'.repeat(V.sc[me]) + '☆'.repeat(3 - V.sc[me]);
   $('twEnFill').style.width = (V.en / TW_EMAX * 100).toFixed(1) + '%'; $('twEnN').textContent = en;
   const Hd = $('twHand'); if (Hd.dataset.k !== V.hand.join() + V.next) { Hd.dataset.k = V.hand.join() + V.next; Hd.textContent = ''; V.hand.forEach((key, i) => { const d = TW_CARDS[key], b = el('button', 'tw-card'), im = el('img', ''); im.src = twIcon(key); im.alt = ''; im.draggable = false; b.dataset.i = i; b.append(el('u', '', String(d.c)), im, el('b', '', d.n)); b.onpointerdown = e => { e.preventDefault(); audioInit(); TW.sel = TW.sel === i ? -1 : i; TW.drag = { i, x: e.clientX, y: e.clientY, moved: false }; tone(520, .03, 'triangle', .06); TW.handK = ''; }; Hd.append(b); }); const nx = el('div', 'tw-next'), im = el('img', ''); im.src = twIcon(V.next); im.alt = ''; nx.append(el('small', '', 'Danach'), im); Hd.append(nx); }
   [...Hd.querySelectorAll('.tw-card')].forEach((b, i) => { const d = TW_CARDS[V.hand[i]]; b.classList.toggle('off', V.en < d.c); b.classList.toggle('sel', TW.sel === i); });
   const sel = TW.sel >= 0 ? TW_CARDS[V.hand[TW.sel]] : null; $('twTip').textContent = V.ph !== 'play' ? '' : sel ? (sel.t === 's' ? sel.n + ': tipp aufs Feld, egal wo. ' : sel.n + ': tipp auf deine Hälfte. ') + sel.tag : 'Karte antippen, dann aufs Feld tippen. Oder die Karte aufs Feld ziehen.';
   const E = $('twEnd'); if (V.ph === 'over' && !TW.endShown) { TW.endShown = true; TW.sel = -1; const R = TW.res || { draw: false, won: false, coins: 0, rep: 0 }; E.textContent = ''; E.hidden = false;
-    E.append(el('h3', '', R.draw ? 'UNENTSCHIEDEN' : R.won ? 'DU GEWINNST!' : V.players[1 - me].name.toUpperCase() + ' GEWINNT'), el('p', 'tw-stars', '★'.repeat(V.sc[me]) + '☆'.repeat(3 - V.sc[me]) + '  :  ' + '★'.repeat(V.sc[1 - me]) + '☆'.repeat(3 - V.sc[1 - me])), el('p', 'im-sub', V.sc[me] === 3 || V.sc[1 - me] === 3 ? 'Das Hauptquartier ist gefallen.' : R.draw ? 'Gleich viele Läden, gleich viel Substanz.' : V.sc[0] === V.sc[1] ? 'Gleich viele Läden. Entschieden hat, wer mehr Substanz übrig hatte.' : 'Mehr Läden zerlegt.'), el('p', 'im-pay' + (R.won ? ' win' : ''), '+' + R.coins + ' Geld' + (R.rep ? ' · +' + R.rep + ' Ansehen' : '')));
-    const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NOCHMAL'), done = el('button', 'cbtn wide ghost2', 'FERTIG'); if (!TW.auth) { again.disabled = true; again.textContent = 'Gegner startet neu'; } again.onclick = () => { audioInit(); sfx.buy(); const m = TW.mate && !TW.mate.bot && NET.peers.has(TW.mate.id) ? NET.peers.get(TW.mate.id) : null; if (m) twInvite(m); else twStart(TW.mate && TW.mate.bot && NET.peers.has(TW.mate.id) ? TW.mate : null); }; done.onclick = () => { sfx.click(); twQuit(); }; bt.append(again, done); E.append(bt); }
+    E.append(el('h3', '', R.draw ? 'UNENTSCHIEDEN' : R.won ? (V.players.length > 2 ? 'IHR GEWINNT!' : 'DU GEWINNST!') : twNames(V, 1 - me).toUpperCase() + (V.players.length > 2 ? ' GEWINNEN' : ' GEWINNT')), el('p', 'tw-stars', '★'.repeat(V.sc[me]) + '☆'.repeat(3 - V.sc[me]) + '  :  ' + '★'.repeat(V.sc[1 - me]) + '☆'.repeat(3 - V.sc[1 - me])), el('p', 'im-sub', V.sc[me] === 3 || V.sc[1 - me] === 3 ? 'Das Hauptquartier ist gefallen.' : R.draw ? 'Gleich viele Läden, gleich viel Substanz.' : V.sc[0] === V.sc[1] ? 'Gleich viele Läden. Entschieden hat, wer mehr Substanz übrig hatte.' : 'Mehr Läden zerlegt.'), el('p', 'im-pay' + (R.won ? ' win' : ''), '+' + R.coins + ' Geld' + (R.rep ? ' · +' + R.rep + ' Ansehen' : '')));
+    const bt = el('div', 'games two'), again = el('button', 'cbtn wide', 'NOCHMAL'), done = el('button', 'cbtn wide ghost2', 'FERTIG'); if (!TW.auth) { again.disabled = true; again.textContent = 'Gegner startet neu'; } again.onclick = () => { audioInit(); sfx.buy(); if (TW.four) { const real = TW.S.players.some(p => p.ctrl === 'net'); twQuit(); if (real) twInvite4(); else twStart4([]); return; } const m = TW.mate && !TW.mate.bot && NET.peers.has(TW.mate.id) ? NET.peers.get(TW.mate.id) : null; if (m) twInvite(m); else twStart(TW.mate && TW.mate.bot && NET.peers.has(TW.mate.id) ? TW.mate : null); }; done.onclick = () => { sfx.click(); twQuit(); }; bt.append(again, done); E.append(bt); }
 }
 function twInit() {
   const cv = $('twCv'), at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * TW_W, (e.clientY - r.top) / r.height * TW_H, e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom]; };
@@ -8615,13 +8661,15 @@ function twInit() {
   addEventListener('pointerup', e => { const d = TW.drag; TW.drag = null; if (!TW.on || !d || !d.moved) return; const p = at(e); if (p[2]) { TW.sel = d.i; place(e); } }); addEventListener('resize', () => { if (TW.on) twSize(); });
   $('twLeave').onclick = () => { sfx.click(); twQuit(); };
 }
+const twInvite4 = () => rqPick({ game: 'turm', label: 'Blockkrieg 2 gegen 2', who: rqHere().slice(0, 3), start: L => twStart4(L) });
 const twInvite = q => rqAsk({ game: 'turm', label: 'Blockkrieg', who: [q], start: L => twStart({ id: L[0].id, name: L[0].name, bot: !!L[0].bot }), solo: () => twStart(null) });
 function twPanel(P) {
   P.classList.add('tw-panel'); P.append(el('p', 'cp-note first', 'Zwei Gassen, pro Seite zwei Eckläden und ein Hauptquartier. Spiel Karten mit Energie aus und zerleg mehr Läden als dein Gegner. Drei Minuten, bei Gleichstand eine Minute Verlängerung mit doppelter Energie.'));
   const deck = TW.deck || (TW.deck = twDeck()), head = el('h3', 'wr-h', ''), grid = el('div', 'tw-deck'), btns = el('div', ''), upd = () => { head.textContent = 'Dein Deck: ' + deck.length + ' von 8'; [...grid.children].forEach(t => t.classList.toggle('on', deck.includes(t.dataset.k))); [...btns.querySelectorAll('button')].forEach(b => { b.disabled = deck.length !== 8; }); if (deck.length === 8) { save.twdeck = deck.slice(); persist(); netEmit('w:deck', { d: deck }); } };
   for (const key of TW_PICK) { const d = TW_CARDS[key], t = el('button', 'tw-pick'), im = el('img', ''); im.src = twIcon(key); im.alt = ''; t.dataset.k = key; const st = d.t === 's' ? 'Wurf · Schaden ' + d.d : d.t === 'b' ? 'Gebäude · Leben ' + d.hp : (d.cnt ? d.cnt + ' × ' : '') + 'Leben ' + d.hp + ' · Schaden ' + d.d + ' · ' + (d.sp >= 2 ? 'schnell' : d.sp >= 1.3 ? 'normal' : 'langsam') + (d.rg >= 2 ? ' · Reichweite ' + d.rg : ''); t.append(el('u', '', String(d.c)), im, el('b', '', d.n), el('small', '', st), el('span', '', d.tag)); t.onclick = () => { const i = deck.indexOf(key); if (i >= 0) deck.splice(i, 1); else if (deck.length < 8) deck.push(key); else { sfx.deny(); cribSay('Acht Karten sind voll. Tipp erst eine an, die raus soll'); return; } sfx.click(); upd(); }; grid.append(t); }
   P.append(head, grid); for (const q of rqHere().slice(0, 6)) { const b = el('button', 'cbtn wide', q.name.toUpperCase() + ' EINLADEN'); b.style.marginTop = '8px'; b.onclick = () => { audioInit(); menuTap(); twInvite(q); }; btns.append(b); }
-  const c = el('button', 'cbtn wide ghost2', 'GEGEN DEN COMPUTER'); c.style.marginTop = '8px'; c.onclick = () => { audioInit(); menuTap(); twStart(null); }; btns.append(c); P.append(btns, el('p', 'cp-note', 'Sieg gegen einen Freund: 100 Geld und 4 Ansehen. Gegen den Computer 60 und 2.')); upd();
+  const c = el('button', 'cbtn wide ghost2', 'GEGEN DEN COMPUTER'); c.style.marginTop = '8px'; c.onclick = () => { audioInit(); menuTap(); twStart(null); }; btns.append(c);
+  const h4 = el('h3', 'wr-h', '2 gegen 2'); h4.style.marginTop = '14px'; const f = el('button', 'cbtn wide', rqHere().length ? '2 GEGEN 2: LEUTE EINLADEN' : '2 GEGEN 2 MIT COMPUTERN'); f.onclick = () => { audioInit(); menuTap(); if (rqHere().length) twInvite4(); else twStart4([]); }; btns.append(h4, f, el('p', 'cp-note', 'Wer zuerst annimmt, spielt mit dir. Die Nächsten spielen gegen euch, freie Plätze übernimmt der Computer. Jeder hat eigene Karten und eigene Energie, die Läden teilt ihr euch.')); P.append(btns, el('p', 'cp-note', 'Sieg gegen einen Freund: 100 Geld und 4 Ansehen. Gegen den Computer 60 und 2.')); upd();
 }
 /* =====================================================================================================
    EMOTES (emote.js): kleine Gesten in der Crib. Vier hat jeder von Anfang an, die anderen kauft man einmal und behält sie.
@@ -9039,7 +9087,8 @@ const CSPOTS = [{ id: 'ward', x: 1.35, z: 1.45, r: 1.25, icon: '👕', label: 'S
 const CARD_GAMES = {
   hilo: { id: 'hilo', name: 'Hi-Lo', seats: [1, 1], ready: true,
     start(S) { S.deck = []; for (let s = 0; s < 4; s++) for (let r = 2; r <= 14; r++) S.deck.push([r, s]); for (let i = S.deck.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [S.deck[i], S.deck[j]] = [S.deck[j], S.deck[i]]; } S.card = S.deck.pop(); S.last = null; S.msg = 'Kommt als Nächstes eine höhere oder eine tiefere Karte?'; },
-    act(S, seat, move) { if (S.deck.length < 2) this.start(S); const n = S.deck.pop(), d = n[0] - S.card[0], win = d === 0 ? 0 : (d > 0) === (move === 'hi') ? 1 : -1; S.last = S.card; S.card = n; return { delta: win * S.stake, msg: win > 0 ? 'Richtig! +' + S.stake : win < 0 ? 'Daneben. −' + S.stake : 'Gleichstand. Einsatz zurück.' }; } },
+    pay(S, move) { const r = S.card[0], w = move === 'hi' ? 14 - r : r - 2, l = 12 - w; return w > 0 && l > 0 ? Math.floor(S.stake * l / w * .9) : 0; }, /* Gewinn nach Chance: Auf eine 2 „höher“ zu tippen ist fast sicher und zahlt deshalb fast nichts. Zehn Prozent behält die Bank. */
+    act(S, seat, move) { let n; if (move === 'new') { if (this.pay(S, 'hi') || this.pay(S, 'lo')) return { delta: 0, msg: S.msg }; S.last = null; S.card = [3 + (Math.random() * 11 | 0), Math.random() * 4 | 0]; return { delta: 0, msg: 'Neue Karte. Höher oder tiefer?' }; } const pay = this.pay(S, move); if (!pay) return { delta: 0, msg: 'Darauf nimmt die Bank keine Wette an.' }; do { n = [2 + (Math.random() * 13 | 0), Math.random() * 4 | 0]; } while (n[0] === S.card[0] && n[1] === S.card[1]); /* jede Runde aus dem vollen Stapel: Karten zählen bringt nichts */ const d = n[0] - S.card[0], win = d === 0 ? 0 : (d > 0) === (move === 'hi') ? 1 : -1; S.last = S.card; S.card = n; return { delta: win > 0 ? pay : win * S.stake, msg: win > 0 ? 'Richtig! +' + pay : win < 0 ? 'Daneben. −' + S.stake : 'Gleichstand. Einsatz zurück.' }; } },
   poker: { id: 'poker', name: 'Texas Hold’em', seats: [2, 4], ready: true, open: buy => pokerSit(buy) }, // läuft über den eigenen Baustein in poker.js
   // Siebzehn und vier (Blackjack): Karte oder bleiben, verdoppeln, die Bank zieht bis 17. Blackjack zahlt 3 zu 2.
   blackjack: { id: 'blackjack', name: 'Blackjack', seats: [1, 4], ready: true,
@@ -9063,7 +9112,7 @@ const CARD_GAMES = {
   dice: { id: 'dice', name: 'Over/Under 7', seats: [1, 1], ready: true,
     start(S) { S.d = [3, 4]; S.rolls = 0; S.msg = 'Zwei Würfel. Unter 7, über 7 oder genau 7?'; },
     act(S, seat, move) { S.d = [1 + (Math.random() * 6 | 0), 1 + (Math.random() * 6 | 0)]; S.rolls++; const t = S.d[0] + S.d[1], win = move === 'lo' ? t < 7 : move === 'hi' ? t > 7 : t === 7, w = move === 'seven' ? S.stake * 4 : S.stake;
-      if (t === 7 && move !== 'seven') return { delta: 0, msg: 'Genau 7. Einsatz zurück.' }; // die Sieben gehört keinem von beiden
+      if (t === 7 && move !== 'seven') return { delta: -S.stake, msg: 'Genau 7. Die Bank gewinnt. −' + S.stake }; // bei Sieben gewinnt die Bank: Das ist ihr Vorteil, sonst wäre das Spiel eine Gelddruckmaschine
       return { delta: win ? w : -S.stake, msg: t + ' Augen. ' + (win ? 'Getroffen: +' + w : 'Daneben. −' + S.stake) }; } },
 };
 const TABLE = { id: 'crib-1', seats: [{ who: 'local', name: 'Du' }, null, null, null], stakes: [10, 50, 100], session: null, net: null };
@@ -9475,6 +9524,9 @@ const heatKey = id => DUEL ? 'duel' : /^meet/.test(id || '') ? 'meet' : id;
 function heatOf(key) { const h = save.heat[key]; if (!h) return { n: 0, left: 0 }; const el = Math.max(0, Date.now() - h[1]), n = clamp(h[0] - Math.floor(el / HEAT_STEP), 0, 3); return { n, left: n ? HEAT_STEP - el % HEAT_STEP : 0 }; }
 function heatAdd(key) { const c = heatOf(key); save.heat[key] = [Math.min(3, c.n + 1), c.n ? Date.now() - (HEAT_STEP - c.left) : Date.now()]; }
 const dayKey = () => new Date().toDateString();
+// Preisgeld aus Spielen, die nichts kosten (Vier gewinnt, Blockkrieg, Quiz, Piano): höchstens 600 am Tag. Sonst drucken zwei Freunde mit Dauerpartien Geld.
+const FREE_CAP = 600;
+function freePay(n) { const k = dayKey(), w = save.freewin && save.freewin[0] === k ? save.freewin[1] | 0 : 0, got = clamp(n | 0, 0, Math.max(0, FREE_CAP - w)); save.freewin = [k, w + got]; if (got < n) setTimeout(() => cribSay('Tagesgrenze für Preisgeld erreicht (' + FREE_CAP + '). Morgen gibt es wieder welches'), 900); return got; }
 const heatTip = () => CLIST[hashStr(dayKey() + save.uid) % CLIST.length];
 function heatBox(P) { const box = el('div', 'heatbox'), tip = heatTip(); box.append(el('b', '', 'DIE LAGE'));
   for (const id of CLIST) { const h = heatOf(id), r = el('p', ''), dot = el('i', ''); dot.style.background = HEAT_COL[h.n]; r.append(dot, el('span', '', COUPS[id].name), el('em', '', HEAT_NAME[h.n] + ' · ' + Math.round(HEAT_MULT[h.n] * (tip === id ? 1.5 : 1) * 100) + ' %' + (h.n ? ' · kühlt in ' + Math.ceil(h.left / 60000) + ' min' : '') + (tip === id ? ' · Tipp des Tages' : ''))); box.append(r); }
@@ -9553,10 +9605,10 @@ function cribPanel(kind) {
     if (!S) {
       // Spiele-Menü: jede Karte ein Spiel, mit der Regel in einem Satz, der eigenen Bilanz und den Einsätzen zum Antippen
       P.classList.add('gm'); const tiles = el('div', 'gtiles');
-      for (const [id, sym, name, desc, col] of [['poker', '♠', 'Texas Hold’em', 'Deine Gäste sitzen mit am Tisch, freie Plätze füllt die Crew. Wer alle ausnimmt, kassiert alles.', '#1c6a48'], ['kniffel', '⚄', 'Kniffel', '13 Runden, drei Würfe pro Zug. Jeder zahlt ein, die höchste Summe holt den Topf. Deine Gäste würfeln mit.', '#e08a1e'], ['maumau', '7♥', 'Mau Mau', 'Farbe auf Farbe, Wert auf Wert. 7 zieht zwei, auf 6 nur eine 6, 8 nochmal, 10 setzt aus, Bube wünscht. Wer zuerst keine Karte mehr hat, holt den Topf.', '#c2478f'], ['muehle', '◎', 'Mühle', 'Neun Steine setzen, dann ziehen. Drei in einer Reihe sind eine Mühle und kosten den Gegner einen Stein. Gegen einen Freund oder den Computer.', '#8a5a2b'], ['blackjack', '21', 'Blackjack', 'Näher an 21 als die Bank, ohne dich zu überkaufen. Verdoppeln erlaubt.', '#6b4bd6'], ['dice', '⚅', 'Over/Under 7', 'Zwei Würfel, drei Tipps. Genau sieben zahlt vierfach.', '#d8432e'], ['hilo', '▲▼', 'Hi-Lo', 'Kommt die nächste Karte höher oder tiefer? Schnell und simpel.', '#1fa39a']]) {
+      for (const [id, sym, name, desc, col] of [['poker', '♠', 'Texas Hold’em', 'Lad bis zu drei Leute an den Tisch, freie Plätze füllt die Crew. Jeder sieht nur seine eigenen Karten.', '#1c6a48'], ['kniffel', '⚄', 'Kniffel', '13 Runden, drei Würfe pro Zug. Jeder zahlt ein, die höchste Summe holt den Topf. Deine Gäste würfeln mit.', '#e08a1e'], ['maumau', '7♥', 'Mau Mau', 'Farbe auf Farbe, Wert auf Wert. 7 zieht zwei, auf 6 nur eine 6, 8 nochmal, 10 setzt aus, Bube wünscht. Wer zuerst keine Karte mehr hat, holt den Topf.', '#c2478f'], ['muehle', '◎', 'Mühle', 'Neun Steine setzen, dann ziehen. Drei in einer Reihe sind eine Mühle und kosten den Gegner einen Stein. Gegen einen Freund oder den Computer.', '#8a5a2b'], ['blackjack', '21', 'Blackjack', 'Näher an 21 als die Bank, ohne dich zu überkaufen. Verdoppeln erlaubt.', '#6b4bd6'], ['dice', '⚅', 'Over/Under 7', 'Zwei Würfel, drei Tipps. Genau sieben zahlt vierfach. Fällt die Sieben bei Unter oder Über, gewinnt die Bank.', '#d8432e'], ['hilo', '▲▼', 'Hi-Lo', 'Kommt die nächste Karte höher oder tiefer? Je unwahrscheinlicher dein Tipp, desto mehr zahlt er.', '#1fa39a']]) {
         const t = el('div', 'gtile'), st = (save.gstat || {})[id], ic = el('i', 'gic', sym), bt = el('div', 'gbtns'); t.style.setProperty('--gc', col); t.append(ic, el('b', '', name), el('p', '', desc));
         t.append(el('small', st && st.n ? (st.net > 0 ? 'plus' : st.net < 0 ? 'minus' : '') : '', st && st.n ? st.n + (id === 'poker' ? ' Hände' : ' Runden') + ' · Bilanz ' + (st.net > 0 ? '+' : '') + st.net : 'Noch nie gespielt'));
-        bt.append(el('span', '', id === 'poker' ? 'Tisch' : 'Einsatz')); for (const v of id === 'poker' ? [100, 250, 500] : TABLE.stakes) { const b = el('button', 'cbtn' + (id === 'poker' ? '' : ' ghost2')); b.append(coinBit(v)); b.disabled = save.coins < v; b.onclick = () => { audioInit(); if (!NET.host && id === 'poker') { sfx.deny(); cribSay('Poker startet nur der Gastgeber'); } else if (id === 'poker') { sfx.buy(); pokerSit(v); } else if (id === 'kniffel') { sfx.click(); knInvite(v); } else if (id === 'maumau') { sfx.click(); mmInvite(v); } else if (id === 'muehle') { sfx.click(); muOpen(v); } else { sfx.click(); tableStart(id, v); cribPanel('table'); } }; bt.append(b); }
+        bt.append(el('span', '', id === 'poker' ? 'Tisch' : 'Einsatz')); for (const v of id === 'poker' ? [100, 250, 500] : TABLE.stakes) { const b = el('button', 'cbtn' + (id === 'poker' ? '' : ' ghost2')); b.append(coinBit(v)); b.disabled = save.coins < v; b.onclick = () => { audioInit(); if (id === 'poker') { sfx.click(); if (rqHere().length) pkInvite(v); else pokerSit(v); } else if (id === 'kniffel') { sfx.click(); knInvite(v); } else if (id === 'maumau') { sfx.click(); mmInvite(v); } else if (id === 'muehle') { sfx.click(); muOpen(v); } else { sfx.click(); tableStart(id, v); cribPanel('table'); } }; bt.append(b); }
         t.append(bt); tiles.append(t); }
       P.append(tiles);
     }
@@ -9571,7 +9623,7 @@ function cribPanel(kind) {
       const poor = save.coins < S.stake;
       if (S.game === 'blackjack') { if (live) btns([['hit', 'KARTE'], ['stand', 'BLEIBEN'], ['dbl', 'DOPPELT', S.me.length !== 2 || save.coins < S.bet * 2]]); else btns([['deal', S.ph === 'done' ? 'NOCH EINE RUNDE' : 'GEBEN', poor]]); }
       else if (S.game === 'dice') btns([['lo', '▼ UNTER 7', poor], ['seven', '7 · ×4', poor], ['hi', '▲ ÜBER 7', poor]]);
-      else btns([['hi', '▲ HÖHER', poor], ['lo', '▼ TIEFER', poor]]);
+      else { const g = CARD_GAMES.hilo, ph = g.pay(S, 'hi'), pl = g.pay(S, 'lo'); if (!ph && !pl) btns([['new', 'NEUE KARTE']]); else btns([['hi', '▲ HÖHER' + (ph ? ' +' + ph : ''), poor || !ph], ['lo', '▼ TIEFER' + (pl ? ' +' + pl : ''), poor || !pl]]); }
       if (live) return; // mitten in der Hand steht keiner auf
       const q = el('button', 'cbtn wide ghost2', 'Aufstehen'); q.onclick = () => { sfx.click(); TABLE.session = null; cribPanel('table'); }; P.append(q); }
   }
@@ -9608,7 +9660,7 @@ function pokerSit(buy) {
   const pool = CHARS.filter(c => c.id !== save.char); for (let i = pool.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [pool[i], pool[j]] = [pool[j], pool[i]]; }
   const temper = [{ tight: .65, aggr: .45, bluff: .12 }, { tight: .35, aggr: .7, bluff: .4 }, { tight: .5, aggr: .55, bluff: .22 }], cols = ['#d8432e', '#6b4bd6', '#1fa39a'];
   TABLE.session = { game: 'poker', stake: buy, players: ['local', 'ai', 'ai', 'ai'], turn: 0, log: [] };
-  const guests = [...NET.peers.values()].filter(q => q.bot).slice(0, 3).map((q, i) => ({ name: q.name, chips: buy, col: cols[i], ai: temper[i], pid: q.id, look: q.look })), house = pool.filter(c => !guests.some(g => g.name === c.name)).slice(0, 3 - guests.length).map((c, i) => ({ name: c.name, chips: buy, col: cols[guests.length + i], ai: temper[guests.length + i], look: dudeLook(c.id, 'std') })); // Gäste zuerst, den Rest füllt die Crew
+  const guests = [...NET.peers.values()].filter(q => !q.away && (TBL.only ? TBL.only.has(q.id) : q.bot)).slice(0, 3).map((q, i) => ({ name: q.name, chips: buy, col: cols[i], ai: temper[i], pid: q.id, look: q.look })), house = pool.filter(c => !guests.some(g => g.name === c.name)).slice(0, 3 - guests.length).map((c, i) => ({ name: c.name, chips: buy, col: cols[guests.length + i], ai: temper[guests.length + i], look: dudeLook(c.id, 'std') })); // Gäste zuerst, den Rest füllt die Crew
   TBL.on = true; TBL.game = 'poker'; TBL.k = ''; TBL.wait = 0; tblSit(true);
   pkOpen({ mode: 'crib', title: 'CRIB-POKER', buyin: buy, bb: Math.max(2, Math.round(buy / 50) * 2), foes: guests.concat(house),
     rebuy() { if (save.coins < buy) return false; save.coins -= buy; spent += buy; persist(); hubRefresh(); return true; },
