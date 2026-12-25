@@ -553,6 +553,8 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 .ply-val{flex:0 0 auto;font:700 13.5px/1 var(--body);white-space:nowrap}.ply-row .join{flex:0 0 auto;padding:7px 8px;font-size:11.5px}
 .ply-rules{margin:6px 0;padding:8px;border-radius:10px;background:#17121f;color:#f4e9cd;font:12px/1.3 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all}
 #bfErr{position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#3a0d12;color:#ffd9dc;border:2px solid #ff5a6a;border-radius:10px;padding:8px 10px;font:12px/1.35 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;max-height:45vh;overflow:auto;-webkit-user-select:text;user-select:text}#bfErr[hidden]{display:none}
+.spbox{background:#17121f;color:#f4e9cd;border-radius:14px;padding:9px 12px 10px;margin:8px 0 4px}.spbox b{display:block;font:400 15px/1 var(--display);color:#ffd98a;margin-bottom:5px}.spbox p{margin:0 0 8px;font:600 13px/1.25 var(--body)}.spchips{display:flex;flex-wrap:wrap;gap:5px}.spchips .cbtn.mini{padding:6px 8px;font-size:12px}.spchips .cbtn.mini.on{background:#ffd21f;color:#17121f;box-shadow:0 0 0 2px #fff inset}
+#tdBlind{position:absolute;inset:0;z-index:4;background:#fff;pointer-events:none}
 .td-tag{position:absolute;left:0;top:0;z-index:3;pointer-events:none;font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em;padding:3px 7px 2px;border-radius:9px;background:rgba(10,12,20,.78);white-space:nowrap}.td-tag.ally{color:#3dffb0;box-shadow:inset 0 0 0 1.5px #3dffb0}.td-tag.foe{color:#ff6b78;box-shadow:inset 0 0 0 1.5px #ff3b4e}
 .bf-ver{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:max(5px,env(safe-area-inset-bottom));font:700 11px/1 var(--body);color:#f4e9cd;opacity:.55;pointer-events:none;z-index:2}
 /* Spielstand-Sicherung */
@@ -1250,7 +1252,8 @@ const AV_SKIN = [0xf6d3b3, 0xe9b98f, 0xd9a37a, 0xb97d54, 0x8a5a3a, 0x5c3a26], AV
 const avClean = a => a && typeof a === 'object' ? { skin: clamp(a.skin | 0, 0, AV_SKIN.length - 1), hair: AV_HAIRS.some(h => h[0] === a.hair) ? a.hair : 'kurz', hc: clamp(a.hc | 0, 0, AV_HCOL.length - 1), build: clamp(a.build | 0, 0, 2) } : null;
 // Spezialattacken fürs Duell: im Bunker freischalten, eine ist ausgerüstet
 const SPECIALS = { nade: { name: 'Granate', ic: '💣', cd: 12, price: 600, rep: 15, tag: 'Landet beim Gegner und knallt nach gut einer Sekunde. Schwerer Treffer, wenn er nicht wegläuft.' }, flash: { name: 'Blendgranate', ic: '✨', cd: 14, price: 500, rep: 10, tag: 'Der Gegner sieht drei Sekunden nichts und kann nicht schießen.' }, adren: { name: 'Adrenalin', ic: '💉', cd: 20, price: 800, rep: 30, tag: 'Gibt dir sofort zwei Leben zurück.' }, guard: { name: 'Panzerweste', ic: '🛡️', cd: 18, price: 1200, rep: 60, tag: 'Drei Sekunden lang prallt alles an dir ab.' },
-  molly: { name: 'Molotow', ic: '🔥', cd: 15, price: 700, rep: 20, tag: 'Der Boden unter dem Gegner brennt viereinhalb Sekunden. Wer drin stehen bleibt, verliert laufend Leben.' }, taser: { name: 'Elektroschock', ic: '⚡', cd: 16, price: 900, rep: 40, tag: 'Der Gegner geht für gut zwei Sekunden in die Knie und ist wehrlos.' }, rush: { name: 'Dauerfeuer', ic: '🥤', cd: 20, price: 1000, rep: 50, tag: 'Fünf Sekunden schießt du schneller und musst nicht nachladen.' }, drone: { name: 'Drohnenschlag', ic: '🚁', cd: 24, price: 1500, rep: 80, tag: 'Drei Einschläge kurz nacheinander, immer dort, wo der Gegner gerade steht.' } };
+  molly: { name: 'Molotow', ic: '🔥', cd: 15, price: 700, rep: 20, tag: 'Der Boden unter dem Gegner brennt viereinhalb Sekunden. Wer drin stehen bleibt, verliert laufend Leben.' }, taser: { name: 'Elektroschock', ic: '⚡', cd: 16, price: 900, rep: 40, tag: 'Der Gegner geht für gut zwei Sekunden in die Knie und ist wehrlos.' }, rush: { name: 'Dauerfeuer', ic: '🥤', cd: 20, price: 1000, rep: 50, tag: 'Fünf Sekunden schießt du schneller und musst nicht nachladen.' }, drone: { name: 'Drohnenschlag', ic: '🚁', cd: 24, price: 1500, rep: 80, tag: 'Drei Einschläge kurz nacheinander, immer dort, wo der Gegner gerade steht.' },
+  frost: { name: 'Kältespray', ic: '❄️', cd: 16, price: 800, rep: 30, tag: 'Der Gegner läuft vier Sekunden lang nur noch halb so schnell. Leichtes Ziel.' }, mine: { name: 'Tretmine', ic: '🧨', cd: 16, price: 900, rep: 40, tag: 'Liegt 25 Sekunden dort, wo du stehst. Tritt der Gegner drauf, knallt es.' }, leech: { name: 'Blutrausch', ic: '🩸', cd: 22, price: 1100, rep: 50, tag: 'Sechs Sekunden lang heilt dich jeder deiner Treffer.' }, blink: { name: 'Blitzsprung', ic: '🌀', cd: 18, price: 1300, rep: 70, tag: 'Du stehst sofort hinter dem Gegner und bist eine Sekunde geschützt.' } };
 const WEAR_KEYS = ['hat', 'top', 'pants'];
 // Schnitt und Muster je Outfit: [Oberteil, Akzentfarbe, Kopfbedeckung, Akzent, Hose, Akzent]. Gezeichnet wird das in drawDude (hub.js).
 const WEAR_STYLE = { red: ['zip', '#f2f2f2', 'beanie', '#f2f2f2', 'stripe', '#f2f2f2'], camo: ['camo', '#2c3a1c', 'bucket', '', 'camo', '#26321a'], miami: ['flower', '#ffe14a', 'bucket', '', 'short', ''], boss: ['suit', '#c8322e', 'fedora', '#c8322e', 'pin', '#8a8f9c'], ice: ['vest', '#ffffff', 'beanie', '#ffffff', '', ''], gold: ['chain', '#ffd21f', 'crown', '#ffd21f', 'stripe', '#ffd21f'], beton: ['tee', '#f2f2f2', 'cap', '', 'rip', ''], bvb: ['jersey', '#17121f', 'cap', '', 'short', ''], ozean: ['stripe', '#f2f2f2', 'bandana', '#f2f2f2', 'short', ''], wald: ['check', '#1c2a16', 'beanie', '#e9dcc0', 'rip', ''], lila: ['zip', '#ffe14a', 'cap', '', 'stripe', '#ffe14a'], sunset: ['flower', '#ffffff', 'bandana', '#ffffff', 'short', ''], mint: ['stripe', '#17121f', 'bucket', '', 'stripe', '#ffffff'], nacht: ['leather', '#c8ccd4', 'beanie', '#c8ccd4', 'rip', ''], weiss: ['tee', '#17121f', 'fedora', '#17121f', 'pin', '#b9bdc8'], neonf: ['neon', '#dfe4ea', 'cap', '', 'stripe', '#dfe4ea'], royal: ['cape', '#ffffff', 'crown', '#ffd21f', 'pin', '#ffd21f'] };
@@ -1571,7 +1574,7 @@ function setMute(m) { save.mute = m; if (AU.master) AU.master.gain.value = m ? 0
 
 /* ================= Renderer, Licht, Schatten ================= */
 // Version dieser Datei, wird beim Bauen eingesetzt und steht klein im Menü: So sieht man sofort, welcher Stand gerade läuft.
-const BF_VERSION = 'v49'; window.BFV = 'Version ' + BF_VERSION.replace(/^v/, '');
+const BF_VERSION = 'v50'; window.BFV = 'Version ' + BF_VERSION.replace(/^v/, '');
 // Manche Ansichten (Datei-Vorschau, alte Geräte) geben keine 3D-Fläche her. Dann läuft alles Flache weiter (Menü, Crib, alle Spiele dort), nur Coups, Duell und Fluchtfahrt nicht.
 let NO3D = false, renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true, powerPreference: 'high-performance' }); }
@@ -6371,7 +6374,7 @@ function duelStart(name) { startCoup(pick(MEET_MAPS), { name: netName(name) || '
 const duelName = () => DUEL ? DUEL.name : 'Rivale';
 // eigene Spezialattacke: ein Knopf, eine Abklingzeit
 function duelSpecial() {
-  if (DUEL && DUEL.team) return;
+  if (DUEL && DUEL.team) return tdSpecial(); // online gegen echte Gegner: eigene Regeln, siehe team.js
   const x = H.x, sp = SPECIALS[save.special]; if (!DUEL || !x || x.mode !== 'duel' || H.over || H.done) return false; if (!sp) { sfx.deny(); hSay('Keine Spezialattacke ausgerüstet. Freischalten im Bunker'); return false; } if (x.st !== 'fight' || x.scd > 0) { sfx.deny(); return false; }
   const b = x.boss, p = H.p; x.scd = sp.cd; hs.perfect(); toast(sp.ic + ' ' + sp.name.toUpperCase(), sp.tag.split('.')[0]);
   if (save.special === 'nade') x.booms.push({ x: b.x, z: b.z, t: 0, fx: p.x, fz: p.z, r: 2.5, dmg: 1, mine: true, i: x.boomI = (x.boomI + 1) % 4 });
@@ -6382,6 +6385,10 @@ function duelSpecial() {
   else if (save.special === 'taser') { hDamage(b, 0, { stun: 2.4, cool: 1 }); x.blind = Math.max(x.blind, 2.4); FX.spark(b.x, 1.2, HZ + b.z, 30); flash('#bfe6ff', .16); tone(1500, .3, 'sawtooth', .1, 260); }
   else if (save.special === 'rush') { x.rush = 5; H.ammo = H.weapon.mag; H.reloadT = 0; $('hbRl').hidden = true; H.hudW = true; flash('#ffe14a', .14); }
   else if (save.special === 'drone') { x.strike = [.05, .55, 1.05]; tone(240, .7, 'sawtooth', .08, 520); }
+  else if (save.special === 'frost') { x.frost = 4; FX.spark(b.x, 1.2, HZ + b.z, 24); flash('#bfe6ff', .14); tone(1800, .35, 'sine', .08, 600); }
+  else if (save.special === 'leech') { x.leech = 6; x.leechHp = b.hp; x.leechAcc = 0; flash('#ff5a6a', .14); tone(180, .4, 'sawtooth', .07, 90); }
+  else if (save.special === 'mine') { x.mines.push({ x: p.x, z: p.z, t: 25, arm: .8, mine: true }); tone(700, .08, 'square', .08); }
+  else if (save.special === 'blink') { const q = duelBehind(b); if (!q) { x.scd = 0; sfx.deny(); hSay('Hinter dem Gegner ist kein Platz'); return false; } FX.dust(p.x, .3, HZ + p.z, 10); p.x = q[0]; p.z = q[1]; p.vx = p.vz = 0; p.ang = Math.atan2(b.x - p.x, b.z - p.z); H.invT = Math.max(H.invT, 1); FX.spark(p.x, 1, HZ + p.z, 20); tone(900, .18, 'sine', .1, 1800); }
   return true;
 }
 // pro Bild im Duell: Abklingzeit am Knopf, Blendung, und der Gegner setzt selbst Spezialattacken ein
@@ -6392,8 +6399,9 @@ function duelTick(dt, x) {
   if (x.rGuard > 0) { x.rGuard -= dt; if (b.hp < x.rLock) b.hp = x.rLock; }
   if (x.rush > 0) { x.rush -= dt; H.ammo = H.weapon.mag; H.coolT = Math.min(H.coolT, H.weapon.cool * .55); if (x.rush <= 0) H.hudW = true; } /* Dauerfeuer: Magazin bleibt voll, Schussfolge fast doppelt so schnell */
   if (x.strike && x.strike.length && x.st === 'fight') { for (let i = 0; i < x.strike.length; i++) x.strike[i] -= dt; while (x.strike.length && x.strike[0] <= 0) { x.strike.shift(); x.booms.push({ x: b.x + rand(-.5, .5), z: b.z + rand(-.5, .5), t: .45, fx: b.x, fz: b.z - 9, r: 2, dmg: 1, mine: true, pd: 5, i: x.boomI = (x.boomI + 1) % 4 }); hs.roll(); } }
-  if (x.fires.length) { for (const f of x.fires) { f.t -= dt; f.acc -= dt; /* Flammen */ if (Math.random() < dt * 60) { const a = rand(0, 6.283), r = Math.sqrt(Math.random()) * 1.9; emit(f.x + Math.cos(a) * r, .15, HZ + f.z + Math.sin(a) * r, { v: [0, rand(1.6, 3.6), 0], sp: .6, life: .45, s: [.55, .08], c: [1, rand(.35, .7), .1], a: .85, g: 1.5 }); }
-      if (f.acc <= 0 && x.st === 'fight') { f.acc = .7; if (f.mine) { if (b.state !== 'down' && Math.hypot(b.x - f.x, b.z - f.z) < 2.1) hDamage(b, 2, MEET_EXPL); } else if (Math.hypot(p.x - f.x, p.z - f.z) < 1.9 && H.rollT <= 0) hHurt(1, 'Du bist im Feuer stehen geblieben.', f.x, f.z); } } x.fires = x.fires.filter(f => f.t > 0); }
+  meetFires(dt, x, b); meetMines(dt, x, b);
+  if (x.frost > 0) { x.frost -= dt; if (x.fpx !== undefined && b.state !== 'down') { b.x = x.fpx + (b.x - x.fpx) * .45; b.z = x.fpz + (b.z - x.fpz) * .45; } if (Math.random() < dt * 22) emit(b.x + rand(-.4, .4), rand(.3, 1.6), HZ + b.z + rand(-.4, .4), { v: [0, .6, 0], sp: .3, life: .5, s: [.18, .03], c: [.7, .9, 1], a: .9 }); } x.fpx = b.x; x.fpz = b.z; /* Kältespray: der Gegner kommt nur halb so weit */
+  if (x.leech > 0) { x.leech -= dt; if (b.hp < x.leechHp) { x.leechAcc += (x.leechHp - b.hp) * .2; while (x.leechAcc >= 1 && H.hp < H.hpMax) { x.leechAcc -= 1; H.hp++; x.hpPrev = H.hp; H.hpDirty = true; flash('#ff5a6a', .1); } } } x.leechHp = b.hp; /* Blutrausch: Treffer heilen */
   if (x.st !== 'fight' || b.state === 'down') return;
   if (!x.rHeal && b.hp < b.hpMax * .4) { x.rHeal = true; b.hp = Math.min(b.hpMax, b.hp + 7); hSay(duelName() + ' drückt sich Adrenalin rein'); hs.spot(); return; }
   if ((x.rt -= dt) <= 0) { x.rt = 9 + Math.random() * 5; const k = x.rN++ % 3; if (k === 0) { x.booms.push({ x: p.x + p.vx * .35, z: p.z + p.vz * .35, t: 0, fx: b.x, fz: b.z, r: 2.3, dmg: 1, i: x.boomI = (x.boomI + 1) % 4 }); hSay(duelName() + ' wirft eine Granate. Lauf!'); } else if (k === 2) { x.fires.push({ x: p.x, z: p.z, t: 4, acc: .9, mine: false }); noise(.35, .4, 700); hSay(duelName() + ' wirft einen Molotow. Raus aus dem Feuer!'); } else { x.rGuard = 2.6; x.rLock = b.hp; hSay(duelName() + ' zieht die Panzerweste zu'); } hs.spot(); }
@@ -6477,11 +6485,28 @@ function brBoss(n, dt, dist, see) {
   if (n.rage) { n.gt -= dt; if (n.gt <= 0 && see) { meetThrow(n, true); n.gt = 4.2; } }
 }
 // Explosion: Granate oder rotes Fass. Trifft alle im Kreis, auch die eigenen Leute und andere Fässer.
-function meetBoom(x, z, r, dmg, mine) {
+function meetBooms(dt, x) {
+  const B = H.B; if (!x.booms.length) return; let gone = false; for (const b of x.booms) { b.t += dt; const Mk = B.mBoom[b.i], k = Math.min(1, b.t / 1.3), u = Math.min(1, b.t / .85); Mk.g.visible = true; Mk.g.position.set(b.x, 0, b.z); Mk.disc.scale.set(b.r, 1, b.r); Mk.disc.material.opacity = (.16 + k * .3) * (Math.sin(H.t * (10 + k * 34)) > 0 ? 1 : .55); Mk.ring.scale.setScalar(Math.max(.05, b.r * k)); Mk.ball.position.set((b.fx - b.x) * (1 - u), .2 + Math.sin(u * Math.PI) * 3.2 + (1 - u) * 1.2, (b.fz - b.z) * (1 - u));
+    if (b.t >= 1.3) { Mk.g.visible = false; b.dead = gone = true; meetBoom(b.x, b.z, b.r, b.dmg, b.mine ? b.pd || 9 : 0, b.safe); } } if (gone) x.booms = x.booms.filter(b => !b.dead);
+}
+// Feuer am Boden. b: der Computer-Gegner im Duell (sonst null). f.mine: von mir oder meinem Team, tut mir nichts.
+function meetFires(dt, x, b) {
+  if (!x.fires.length) return; const p = H.p; for (const f of x.fires) { f.t -= dt; f.acc -= dt; if (Math.random() < dt * 60) { const a = rand(0, 6.283), r = Math.sqrt(Math.random()) * 1.9; emit(f.x + Math.cos(a) * r, .15, HZ + f.z + Math.sin(a) * r, { v: [0, rand(1.6, 3.6), 0], sp: .6, life: .45, s: [.55, .08], c: [1, rand(.35, .7), .1], a: .85, g: 1.5 }); }
+    if (f.acc <= 0 && x.st === 'fight') { f.acc = .7; if (f.mine) { if (b && b.state !== 'down' && Math.hypot(b.x - f.x, b.z - f.z) < 2.1) hDamage(b, 2, MEET_EXPL); } else if (Math.hypot(p.x - f.x, p.z - f.z) < 1.9 && H.rollT <= 0) hHurt(TD.on ? .7 : 1, 'Du bist im Feuer stehen geblieben.', f.x, f.z); } } x.fires = x.fires.filter(f => f.t > 0);
+}
+// Tretminen: blinken am Boden, scharf nach knapp einer Sekunde. Rückgabe: die Mine, auf die ich gerade selbst getreten bin (fürs Online-Duell).
+function meetMines(dt, x, b) {
+  if (!x.mines || !x.mines.length) return null; const p = H.p; let hit = null; for (const m of x.mines) { m.t -= dt; m.arm -= dt; if (Math.sin(H.t * 9) > .2 && Math.random() < dt * 40) emit(m.x, .14, HZ + m.z, { v: [0, .2, 0], sp: 0, life: .14, s: [.3, .22], c: m.mine ? [.35, 1, .6] : [1, .25, .2], a: 1 });
+    if (m.arm > 0 || m.t <= 0) continue; const go = () => { m.t = 0; x.booms.push({ x: m.x, z: m.z, t: 1.0, fx: m.x, fz: m.z, r: 2.2, dmg: m.mine ? 1 : 2.4, mine: m.mine, pd: 9, safe: m.mine, i: x.boomI = ((x.boomI | 0) + 1) % 4 }); hs.spot(); };
+    if (m.mine) { if (b && b.state !== 'down' && Math.hypot(b.x - m.x, b.z - m.z) < 1.5) go(); } else if (Math.hypot(p.x - m.x, p.z - m.z) < 1.4) { go(); hit = m; } } x.mines = x.mines.filter(m => m.t > 0); return hit;
+}
+// freier Platz direkt hinter einer Figur (für den Blitzsprung), sonst seitlich
+function duelBehind(n) { for (const da of [Math.PI, 2.3, -2.3, 1.57, -1.57]) { const a = n.ang + da, o = { x: n.x + Math.sin(a) * 1.7, z: n.z + Math.cos(a) * 1.7 }, x0 = o.x, z0 = o.z; hPush(o, .3, 0); if (Math.hypot(o.x - x0, o.z - z0) < .35 && hSee(0, o.x, o.z, n.x, n.z)) return [o.x, o.z]; } return null; }
+function meetBoom(x, z, r, dmg, mine, safe) {
   const p = H.p, B = H.B; FX.spark(x, .7, HZ + z, 44); FX.dust(x, .3, HZ + z, 16); flash('#ffb060', .16); G.shake = Math.max(G.shake, .55); noise(.5, .5, 300); tone(90, .5, 'sine', .4, 30);
   for (let i = 0; i < 10; i++) emit(x + rand(-r, r) * .6, .3, HZ + z + rand(-r, r) * .6, { v: [0, rand(3, 7), 0], sp: 2, life: .5, s: [.5, .1], c: [1, .55, .15], a: .9, g: -6 });
-  const pd = Math.hypot(p.x - x, p.z - z); if (pd < r) { if (H.rollT > 0) meetDodged(); else hHurt(dmg, 'Die Explosion hat dich erwischt.', x, z); }
-  for (const n of H.npcs) { if (n.a !== 0 || n.state === 'down') continue; const dx = n.x - x, dz = n.z - z, d = Math.hypot(dx, dz); if (d < r + .3) hDamage(n, mine || 5, MEET_EXPL, dx / (d || 1), dz / (d || 1), false); }
+  const pd = Math.hypot(p.x - x, p.z - z); if (!safe && pd < r) { if (H.rollT > 0) meetDodged(); else hHurt(dmg, 'Die Explosion hat dich erwischt.', x, z); }
+  for (const n of H.npcs) { if (n.a !== 0 || n.state === 'down' || n.pup) continue; const dx = n.x - x, dz = n.z - z, d = Math.hypot(dx, dz); if (d < r + .3) hDamage(n, mine || 5, MEET_EXPL, dx / (d || 1), dz / (d || 1), false); }
   for (const b of B.mBar) if (b.alive && b.fuse < 0 && Math.hypot(b.x - x, b.z - z) < r + 1) b.fuse = .18;
 }
 // zehn Gegner je Karte: drei stehen schon da, vier rücken als zweite Welle an, drei als dritte. Welche Typen, legt die Karte fest.
@@ -6526,7 +6551,7 @@ const MEET_FLOW = {
     x.boss = H.npcs.find(n => n.def.type === 'boss');
     for (const n of this.gang()) { if (!n.kit2) this.kit(n); if (n.def.wave > 1) n.a = 9; Object.assign(n, { shp: 16, sa: 0, beep: 0, bs: 0, bt: 0, gt: 1.4 + Math.random() * 1.2, rage: false, tp: null, paid: false, lost: 0 }); if (n.mk) n.mk.visible = false; if (n.sh) n.sh.visible = true; }
     x.boss.hp = x.boss.hpMax = x.mode === 'boss' ? 34 : x.mode === 'duel' ? 26 : 24;
-    if (x.mode === 'duel') { x.wave = 3; const c = this.gang(1)[0], b = x.boss; for (const n of this.gang()) n.a = n === b ? 0 : 9; b.x = c.def.x; b.z = c.def.z; b.state = 'calm'; Object.assign(x, { scd: 0, slab: '', blind: 0, rush: 0, strike: [], fires: [], rt: 7 + Math.random() * 4, rHeal: false, rGuard: 0, rLock: 0, rN: 0 }); $('hbS').hidden = false; $('hbCt').textContent = 'Nachladen'; const sp = SPECIALS[save.special]; $('hbSi').textContent = sp ? sp.ic : '🔒'; $('hbSt').textContent = sp ? sp.name : 'Bunker'; }
+    if (x.mode === 'duel') { x.wave = 3; const c = this.gang(1)[0], b = x.boss; for (const n of this.gang()) n.a = n === b ? 0 : 9; b.x = c.def.x; b.z = c.def.z; b.state = 'calm'; Object.assign(x, { scd: 0, slab: '', blind: 0, rush: 0, strike: [], fires: [], mines: [], frost: 0, leech: 0, leechHp: 0, leechAcc: 0, fpx: undefined, rt: 7 + Math.random() * 4, rHeal: false, rGuard: 0, rLock: 0, rN: 0 }); $('hbS').hidden = false; $('hbCt').textContent = 'Nachladen'; const sp = SPECIALS[save.special]; $('hbSi').textContent = sp ? sp.ic : '🔒'; $('hbSt').textContent = sp ? sp.name : 'Bunker'; }
     if (DUEL && DUEL.team) tdSetup(x);
     H.calm = true; hGun(true); hNavBuild(0);
     B.mCase.visible = x.mode === 'case'; B.mBag.visible = false; B.mKey.visible = false; B.mMed.visible = false; B.mZone.visible = B.mRing.visible = x.mode === 'hold'; for (const q of B.mBoom) q.g.visible = false;
@@ -6609,8 +6634,7 @@ const MEET_FLOW = {
     if (x.med && Math.hypot(p.x - x.med[0], p.z - x.med[1]) < 1.2) { x.med = null; B.mMed.visible = false; H.hp = Math.min(H.hpMax, H.hp + 2); x.hpPrev = H.hp; H.hpDirty = true; hs.perfect(); flash('#ff9a9a', .12); hSay('Verbandskasten: zwei Leben zurück'); }
     if (B.mMed.visible) B.mMed.rotation.y += dt * 1.5;
     // Granaten: Kreis zeigt, wo es knallt, die Granate fliegt im Bogen
-    if (x.booms.length) { let gone = false; for (const b of x.booms) { b.t += dt; const Mk = B.mBoom[b.i], k = Math.min(1, b.t / 1.3), u = Math.min(1, b.t / .85); Mk.g.visible = true; Mk.g.position.set(b.x, 0, b.z); Mk.disc.scale.set(b.r, 1, b.r); Mk.disc.material.opacity = (.16 + k * .3) * (Math.sin(H.t * (10 + k * 34)) > 0 ? 1 : .55); Mk.ring.scale.setScalar(Math.max(.05, b.r * k)); Mk.ball.position.set((b.fx - b.x) * (1 - u), .2 + Math.sin(u * Math.PI) * 3.2 + (1 - u) * 1.2, (b.fz - b.z) * (1 - u));
-        if (b.t >= 1.3) { Mk.g.visible = false; b.dead = gone = true; meetBoom(b.x, b.z, b.r, b.dmg, b.mine ? b.pd || 9 : 0); } } if (gone) x.booms = x.booms.filter(b => !b.dead); }
+    meetBooms(dt, x);
     for (const b of B.mBar) { if (!b.alive) continue; if (b.fuse >= 0) { b.fuse -= dt; if (b.fuse < 0) { b.alive = false; b.g.visible = false; b.rect.pass = true; meetBoom(b.x, b.z, 3.3, 1, true); } } else b.h.material.opacity = .3 + Math.sin(H.t * 3 + b.x) * .1; }
     // Stimmung: Licht flackert, im Tunnel rumpelt ab und zu ein Zug über die Decke
     x.flT -= dt; if (x.flT <= 0) { x.flT = .08 + Math.random() * .5; const f = B.mFlick[Math.random() * B.mFlick.length | 0]; if (f) f.visible = Math.random() < .6; if (V.rumble && Math.random() < .012) { G.shake = Math.max(G.shake, .16); tone(52, 1.2, 'sine', .22, 40); FX.dust(p.x + rand(-4, 4), 3, HZ + p.z + rand(-3, 3), 6); } }
@@ -9114,6 +9138,7 @@ function rqPickPanel(P) {
      x:start  Einladender → Mitspieler   { g, map, players: [{ id, name, team }] }
      x:pos    jeder → alle               siebenmal pro Sekunde: Ort, Blickrichtung, läuft, Schusszähler, Leben, am Boden
      x:hit    Schütze → Getroffener      { g, to, d }  ich habe dich getroffen. Wer getroffen wird, zieht sich das Leben selbst ab.
+     x:sp     jeder → alle               { g, k, x, z, to, id, t }  Spezialattacke: Jedes Gerät zeigt sie, den Schaden nimmt sich der Getroffene selbst.
    Wer gerade rollt, weicht aus. Wer sechs Sekunden nichts mehr sendet, gilt als ausgeschieden. Ein Team gewinnt, wenn vom anderen keiner mehr steht.
    ===================================================================================================== */
 const TD = { on: false, g: '', cfg: null, me: null, hp: 30, dead: false, sendT: 0, idle: 0, sn: 0, ammo: 0, over: -1, endT: 0, pups: [], last: '', res: null, clock: 0 };
@@ -9134,22 +9159,22 @@ netOn('x:start', (d, q) => {
 function tdSetup(x) {
   const cfg = DUEL.team, F = H.v.flow, V = H.v, b = x.boss, plain = n => n.def.type === 'brute' || n.def.type === 'shield' || n.def.type === 'gren' ? 1 : 0, pool = F.gang().filter(n => n !== b).sort((q, r) => plain(q) - plain(r)), posts = F.gang(1), me = TD.me, side = t => cfg.players.filter(p => p.team === t);
   const spot = p => { const L = side(p.team), k = L.indexOf(p); if (p.team) { const q = posts[k % posts.length].def; return [q.x, q.z, 0]; } return [V.door[0] + (L.length > 1 ? (k ? 1.2 : -1.2) : 0), -2.8, Math.PI]; };
-  b.a = 9; x.st = 'fight'; x.t = 0; x.obj = false; $('hbS').hidden = true; H.hp = H.hpMax = 6; H.hpDirty = true; TD.ammo = H.ammo; TD.pups = []; const s = spot(me); H.p.x = s[0]; H.p.z = s[1]; H.p.ang = s[2];
+  b.a = 9; x.st = 'fight'; x.t = 0; x.obj = false; x.scd = TEST ? 0 : 6; x.slab = ''; Object.assign(TD, { guardT: 0, leechT: 0, stunT: 0, slowT: 0, blindT: 0, px: undefined, tgt: null, mineN: 0 }); H.hp = H.hpMax = 6; H.hpDirty = true; TD.ammo = H.ammo; TD.pups = []; const s = spot(me); H.p.x = s[0]; H.p.z = s[1]; H.p.ang = s[2];
   let i = 0; for (const p of cfg.players) { if (p === me) continue; const n = pool[i++]; if (!n) break; const q = spot(p), ally = p.team === me.team;
     Object.assign(n, { a: 0, pup: p, ally, x: q[0], z: q[1], tx: q[0], tz: q[1], ang: q[2], ta: q[2], pmv: 0, tm: 0, state: 'fight', hp: TD_HP, hpMax: TD_HP, seen: 0, psn: 0, down: false, kx: 0, kz: 0 });
     if (n.sh) n.sh.visible = false; if (n.mk) n.mk.visible = false;
     { const q = NET.peers.get(p.id); let r = null; try { if (q) r = buildChar(charStyle(typeof q.char === 'string' ? q.char : '', q.fit && typeof q.fit === 'object' ? q.fit : {}, q.av && typeof q.av === 'object' ? q.av : null)); } catch (e) { r = null; } /* der Mitspieler sieht aus wie in der Crib */
       if (r) { n.rig0 = n.rig; r.root.scale.copy(n.rig0.root.scale); n.rig0.root.parent.add(r.root); n.rig0.root.visible = false; r.faR.add(n.gunM); n.rig = r; } }
     { const e = n.tag || (n.tag = document.createElement('b')); e.className = 'td-tag ' + (ally ? 'ally' : 'foe'); e.textContent = p.name; e.hidden = false; $('heist').append(e); }
-    if (!n.tdMk) { const mk = n.tdMk = new THREE.Mesh(GEO.ring, M(0xffffff, { basic: 1 })); mk.rotation.x = -Math.PI / 2; mk.userData.nc = true; H.B.mG.add(mk); } n.tdMk.material = M(ally ? 0x3dffb0 : 0xff3b4e, { basic: 1 }); n.tdMk.visible = true; n.tdMk.scale.setScalar(1.25); TD.pups.push(n); }
+    if (!n.tdMk) { const mk = n.tdMk = new THREE.Mesh(GEO.ring, M(0xffffff, { basic: 1 })); mk.rotation.x = -Math.PI / 2; mk.userData.nc = true; H.B.mG.add(mk); } n.tdMk.material = M(ally ? 0x3dffb0 : 0xff3b4e, { basic: 1 }); n.mkCol = 0; n.grdT = n.frT = n.zapT = 0; n.tdMk.visible = true; n.tdMk.scale.setScalar(1.25); TD.pups.push(n); }
   const mates = side(me.team).filter(p => p !== me).map(p => p.name), foes = side(1 - me.team).map(p => p.name); setTimeout(() => hSay((mates.length ? 'Mit dir: ' + mates.join(', ') + ' (grün). ' : '') + 'Gegen dich: ' + foes.join(' und ') + ' (rot)'), 400);
 }
 function tdAlive(t) { let n = TD.me.team === t && !TD.dead ? 1 : 0; for (const q of TD.pups) if (q.pup.team === t && !q.down) n++; return n; }
 function tdTick(dt, x) {
-  const p = H.p, me = TD.me, now = performance.now(); x.t += dt; if (H.ammo < TD.ammo) TD.sn++; TD.ammo = H.ammo;
+  const p = H.p, me = TD.me, now = performance.now(); x.t += dt; if (H.ammo < TD.ammo) TD.sn++; TD.ammo = H.ammo; tdSpTick(dt, x, p);
   if (!TEST && TD.clock && now - TD.clock > 5000 && !TD.dead && TD.over < 0) { TD.hp = 0; tdOut('Du warst zu lange weg und bist raus'); } TD.clock = now; /* App im Hintergrund: wer nicht mitspielt, scheidet aus */
   if ((TD.sendT -= dt) <= 0) { TD.sendT = .14; const m = { g: TD.g, x: +p.x.toFixed(2), z: +p.z.toFixed(2), a: +p.ang.toFixed(2), m: p.mv > .5 ? 1 : 0, s: TD.sn, h: Math.max(0, Math.round(TD.hp)), d: TD.dead ? 1 : 0 }, key = JSON.stringify(m); if (key !== TD.last || (TD.idle += .14) >= 1) { TD.last = key; TD.idle = 0; netEmit('x:pos', m); } }
-  const k = 1 - Math.exp(-dt * 11); for (const n of TD.pups) { n.seen += dt; if (!n.down) { n.x += (n.tx - n.x) * k; n.z += (n.tz - n.z) * k; n.ang = turnTo(n.ang, n.ta, k); n.pmv = n.tm ? 2.6 : 0; if (n.seen > 6) tdDown(n, n.pup.name + ' ist weg'); } n.tdMk.position.set(n.x, .05, HZ + n.z); n.tdMk.visible = !n.down;
+  const k = 1 - Math.exp(-dt * 11); for (const n of TD.pups) { n.seen += dt; if (!n.down) { n.x += (n.tx - n.x) * k; n.z += (n.tz - n.z) * k; n.ang = turnTo(n.ang, n.ta, k); n.pmv = n.tm ? 2.6 : 0; if (n.seen > 6) tdDown(n, n.pup.name + ' ist weg'); } n.tdMk.position.set(n.x, .05, HZ + n.z); n.tdMk.visible = !n.down; if (n.grdT > 0) n.grdT -= dt; if (n.frT > 0) n.frT -= dt; if (n.zapT > 0) { n.zapT -= dt; if (Math.random() < dt * 14) FX.spark(n.x, 1.1, HZ + n.z, 4); } { const col = n.grdT > 0 ? 0x5ec8ff : n.frT > 0 ? 0xd8f1ff : n.ally ? 0x3dffb0 : 0xff3b4e; if (n.mkCol !== col) { n.mkCol = col; n.tdMk.material = M(col, { basic: 1 }); } }
     if (n.tag) { hv.set(n.x, 3.0, HZ + n.z).project(camera); const off = n.down || hv.z > 1 || Math.abs(hv.x) > 1.05 || Math.abs(hv.y) > 1.05; n.tag.hidden = off; if (!off) n.tag.style.transform = 'translate(' + ((hv.x * .5 + .5) * innerWidth).toFixed(0) + 'px,' + ((-hv.y * .5 + .5) * innerHeight).toFixed(0) + 'px) translate(-50%,-100%)'; } }
   if (TD.dead) { H.coolT = 9; H.invT = 9; }
   if (TD.over < 0) { const a0 = tdAlive(0), a1 = tdAlive(1); if (!a0 || !a1) tdEnd(a0 ? 0 : 1); }
@@ -9160,9 +9185,9 @@ function tdEnd(win) {
   TD.over = win; TD.endT = TEST ? .4 : 3.2; const won = win === TD.me.team, coins = freePay(won ? 120 : 20), rep = won ? 4 : 0; save.coins += coins; save.rep = (save.rep | 0) + rep; gstat('team', 1, coins); persist(); TD.res = { won, coins, rep }; H.x.obj = won;
   (won ? sfx.win : sfx.deny)(); flash(won ? '#3dffb0' : '#ff2a3c', .3); hSay(won ? 'Gewonnen! Das andere Team liegt am Boden' : 'Verloren. Dein Team liegt am Boden');
 }
-function tdLeave() { const R = TD.res; TD.on = false; for (const n of TD.pups) { if (n.tdMk) n.tdMk.visible = false; if (n.tag) { n.tag.hidden = true; n.tag.remove(); } if (n.rig0) { const r = n.rig; n.rig0.faR.add(n.gunM); n.rig = n.rig0; n.rig0 = null; n.rig.root.visible = true; r.root.parent && r.root.parent.remove(r.root); try { freeChar(r); } catch (e) {} } n.pup = null; n.ally = false; } TD.pups = []; heistOff(); DUEL = null; go('CRIB', true); if (R) setTimeout(() => toast(R.won ? 'TEAMDUELL GEWONNEN' : 'TEAMDUELL VERLOREN', '+' + R.coins + ' Geld' + (R.rep ? ' · +' + R.rep + ' Ansehen' : '')), 500); }
+function tdLeave() { const R = TD.res; TD.on = false; { const o = $('tdBlind'); if (o) o.remove(); } for (const n of TD.pups) { if (n.tdMk) n.tdMk.visible = false; if (n.tag) { n.tag.hidden = true; n.tag.remove(); } if (n.rig0) { const r = n.rig; n.rig0.faR.add(n.gunM); n.rig = n.rig0; n.rig0 = null; n.rig.root.visible = true; r.root.parent && r.root.parent.remove(r.root); try { freeChar(r); } catch (e) {} } n.pup = null; n.ally = false; } TD.pups = []; heistOff(); DUEL = null; go('CRIB', true); if (R) setTimeout(() => toast(R.won ? 'TEAMDUELL GEWONNEN' : 'TEAMDUELL VERLOREN', '+' + R.coins + ' Geld' + (R.rep ? ' · +' + R.rep + ' Ansehen' : '')), 500); }
 // mein Schuss trifft eine ferngesteuerte Figur: Mitspieler bleiben unverletzt, dem Gegner wird der Treffer gemeldet
-function tdShot(n, d, crit) { if (n.ally || n.down || TD.dead || TD.over >= 0) return; netEmit('x:hit', { g: TD.g, to: n.pup.id, d: +Math.min(20, d).toFixed(1) }, n.pup.id); FX.spark(n.x, 1.2, HZ + n.z, crit ? 16 : 8); n.hitT = .18; hHitFx(n, d, crit, false); (crit ? hs.critm : hs.hitm)(); }
+function tdShot(n, d, crit) { if (n.ally || n.down || TD.dead || TD.over >= 0) return; if (n.grdT > 0) { FX.spark(n.x, 1.2, HZ + n.z, 6); return; } /* Panzerweste: prallt ab */ if (TD.leechT > 0) { TD.hp = Math.min(TD_HP, TD.hp + 2); H.hp = Math.max(1, Math.ceil(TD.hp / 5)); H.hpDirty = true; } netEmit('x:hit', { g: TD.g, to: n.pup.id, d: +Math.min(20, d).toFixed(1) }, n.pup.id); FX.spark(n.x, 1.2, HZ + n.z, crit ? 16 : 8); n.hitT = .18; hHitFx(n, d, crit, false); (crit ? hs.critm : hs.hitm)(); }
 netOn('x:pos', (d, q) => {
   if (!TD.on || !d || !q || d.g !== TD.g) return; const n = TD.pups.find(n => n.pup && n.pup.id === q.id); if (!n) return; n.seen = 0; if (n.down) return;
   n.tx = clamp(+d.x || 0, -60, 60); n.tz = clamp(+d.z || 0, -60, 60); n.ta = +d.a || 0; n.tm = d.m ? 1 : 0; n.hp = clamp(+d.h || 0, 0, TD_HP);
@@ -9173,7 +9198,7 @@ netOn('x:hit', (d, q) => {
   if (!TD.on || !d || !q || d.g !== TD.g || d.to !== save.uid || TD.dead || TD.over >= 0) return; const from = TD.cfg.players.find(p => p.id === q.id); if (!from || from.team === TD.me.team) return; /* nur Gegner aus dieser Partie können mich treffen */
   if (H.rollT > 0) { hSay('Ausgewichen!'); flash('#fff2c0', .08); return; } tdHurt(clamp(+d.d || 0, 0, 20));
 });
-function tdHurt(d) { if (TD.dead || TD.over >= 0 || !(d > 0)) return; TD.hp -= d; H.hp = Math.max(1, Math.ceil(TD.hp / 5)); H.hpDirty = true; hs.hurt(); flash('#ff2a3c', .4); G.shake = Math.max(G.shake, .45); FX.spark(H.p.x, 1.2, HZ + H.p.z, 10); if (TD.hp <= 0) tdOut(); }
+function tdHurt(d) { if (TD.dead || TD.over >= 0 || !(d > 0)) return; if (TD.guardT > 0) { flash('#9fd0ff', .1); return; } TD.hp -= d; H.hp = Math.max(1, Math.ceil(TD.hp / 5)); H.hpDirty = true; hs.hurt(); flash('#ff2a3c', .4); G.shake = Math.max(G.shake, .45); FX.spark(H.p.x, 1.2, HZ + H.p.z, 10); if (TD.hp <= 0) tdOut(); }
 function tdOut(line) { TD.dead = true; TD.hp = 0; H.hp = 0; H.hpDirty = true; TD.last = ''; TD.sendT = 0; hGoal(); hSay(line || (tdAlive(TD.me.team) ? 'Du bist raus. Dein Team kämpft weiter' : 'Du bist raus')); }
 function tdQuit() { show('pause', false); if (TD.over < 0) { TD.dead = true; netEmit('x:pos', { g: TD.g, x: 0, z: 0, a: 0, m: 0, s: TD.sn, h: 0, d: 1 }); TD.res = null; } tdLeave(); if (TD.over < 0) cribSay('Du hast das Teamduell verlassen'); }
 netOn('leave', q => { if (!TD.on) return; const n = TD.pups.find(n => n.pup && n.pup.id === q.id); if (n) tdDown(n, q.name + ' ist weg'); });
@@ -9181,6 +9206,57 @@ function tdPanel(P) {
   P.append(el('p', 'cp-note first', 'Das Schießduell aus der Arena, aber gegen echte Gegner. Lädst du einen ein, heißt es 1 gegen 1. Bei zweien spielt der Erste mit dir gegen den Zweiten, bei dreien ist es 2 gegen 2. Mitspieler haben einen grünen Ring, Gegner einen roten.'));
   const n = tdReal().length, b = el('button', 'cbtn wide start', n ? 'MITSPIELER EINLADEN' : 'NIEMAND DA'); b.disabled = !n || NO3D; b.onclick = () => { audioInit(); menuTap(); tdInvite(); }; P.append(b);
   P.append(el('p', 'cp-note', NO3D ? 'In dieser Ansicht gibt es kein 3D. Über deinen Spiel-Link geht es.' : n ? 'Wer gewinnt, bekommt 120 Geld und 4 Ansehen. Rollen weicht Treffern aus.' : 'Dafür müssen echte Freunde in der Crib sein. Gegen den Computer gibt es das Duell im Bunker-Menü „1 gegen 1“.'));
+}
+/* ---------- Spezialattacken im Online-Duell ----------
+   Wer eine zündet, meldet sie allen (x:sp). Jedes Gerät zeigt Granate, Feuer oder Mine an derselben Stelle.
+   Schaden und Wirkung nimmt sich der Getroffene selbst: auf seinem Bildschirm zählt, ob er rechtzeitig weg war. */
+const TD_SP = { nade: 1, flash: 1, adren: 1, guard: 1, molly: 1, taser: 1, rush: 1, drone: 1, boom: 1, frost: 1, leech: 1, blink: 1, mine: 1, minex: 1 };
+function tdCast(k, x, z, to, extra) { const m = Object.assign({ g: TD.g, k, x: +x.toFixed(2), z: +z.toFixed(2) }, to ? { to } : null, extra || null); netEmit('x:sp', m); tdFx(m, save.uid); }
+function tdSpecial() {
+  const x = H.x, k = save.special, sp = SPECIALS[k], p = H.p; if (!TD.on || TD.dead || TD.over >= 0) return false; if (!sp) { sfx.deny(); hSay('Keine Spezialattacke ausgerüstet. Freischalten im Bunker'); return false; } if (x.scd > 0 || TD.stunT > 0) { sfx.deny(); return false; }
+  const t = TD.pups.filter(n => !n.ally && !n.down).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0], aimed = k !== 'adren' && k !== 'guard' && k !== 'rush' && k !== 'leech' && k !== 'mine'; if (aimed && !t) { sfx.deny(); return false; }
+  if ((k === 'taser' || k === 'frost' || k === 'blink') && Math.hypot(t.x - p.x, t.z - p.z) > 13) { sfx.deny(); hSay('Zu weit weg. Geh näher ran'); return false; }
+  let q = null; if (k === 'blink' && !(q = duelBehind(t))) { sfx.deny(); hSay('Hinter dem Gegner ist kein Platz'); return false; }
+  x.scd = sp.cd; hs.perfect(); toast(sp.ic + ' ' + sp.name.toUpperCase(), sp.tag.split('.')[0]);
+  if (k === 'nade' || k === 'flash' || k === 'molly') tdCast(k, t.x, t.z);
+  else if (k === 'taser' || k === 'frost') tdCast(k, t.x, t.z, t.pup.id);
+  else if (k === 'adren') { TD.hp = Math.min(TD_HP, TD.hp + 10); H.hp = Math.max(1, Math.ceil(TD.hp / 5)); H.hpDirty = true; flash('#9affc0', .14); tdCast(k, p.x, p.z); }
+  else if (k === 'guard') { TD.guardT = 3; flash('#9fd0ff', .14); tdCast(k, p.x, p.z, '', { t: 3 }); }
+  else if (k === 'rush') { x.rush = 5; H.ammo = H.weapon.mag; H.reloadT = 0; $('hbRl').hidden = true; H.hudW = true; flash('#ffe14a', .14); tdCast(k, p.x, p.z); }
+  else if (k === 'leech') { TD.leechT = 6; flash('#ff5a6a', .14); tone(180, .4, 'sawtooth', .07, 90); tdCast(k, p.x, p.z); }
+  else if (k === 'drone') { x.strike = [.05, .55, 1.05]; TD.tgt = t; tone(240, .7, 'sawtooth', .08, 520); tdCast(k, t.x, t.z); }
+  else if (k === 'mine') { tone(700, .08, 'square', .08); tdCast(k, p.x, p.z, '', { id: save.uid.slice(0, 4) + (++TD.mineN) }); }
+  else if (k === 'blink') { FX.dust(p.x, .3, HZ + p.z, 10); p.x = q[0]; p.z = q[1]; p.vx = p.vz = 0; p.ang = Math.atan2(t.x - p.x, t.z - p.z); TD.guardT = Math.max(TD.guardT, 1); TD.px = p.x; TD.pz = p.z; TD.last = ''; TD.sendT = 0; tone(900, .18, 'sine', .1, 1800); tdCast(k, p.x, p.z, '', { t: 1 }); }
+  return true;
+}
+// eine gemeldete Spezialattacke anwenden. from: wer sie gezündet hat (auch ich selbst)
+function tdFx(d, fromId) {
+  const x = H.x, me = TD.me, from = TD.cfg.players.find(p => p.id === fromId); if (!from || !TD_SP[d.k] || !x || !x.booms) return; const mine = fromId === me.id, foe = from.team !== me.team, pn = TD.pups.find(n => n.pup && n.pup.id === fromId), src = mine ? H.p : pn || { x: +d.x || 0, z: +d.z || 0 }, px = clamp(+d.x || 0, -60, 60), pz = clamp(+d.z || 0, -60, 60), sp = SPECIALS[d.k], k = d.k, p = H.p, tome = d.to === me.id && foe && !TD.dead, tp = d.to ? TD.pups.find(n => n.pup && n.pup.id === d.to) : null, bi = () => x.boomI = ((x.boomI | 0) + 1) % 4;
+  if (!mine && sp) hSay(from.name + ': ' + sp.ic + ' ' + sp.name + (foe ? '' : ' (dein Team)'));
+  if (k === 'nade') x.booms.push({ x: px, z: pz, t: 0, fx: src.x, fz: src.z, r: 2.5, dmg: 2, safe: !foe, i: bi() });
+  else if (k === 'boom') { x.booms.push({ x: px, z: pz, t: .45, fx: px, fz: pz - 9, r: 2, dmg: 1.4, safe: !foe, i: bi() }); hs.roll(); }
+  else if (k === 'flash') { FX.spark(px, 1.2, HZ + pz, 30); noise(.2, .3, 4000); if (foe && !TD.dead && TD.guardT <= 0 && Math.hypot(p.x - px, p.z - pz) < 9) { TD.blindT = 2.2; hSay('Geblendet! Du siehst kurz nichts'); } else flash('#ffffff', .14); }
+  else if (k === 'molly') { x.fires.push({ x: px, z: pz, t: 4.5, acc: .25, mine: !foe }); noise(.35, .4, 700); if (mine) flash('#ff9040', .14); }
+  else if (k === 'taser') { tone(1500, .3, 'sawtooth', .1, 260); if (tome) { if (TD.guardT > 0) return; TD.stunT = 1.6; TD.sx = p.x; TD.sz = p.z; flash('#bfe6ff', .2); hSay('Elektroschock! Du kannst dich kurz nicht rühren'); } else if (tp) { tp.zapT = 1.6; FX.spark(tp.x, 1.2, HZ + tp.z, 30); } }
+  else if (k === 'frost') { tone(1800, .35, 'sine', .08, 600); if (tome) { if (TD.guardT > 0) return; TD.slowT = 4; flash('#bfe6ff', .16); hSay('Kältespray! Du bist vier Sekunden langsam'); } else if (tp) { tp.frT = 4; FX.spark(tp.x, 1.2, HZ + tp.z, 24); } }
+  else if (k === 'guard') { if (pn) pn.grdT = clamp(+d.t || 3, 0, 3); }
+  else if (k === 'blink') { if (pn) { FX.dust(pn.x, .3, HZ + pn.z, 10); pn.x = pn.tx = px; pn.z = pn.tz = pz; pn.grdT = 1; FX.spark(px, 1, HZ + pz, 20); tone(900, .18, 'sine', .08, 1800); } else FX.spark(px, 1, HZ + pz, 20); }
+  else if (k === 'mine') { if (x.mines.length < 12) x.mines.push({ id: String(d.id || '').slice(0, 10), x: px, z: pz, t: 25, arm: .8, mine: !foe }); }
+  else if (k === 'minex') { const m = x.mines.find(m => m.id === d.id); if (m && !mine) { m.t = 0; x.booms.push({ x: m.x, z: m.z, t: 1.0, fx: m.x, fz: m.z, r: 2.2, dmg: 0, safe: true, i: bi() }); } }
+  else if (pn) FX.spark(pn.x, 1.3, HZ + pn.z, 14); // Adrenalin, Dauerfeuer, Blutrausch: nur ein Funke an der Figur
+}
+netOn('x:sp', (d, q) => { if (!TD.on || !d || !q || d.g !== TD.g || q.id === save.uid || !H.on) return; tdFx(d, q.id); });
+// pro Bild: Knopf, Dauerfeuer, Einschläge, Feuer, Minen und was gerade auf mir liegt (Schock, Kälte, Blendung, Weste)
+function tdSpTick(dt, x, p) {
+  const sp = SPECIALS[save.special]; if (x.scd > 0) x.scd -= dt; const lab = !sp ? 'Bunker' : x.scd > 0 ? Math.ceil(x.scd) + ' s' : sp.name; if (lab !== x.slab) { x.slab = lab; $('hbSt').textContent = lab; $('hbS').classList.toggle('cd', x.scd > 0); }
+  if (x.rush > 0) { x.rush -= dt; H.ammo = H.weapon.mag; TD.ammo = H.ammo; H.coolT = Math.min(H.coolT, H.weapon.cool * .55); if (x.rush <= 0) H.hudW = true; }
+  if (x.strike.length) { for (let i = 0; i < x.strike.length; i++) x.strike[i] -= dt; while (x.strike.length && x.strike[0] <= 0) { x.strike.shift(); const t = TD.tgt && !TD.tgt.down ? TD.tgt : TD.pups.find(n => !n.ally && !n.down); if (t && TD.over < 0) tdCast('boom', t.x + rand(-.5, .5), t.z + rand(-.5, .5)); } }
+  meetBooms(dt, x); meetFires(dt, x, null); const hit = meetMines(dt, x, null); if (hit && hit.id) netEmit('x:sp', { g: TD.g, k: 'minex', id: hit.id, x: hit.x, z: hit.z });
+  if (TD.guardT > 0) TD.guardT -= dt; if (TD.leechT > 0) TD.leechT -= dt;
+  if (TD.stunT > 0) { TD.stunT -= dt; p.x = TD.sx; p.z = TD.sz; p.vx = p.vz = 0; H.coolT = Math.max(H.coolT, .2); if (Math.random() < dt * 14) FX.spark(p.x, 1.1, HZ + p.z, 4); }
+  else if (TD.slowT > 0) { TD.slowT -= dt; if (TD.px !== undefined) { p.x = TD.px + (p.x - TD.px) * .5; p.z = TD.pz + (p.z - TD.pz) * .5; } if (Math.random() < dt * 22) emit(p.x + rand(-.4, .4), rand(.3, 1.6), HZ + p.z + rand(-.4, .4), { v: [0, .6, 0], sp: .3, life: .5, s: [.18, .03], c: [.7, .9, 1], a: .9 }); }
+  TD.px = p.x; TD.pz = p.z;
+  { let o = $('tdBlind'); if (TD.blindT > 0) { TD.blindT -= dt; H.coolT = Math.max(H.coolT, .2); if (!o) { o = document.createElement('div'); o.id = 'tdBlind'; $('heist').append(o); } o.style.opacity = Math.min(1, Math.max(0, TD.blindT) / .9).toFixed(2); } else if (o) o.remove(); }
 }
 /* =====================================================================================================
    HUB: Titelbild, Hauptmenü, Crib, Shop und Tasche im Comic-Stil (2D-Canvas und HTML).
@@ -9677,7 +9753,7 @@ function cribDraw(dt, c) {
   hubVignette(c, .5);
 }
 // Schrank, Bunker, Kartentisch und Coup-Tisch öffnen ein Blatt über der Bude. Solange es offen ist, steht die Figur still.
-const PANEL_NAME = { ward: 'KLEIDERSCHRANK', table: 'KARTENTISCH', bunker: 'BUNKER', coup: 'COUPS', plan: 'COUP-TISCH', games: 'GAMES', trade: 'TAUSCHEN', invite: 'FREUNDE EINLADEN', c4: 'VIER GEWINNT', luegner: 'IMPOSTER', emo: 'EMOTES', players: 'FREUNDE', team: 'TEAMDUELL', rqpick: 'WEN EINLADEN?', turm: 'BLOCKKRIEG', muehle: 'MÜHLE', piano: 'PIANO DUO', quiz: 'QUIZ-BATTLE', build: 'CRIB-AUSBAU', kniffel: 'KNIFFEL', imp: 'UMONG AS', duel: 'DUELL' };
+const PANEL_NAME = { ward: 'KLEIDERSCHRANK', table: 'KARTENTISCH', bunker: 'BUNKER', coup: 'COUPS', plan: 'COUP-TISCH', games: 'GAMES', trade: 'TAUSCHEN', invite: 'FREUNDE EINLADEN', c4: 'VIER GEWINNT', luegner: 'IMPOSTER', emo: 'EMOTES', players: 'FREUNDE', team: 'DUELL', rqpick: 'WEN EINLADEN?', turm: 'BLOCKKRIEG', muehle: 'MÜHLE', piano: 'PIANO DUO', quiz: 'QUIZ-BATTLE', build: 'CRIB-AUSBAU', kniffel: 'KNIFFEL', imp: 'UMONG AS', duel: 'DUELL' };
 /* =====================================================================================================
    CRIB-AUSBAU: Stufen, Möbel, Haustier
    Kreislauf: Coups bringen Geld → Möbel bringen Wohnwert → genug Wohnwert plus Geld hebt die Crib eine Stufe →
@@ -9963,16 +10039,22 @@ function cribPanel(kind) {
   else if (kind === 'luegner') lgPanel(P);
   else if (kind === 'turm') twPanel(P);
   else if (kind === 'emo') emoPanel(P);
-  else if (kind === 'team') tdPanel(P);
+
   else if (kind === 'rqpick') rqPickPanel(P);
   else if (kind === 'muehle') muPanel(P);
   else if (kind === 'trade') tradeBody(P);
-  else if (kind === 'plan' || kind === 'games') { const list = kind === 'plan' ? [['coup', '💰', 'COUPS', 'Allein losziehen: Geld und Ansehen für deine Crib'], ['games', '🎮', 'GAMES', 'Umong As, Imposter, 1 gegen 1, Quiz-Battle und mehr']] : [['imp', '🎭', 'UMONG AS', 'Einer spielt falsch. Aufgaben, Sitzungen, Abstimmung. Online mit Freunden'], ['duel', '⚔️', '1 GEGEN 1', 'Duell in der Arena, mit Spezialattacke'], ['piano', '🎹', 'PIANO DUO', 'Zu zweit ein Stück spielen. Derselbe Ton von beiden kostet ein Leben'], ['quiz', '🧠', 'QUIZ-BATTLE', 'Zehn Fragen, alle tippen gleichzeitig. Tempo gibt Punkte, am Ende steht das Siegertreppchen'], ['c4', '🔴', 'VIER GEWINNT', 'Vier in eine Reihe, auf zwei Gewinnsätze. Gegen einen Freund oder den Computer'], ['luegner', '🤥', 'IMPOSTER', 'Alle kennen den geheimen Begriff, nur einer blufft sich mit einem Hinweis durch. Zehn Minuten, 3 bis 7 Spieler'], ['team', '🔫', 'TEAMDUELL', 'Das 3D-Schießduell gegen echte Gegner, 1 gegen 1 bis 2 gegen 2'], ['turm', '🏪', 'BLOCKKRIEG', 'Echtzeit-Duell um zwei Gassen: Karten ausspielen, Läden zerlegen. Acht Karten wählst du selbst']];
+  else if (kind === 'plan' || kind === 'games') { const list = kind === 'plan' ? [['coup', '💰', 'COUPS', 'Allein losziehen: Geld und Ansehen für deine Crib'], ['games', '🎮', 'GAMES', 'Umong As, Imposter, 1 gegen 1, Quiz-Battle und mehr']] : [['imp', '🎭', 'UMONG AS', 'Einer spielt falsch. Aufgaben, Sitzungen, Abstimmung. Online mit Freunden'], ['duel', '⚔️', 'DUELL', '1 gegen 1 bis 2 gegen 2 in der Arena. Gegen Freunde oder den Computer, mit Spezialattacke'], ['piano', '🎹', 'PIANO DUO', 'Zu zweit ein Stück spielen. Derselbe Ton von beiden kostet ein Leben'], ['quiz', '🧠', 'QUIZ-BATTLE', 'Zehn Fragen, alle tippen gleichzeitig. Tempo gibt Punkte, am Ende steht das Siegertreppchen'], ['c4', '🔴', 'VIER GEWINNT', 'Vier in eine Reihe, auf zwei Gewinnsätze. Gegen einen Freund oder den Computer'], ['luegner', '🤥', 'IMPOSTER', 'Alle kennen den geheimen Begriff, nur einer blufft sich mit einem Hinweis durch. Zehn Minuten, 3 bis 7 Spieler'], ['turm', '🏪', 'BLOCKKRIEG', 'Echtzeit-Duell um zwei Gassen: Karten ausspielen, Läden zerlegen. Acht Karten wählst du selbst']];
     for (const [k, ic, t, d] of list) { const b = el('button', 'ptile'); b.append(el('i', '', ic), el('b', '', t), el('small', '', d)); b.onclick = () => { audioInit(); sfx.click(); cribPanel(k); }; P.append(b); }
     if (kind === 'games') { const bk = el('button', 'cbtn mini', '◀ Coup-Tisch'); bk.style.marginTop = '10px'; bk.onclick = () => { sfx.click(); cribPanel('plan'); }; P.append(bk); } }
-  else if (kind === 'duel') { P.append(el('p', 'cp-note first', 'Eins gegen eins in der Arena: nur du und dein Gegner, wer zuerst am Boden liegt, verliert. Gewinnst du, gibt es Beute und Ansehen. Freunde in deiner Crib forderst du echt heraus, den Trainingspartner steuert der Computer.'));
-    const names = [...NET.peers.values()].filter(q => !q.away).slice(0, 4); names.push({ name: 'Trainingspartner', bot: true, cpu: true }); for (const q of names) { const nm = q.name, b = el('button', 'cbtn wide' + (q.cpu ? ' ghost2' : ''), 'GEGEN ' + nm.toUpperCase()); b.style.marginTop = '8px'; b.onclick = () => { audioInit(); menuTap(); if (q.bot || NO3D) duelStart(nm); else rqAsk({ game: 'team', label: '1 gegen 1', who: [q], start: L => tdStart(L) }); }; P.append(b); }
-    if (tdReal().length > 1) { const b = el('button', 'cbtn wide start', 'TEAMDUELL · BIS 2 GEGEN 2'); b.style.marginTop = '8px'; b.onclick = () => { audioInit(); menuTap(); cribPanel('team'); }; P.append(b); } }
+  else if (kind === 'duel' || kind === 'team') { CRIB.panel = 'duel'; P.append(el('p', 'cp-note first', 'Schießduell in der Arena: Wer zuerst am Boden liegt, verliert. Gegen Freunde aus deiner Crib (1 gegen 1 bis 2 gegen 2) oder gegen den Computer. Deine Spezialattacke gilt überall.'));
+    { const box = el('div', 'spbox'), cur = SPECIALS[save.special]; box.append(el('b', '', 'SPEZIALATTACKE'), el('p', '', cur ? cur.ic + ' ' + cur.name + ': ' + cur.tag : 'Noch keine ausgerüstet. Im Bunker gibt es zwölf zur Auswahl.')); const row = el('div', 'spchips'); for (const id of save.specials) { const s = SPECIALS[id]; if (!s) continue; const c = el('button', 'cbtn mini' + (save.special === id ? ' on' : ''), s.ic + ' ' + s.name); c.onclick = () => { sfx.click(); save.special = id; persist(); cribPanel('duel'); }; row.append(c); } const more = el('button', 'cbtn mini', '＋ Mehr im Bunker'); more.onclick = () => { sfx.click(); cribPanel('bunker'); }; row.append(more); box.append(row); P.append(box); }
+    P.append(el('h3', 'wr-h', 'Gegen Freunde'));
+    const real = tdReal().slice(0, 4), cpu = [...NET.peers.values()].filter(q => !q.away && q.bot).slice(0, 3), btn = (lab, cls, fn) => { const b = el('button', 'cbtn wide' + cls, lab); b.style.marginTop = '8px'; b.disabled = NO3D; b.onclick = () => { audioInit(); menuTap(); fn(); }; P.append(b); };
+    if (!real.length) P.append(el('p', 'cp-note', 'Gerade ist kein echter Freund in deiner Crib. Lad jemanden ein, dann könnt ihr euch duellieren.'));
+    for (const q of real) btn('1 GEGEN 1 · ' + q.name.toUpperCase(), ' start', () => rqAsk({ game: 'team', label: '1 gegen 1', who: [q], start: L => tdStart(L) }));
+    if (real.length > 1) { btn('TEAMDUELL · MITSPIELER WÄHLEN', ' start', () => tdInvite()); P.append(el('p', 'cp-note', 'Bei zwei Zusagen spielt der Erste mit dir gegen den Zweiten, bei dreien ist es 2 gegen 2. Sieg: 120 Geld und 4 Ansehen.')); }
+    P.append(el('h3', 'wr-h', 'Gegen den Computer')); for (const q of cpu) btn('GEGEN ' + q.name.toUpperCase(), ' ghost2', () => duelStart(q.name)); btn('GEGEN TRAININGSPARTNER', ' ghost2', () => duelStart('Trainingspartner'));
+    if (NO3D) P.append(el('p', 'cp-note', 'In dieser Ansicht gibt es kein 3D. Über deinen Spiel-Link geht es.')); }
   else if (kind === 'imp') { const L = tblPlayers(7, true), n = Math.max(5, L.length); P.append(el('p', 'cp-note first', 'Einer aus der Runde ist der Imposter. Die Crew erledigt Aufgaben im Versteck und versucht, ihn per Abstimmung rauszuwerfen. Der Imposter schaltet Leute aus, ohne gesehen zu werden.'));
     const who = el('div', 'im-who'); for (const p of L) who.append(el('span', '', p.name)); for (let i = L.length; i < n; i++) who.append(el('span', 'bot', 'Computer')); P.append(who, el('p', 'cp-note', n + ' Spieler, ein Imposter. Wer du bist, erfährst du beim Start. Gewinn: 100 als Crew, 180 als Imposter, dazu Ansehen.'));
     const real = rqHere().filter(q => !q.bot); if (real.length) { P.append(el('p', 'cp-note', real.length === 1 ? real[0].name + ' ist da: lad ihn ein, dann steuert er seine Figur selbst.' : real.length + ' Freunde sind da: lad sie ein, dann steuert jeder seine Figur selbst.' + ' Freie Plätze füllt der Computer.')); const iv = el('button', 'cbtn wide start', 'FREUNDE EINLADEN'); iv.onclick = () => { audioInit(); menuTap(); impInvite(); }; P.append(iv); }
