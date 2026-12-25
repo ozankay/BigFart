@@ -556,6 +556,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 #bfErr{position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#3a0d12;color:#ffd9dc;border:2px solid #ff5a6a;border-radius:10px;padding:8px 10px;font:12px/1.35 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;max-height:45vh;overflow:auto;-webkit-user-select:text;user-select:text}#bfErr[hidden]{display:none}
 .spbox{background:#17121f;color:#f4e9cd;border-radius:14px;padding:9px 12px 10px;margin:8px 0 4px}.spbox b{display:block;font:400 15px/1 var(--display);color:#ffd98a;margin-bottom:5px}.spbox p{margin:0 0 8px;font:600 13px/1.25 var(--body)}.spchips{display:flex;flex-wrap:wrap;gap:5px}.spchips .cbtn.mini{padding:6px 8px;font-size:12px}.spchips .cbtn.mini.on{background:#ffd21f;color:#17121f;box-shadow:0 0 0 2px #fff inset}
 #tdBlind{position:absolute;inset:0;z-index:4;background:#fff;pointer-events:none}
+.ctf-hud{width:104px;padding:5px 8px 6px;border-radius:12px;background:rgba(16,14,34,.72);border:1px solid rgba(255,255,255,.12);text-align:center;box-sizing:border-box}.ctf-hud div{display:flex;justify-content:center;align-items:baseline;gap:7px;font:700 28px/1 'Barlow Condensed',sans-serif}.ctf-hud b:first-child{color:#3dffb0}.ctf-hud b:last-child{color:#ff6b78}.ctf-hud i{font-style:normal;color:#cfd3e6;opacity:.7}.ctf-hud small{display:block;margin-top:3px;font:700 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;color:#cfd3e6}
 .td-tag{position:absolute;left:0;top:0;z-index:3;pointer-events:none;font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em;padding:3px 7px 2px;border-radius:9px;background:rgba(10,12,20,.78);white-space:nowrap}.td-tag.ally{color:#3dffb0;box-shadow:inset 0 0 0 1.5px #3dffb0}.td-tag.foe{color:#ff6b78;box-shadow:inset 0 0 0 1.5px #ff3b4e}
 .bf-ver{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:max(5px,env(safe-area-inset-bottom));font:700 11px/1 var(--body);color:#f4e9cd;opacity:.55;pointer-events:none;z-index:2}
 /* Spielstand-Sicherung */
@@ -566,7 +567,9 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 .rq-time{height:9px;border-radius:6px;background:#d8ccb0;border:2.5px solid #17121f;overflow:hidden;margin:0 0 12px}.rq-time i{display:block;height:100%;background:#1fa36a;transform-origin:0 50%;animation:rqt linear forwards}@keyframes rqt{to{transform:scaleX(0)}}
 .rq-list{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}.rq-row{display:flex;align-items:center;gap:8px;padding:8px 10px 7px;border:2.5px solid #17121f;border-radius:11px;background:#fffaf0;text-align:left;width:100%;box-sizing:border-box;color:#17121f}
 .rq-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 15px/1 var(--display);font-weight:400}.rq-row small{font:700 12.5px/1 var(--body);white-space:nowrap;color:#8a6d1a}
-.rq-row.yes{background:#d8f7e6}.rq-row.yes small{color:#0f7a4a}.rq-row.no{background:#ffe1dc}.rq-row.no small{color:#b3261e}.rq-row.busy{background:#eee6d2}.rq-row.busy small{color:#6b5a3a}.rq-row.pick{cursor:pointer}
+.rq-row.yes{background:#d8f7e6}.rq-row.yes small{color:#0f7a4a}.rq-row.no{background:#ffe1dc}.rq-row.no small{color:#b3261e}.rq-row.foe{background:#ffe1dc}
+.rq-row.foe small{color:#b3261e}
+.rq-row.busy{background:#eee6d2}.rq-row.busy small{color:#6b5a3a}.rq-row.pick{cursor:pointer}
 .rq-num{display:block;font:400 96px/1 var(--display);font-weight:400;color:#c8281e;margin:4px 0 8px}
 /* Emotes */
 .emo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.emo-t{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;border-radius:12px;border:3px solid #17121f;background:#e9dfc4;color:#17121f;cursor:pointer;min-width:0}
@@ -1128,7 +1131,7 @@ body.in-coup #toast{top:14%;font-size:clamp(17px,5vw,26px)}body.in-coup #toast s
   <div class="h-top">
     <div class="h-card"><small id="hPhase"></small><b id="hGoal"></b><ul id="hTasks"></ul></div>
     <div class="h-side"><button id="hPause" class="icon" aria-label="Pause">II</button>
-      <div class="h-alarm" id="hAlarmBox" data-s="0"><span>ALARM</span><div class="h-bar"><i id="hAlarm"></i></div><em id="hStage">Stufe 0</em><small id="hNote" hidden></small><small id="hCams" data-s="on">Kameras aktiv</small></div><div id="hHp" hidden></div><canvas id="hMap" width="192" height="192" aria-label="Minimap"></canvas></div>
+      <div class="ctf-hud" id="ctfHud" hidden><div><b id="ctfA">0</b><i>:</i><b id="ctfB">0</b></div><small>🚩 bis 3 · <span id="ctfT">8:00</span></small></div><div class="h-alarm" id="hAlarmBox" data-s="0"><span>ALARM</span><div class="h-bar"><i id="hAlarm"></i></div><em id="hStage">Stufe 0</em><small id="hNote" hidden></small><small id="hCams" data-s="on">Kameras aktiv</small></div><div id="hHp" hidden></div><canvas id="hMap" width="192" height="192" aria-label="Minimap"></canvas></div>
   </div>
   <div id="hVault" hidden><b id="hTime">20,0</b><span><i class="coin"></i><em id="hLoot">0</em></span></div>
   <div id="hDrill" hidden><span>BOHRER</span><div><i id="hDrillBar"></i></div></div>
@@ -1575,7 +1578,7 @@ function setMute(m) { save.mute = m; if (AU.master) AU.master.gain.value = m ? 0
 
 /* ================= Renderer, Licht, Schatten ================= */
 // Version dieser Datei, wird beim Bauen eingesetzt und steht klein im Menü: So sieht man sofort, welcher Stand gerade läuft.
-const BF_VERSION = 'v51'; window.BFV = 'Version ' + BF_VERSION.replace(/^v/, '');
+const BF_VERSION = 'v52'; window.BFV = 'Version ' + BF_VERSION.replace(/^v/, '');
 // Manche Ansichten (Datei-Vorschau, alte Geräte) geben keine 3D-Fläche her. Dann läuft alles Flache weiter (Menü, Crib, alle Spiele dort), nur Coups, Duell und Fluchtfahrt nicht.
 let NO3D = false, renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true, powerPreference: 'high-performance' }); }
@@ -4975,7 +4978,7 @@ function boot() {
   makeActors(); setChar(save.char); applyQuality(); setMute(save.mute);
   if (PREVIEW) { document.title = 'Big Fart · Preview'; document.querySelector('.brand p').textContent = 'PREVIEW · ALLES FREI'; }
   goMenu(); initCloud(); csInit(); plyInit();
-  window.__game = { PLY, plyLoad, plyBeat, plyJoin, IMP_SPOTS, IMP_ROOMS, impAct, impMiniWin, FURN, impStart, impInvite, impPub, IMP, hAlarm, hReload, hMelee, hSee, copSend, copTick, ammoSettle, ammoPlace, wCarry, perk, perkSet, starsAll, PERKS, COP_DEFS, hFire, hHurt, netEmit, setPaused, G, TD, tdStart, tdInvite, tdEnter, tdAlive, MEET_MAPS, BF_VERSION, NO3D, twStart4, twInvite4, twNames, freePay, FREE_CAP, pkInvite, pkView, pkRemote, pkCloseRemote, pkKey, HQ, hubPace, CS, csLoad, csPush, csSid, csInit, csFmt, cribCovered, RQ, rqAsk, rqAnswer, rqCancel, rqHere, rqPick, rqRunning, c4Invite, muInvite, twInvite, piaInvite, qzInvite, knInvite, mmInvite, lgInvite, knStart, netRejoin, roomLast, roomMark, netAway, EMOTES, EMO, EMO_FREE, emoDo, emoBuy, emoOwn, emoPose, TW, TW_CARDS, TW_KEYS, TW_PICK, twNew, twStep, twPlay, twAi, twStart, twQuit, twDeck, twMine, twDraw, twView, twTick, LG, LG_WORDS, LG_RAW, lgStart, lgPass, lgPassNext, lgPause, lgEnd, lgQuit, lgPick, lgOpenCard, lgTick, MU, MU_ADJ, MU_MILLS, muNew, muAct, muBrain, muMoves, muTakes, muCount, muStart, muOpen, muTap, muQuit, muPub, muClean, C4, c4Start, c4Drop, c4Bot, c4Win, c4Row, c4Mine, c4Quit, cribBusy, invJoin, invCheck, JAGD, chaseTick, INV, invLink, PIA_SONGS, drawDude, AV, qzStart, qzPick, qzPool, qzSeen, qzAnswer, qzMine, qzQuit, QZ_CATS, MAU, QZ, mmNew, mmAct, mmBrain, mmPub, mmCan, mmStart, mmQuit, mmClean, mmTake, PIA, piaStart, piaPress, piaChart, piaTick, piaOff, TRD, trOffer, heatOf, heatAdd, heatTip, heatKey, HEAT_STEP, CLIST, gaveToday, gotToday, IMP_PROPS, IMP_MINI, impSee, impMiniOpen, impMiniWin, impMiniClose, AV, avOpen, SPECIALS, duelSpecial, duelStart, duelName, netCloud, cribOf, knSettle, frOpen2: () => frOpen(), IMP, IMP_CFG, IMP_SPOTS, IMP_ROOMS, impStart, impAct, impTick, impOff, impPath, impOk, impP: id => impP(id), wearUI, piecePrice, dudeLook, TBL, KN_CATS, knScore, knAct, knBrain, knNew, knStart, knRender, knTotal, tblTick, tblOff, NET, netOpen, netClose, netEmit, netLocal, RANKS, rankOf, coupPay, frOpen, cribSayOut, CRIB_LV, FURN, PETS, CSLOT, cribVal, cribFree, cribCol, JAGD, chaseFire, chaseStart, chaseAct, chaseOff, INTRO, SET, INTRO_FOR, INTRO_POOL, introPick, renderer, G, P, L: () => L, tick, render: () => renderer.render(scene, camera), act, obstacles: () => obstacles, coins: () => coins, gems: () => gems, pows: () => pows, startCoup, setupLevel, save, laneX, sectionAt, speedAt, inTunnel, elev, airAt, GEN, scene, camera, skipIntro, activate, goMenu, setLv: v => { curLv = v; }, sun, INTRO, SET, C, AU, SONG, rig: () => rig, cop: () => copRig, OB, beginRun, audio: { musicStep, sirenMix, musicMix, sfx }, setChar, useItem, ITEMS, CHARS, AZ, flow, CRE, POW, hook: () => hook, itemInit, H, startHeist: id => { hideAll(); H.pick = id || 'bank'; heistStart(); }, startEscape, APP, go, hubFrame, CRIB, SHOP, SKY, TABLE, CARD_GAMES, cribAct, tableStart, tableMove, shopOpen, bagOpen, WEAPONS, OUTFITS, dudeLook, heistOff, PK, pkOpen, pkAct, pkTick, pkEval, pkDeal, pkClose, pkStrength, COUPS, coupOpen, cribPanel, cribClose, pokerSit, MENU, RADIO, hx: { hDodge, hReload, hReloadTry, hFire, hGangWake, hHurt, hCow, hBail, hAim, hRetry2: hRetry, hReset, hPhase, hTaskDone, hGetGun, hDrillStart, hThreat, hShoot, hPressA, hMiniHit, hDescend, hFinish, hRetry, hSee, hPath, hPush, COUPS } };
+  window.__game = { tdShot, tdHurt, CTF, ctfStart, ctfAuth, ctfWho, PLY, plyLoad, plyBeat, plyJoin, IMP_SPOTS, IMP_ROOMS, impAct, impMiniWin, FURN, impStart, impInvite, impPub, IMP, hAlarm, hReload, hMelee, hSee, copSend, copTick, ammoSettle, ammoPlace, wCarry, perk, perkSet, starsAll, PERKS, COP_DEFS, hFire, hHurt, netEmit, setPaused, G, TD, tdStart, tdInvite, tdEnter, tdAlive, MEET_MAPS, BF_VERSION, NO3D, twStart4, twInvite4, twNames, freePay, FREE_CAP, pkInvite, pkView, pkRemote, pkCloseRemote, pkKey, HQ, hubPace, CS, csLoad, csPush, csSid, csInit, csFmt, cribCovered, RQ, rqAsk, rqAnswer, rqCancel, rqHere, rqPick, rqRunning, c4Invite, muInvite, twInvite, piaInvite, qzInvite, knInvite, mmInvite, lgInvite, knStart, netRejoin, roomLast, roomMark, netAway, EMOTES, EMO, EMO_FREE, emoDo, emoBuy, emoOwn, emoPose, TW, TW_CARDS, TW_KEYS, TW_PICK, twNew, twStep, twPlay, twAi, twStart, twQuit, twDeck, twMine, twDraw, twView, twTick, LG, LG_WORDS, LG_RAW, lgStart, lgPass, lgPassNext, lgPause, lgEnd, lgQuit, lgPick, lgOpenCard, lgTick, MU, MU_ADJ, MU_MILLS, muNew, muAct, muBrain, muMoves, muTakes, muCount, muStart, muOpen, muTap, muQuit, muPub, muClean, C4, c4Start, c4Drop, c4Bot, c4Win, c4Row, c4Mine, c4Quit, cribBusy, invJoin, invCheck, JAGD, chaseTick, INV, invLink, PIA_SONGS, drawDude, AV, qzStart, qzPick, qzPool, qzSeen, qzAnswer, qzMine, qzQuit, QZ_CATS, MAU, QZ, mmNew, mmAct, mmBrain, mmPub, mmCan, mmStart, mmQuit, mmClean, mmTake, PIA, piaStart, piaPress, piaChart, piaTick, piaOff, TRD, trOffer, heatOf, heatAdd, heatTip, heatKey, HEAT_STEP, CLIST, gaveToday, gotToday, IMP_PROPS, IMP_MINI, impSee, impMiniOpen, impMiniWin, impMiniClose, AV, avOpen, SPECIALS, duelSpecial, duelStart, duelName, netCloud, cribOf, knSettle, frOpen2: () => frOpen(), IMP, IMP_CFG, IMP_SPOTS, IMP_ROOMS, impStart, impAct, impTick, impOff, impPath, impOk, impP: id => impP(id), wearUI, piecePrice, dudeLook, TBL, KN_CATS, knScore, knAct, knBrain, knNew, knStart, knRender, knTotal, tblTick, tblOff, NET, netOpen, netClose, netEmit, netLocal, RANKS, rankOf, coupPay, frOpen, cribSayOut, CRIB_LV, FURN, PETS, CSLOT, cribVal, cribFree, cribCol, JAGD, chaseFire, chaseStart, chaseAct, chaseOff, INTRO, SET, INTRO_FOR, INTRO_POOL, introPick, renderer, G, P, L: () => L, tick, render: () => renderer.render(scene, camera), act, obstacles: () => obstacles, coins: () => coins, gems: () => gems, pows: () => pows, startCoup, setupLevel, save, laneX, sectionAt, speedAt, inTunnel, elev, airAt, GEN, scene, camera, skipIntro, activate, goMenu, setLv: v => { curLv = v; }, sun, INTRO, SET, C, AU, SONG, rig: () => rig, cop: () => copRig, OB, beginRun, audio: { musicStep, sirenMix, musicMix, sfx }, setChar, useItem, ITEMS, CHARS, AZ, flow, CRE, POW, hook: () => hook, itemInit, H, startHeist: id => { hideAll(); H.pick = id || 'bank'; heistStart(); }, startEscape, APP, go, hubFrame, CRIB, SHOP, SKY, TABLE, CARD_GAMES, cribAct, tableStart, tableMove, shopOpen, bagOpen, WEAPONS, OUTFITS, dudeLook, heistOff, PK, pkOpen, pkAct, pkTick, pkEval, pkDeal, pkClose, pkStrength, COUPS, coupOpen, cribPanel, cribClose, pokerSit, MENU, RADIO, hx: { hDodge, hReload, hReloadTry, hFire, hGangWake, hHurt, hCow, hBail, hAim, hRetry2: hRetry, hReset, hPhase, hTaskDone, hGetGun, hDrillStart, hThreat, hShoot, hPressA, hMiniHit, hDescend, hFinish, hRetry, hSee, hPath, hPush, COUPS } };
   if (save.refund) { const r = save.refund; delete save.refund; save.stamp = Date.now(); persist(); setTimeout(() => toast('+' + r + ' MÜNZEN', 'Erstattung für alte Items'), 900); }
   if (TEST) { const l = $('loader'); if (l) l.remove(); } else requestAnimationFrame(frame);
 }
@@ -5272,7 +5275,7 @@ function hReset(cp) {
   const V = H.v, B = H.B, p = H.p;
   Object.assign(H, { over: false, done: false, mini: null, hold: 0, aimT: 0, target: null, drill: -1, vaultT: 0, loot: 0, lootN: 0, seen: 0, hitT: 0, fd: null, gun: false, coolT: 0, chan: 0, sayT: 0, dirty: true, t: 0, klax: 0, camT: 0, endT: 0, out: null });
   H.fireT = 0; H.drawT = 0; H.mz = null; H.lkx = 0; H.lkz = 0; H.hp = H.hpMax = (V.hp || 4) + (save.crib.lvl >= 5 ? 1 : 0) + ((save.coups | 0) < 3 ? 1 : 0); /* die ersten drei Coups: ein Leben geschenkt */ /* Crib-Stufe 5: ein Leben mehr */ H.hpDirty = true; H.ammo = H.weapon ? 0 : 0; H.reloadT = 0; H.lastShot = -1; H.noiseAcc = 0; H.invT = 0; H.rollT = 0; H.rollCd = 0; H.bufRoll = 0; H.bufFire = 0; H.stopT = 0; H.slowT = 0; H.konterT = 0; H.perfect = 0; H.rlTried = false; H.rlMax = 1; H.combo = 0; H.comboT = 0; H.kick[0] = H.kick[1] = 0; H.aimShow = false; H.aimN = null; H.aimA = 0; H.hudW = true; H.fire.held = false; H.fire.ang = null; H.mouse.down = false; H.x = {}; H.calm = false; H.busy = false; H.sit = false; H.gangFire = 0;
-  H.alarm = cp ? cp.alarm : 0; H.stage = stageOf(H.alarm); H.area = cp ? cp.area : 0; H.camsOff = cp ? cp.camsOff : false; H.lightK = cp ? cp.lightK : 1; H.weapon = WEAPONS[save.weapon] || WEAPONS.pistol; H.ammo = H.weapon.mag; H.pk = perkSet(); H.carryK = 1; copReset(cp); if (H.pk.weste && !DUEL) { H.hp = ++H.hpMax; }
+  H.alarm = cp ? cp.alarm : 0; H.stage = stageOf(H.alarm); H.area = cp ? cp.area : 0; H.camsOff = cp ? cp.camsOff : false; H.lightK = cp ? cp.lightK : 1; H.weapon = WEAPONS[save.weapon] || WEAPONS.pistol; H.ammo = H.weapon.mag; H.pk = perkSet(); H.carryK = 1; H.fallen = false; H.noRoll = false; copReset(cp); if (H.pk.weste && !DUEL) { H.hp = ++H.hpMax; }
   H.tasks = V.tasks.map((t, i) => Object.assign({}, t, { done: cp ? cp.tasks[i] : false }));
   const sp = cp ? cp.pos : V.spawn; p.x = sp[0]; p.z = sp[1]; p.ang = sp[2]; p.vx = p.vz = 0; p.mv = 0; H.btn = {}; H.keys = {}; hJoyEnd();
   for (const id in H.doors) { const d = H.doors[id]; d.locked = d.d.kind === 'lock' ? !H.tasks.every(t => t.done) : d.d.kind === 'vault'; d.open = 0; d.r.off = false; if (d.d.kind === 'lock') { d.r.pass = !d.locked; d.r.led.material = M(d.locked ? 0xff2a3c : 0x3dffb0, { basic: true }); } if (d.d.kind === 'vault') { d.leaves[0].rotation.y = 0; d.r.pass = false; } }
@@ -5651,7 +5654,7 @@ function hMiniTick(dt) {
 /* ---------- Spielfigur: Joystick oder Tasten, weich beschleunigt, gleitet an Wänden ---------- */
 // Ausweichrolle: kurzer Satz in Laufrichtung, währenddessen trifft dich nichts. Ein Schuss, dem du so entgehst, lädt den Konter: der nächste Treffer sitzt kritisch.
 function hDodge() {
-  if (H.over || H.done || H.busy || H.mini || H.fd || H.sit) return; if (H.rollT > 0 || H.rollCd > 0) { H.bufRoll = .22; return; }
+  if (H.over || H.done || H.busy || H.mini || H.fd || H.sit || H.fallen) return; if (H.noRoll) { sfx.deny(); hSay('Mit der Flagge kannst du nicht rollen'); return; } if (H.rollT > 0 || H.rollCd > 0) { H.bufRoll = .22; return; }
   const p = H.p, j = H.joy, K = H.keys; let ix = j.x + (K.right ? 1 : 0) - (K.left ? 1 : 0), iz = j.y + (K.down ? 1 : 0) - (K.up ? 1 : 0), m = Math.hypot(ix, iz); if (m < .2) { ix = Math.sin(p.ang); iz = Math.cos(p.ang); m = 1; }
   H.rollT = .42; H.rollCd = 1.0; H.bufRoll = 0; H.rdx = ix / m; H.rdz = iz / m; H.invT = Math.max(H.invT, .34); H.aimT = 0; p.ang = Math.atan2(H.rdx, H.rdz); hs.roll(); FX.dust(p.x, .15, HZ + p.z, 8); $('hbB').classList.add('cd');
 }
@@ -5659,7 +5662,7 @@ function hPlayer(dt) {
   const p = H.p, j = H.joy, K = H.keys; let ix = j.x + (K.right ? 1 : 0) - (K.left ? 1 : 0), iz = j.y + (K.down ? 1 : 0) - (K.up ? 1 : 0), m = Math.hypot(ix, iz);
   if (m > 1) { ix /= m; iz /= m; m = 1; } if (m < .12) ix = iz = m = 0;
   if (H.mini && m > .6) hMiniClose();
-  if (H.over || H.done || H.fd || H.mini || H.busy) ix = iz = m = 0;
+  if (H.over || H.done || H.fd || H.mini || H.busy || H.fallen) ix = iz = m = 0;
   p.sneak = !!(H.btn.sneak || K.sneak);
   if (H.rollCd > 0) { H.rollCd -= dt; if (H.rollCd <= 0) $('hbB').classList.remove('cd'); } if (H.bufRoll > 0) { H.bufRoll -= dt; if (H.rollT <= 0 && H.rollCd <= 0) hDodge(); } // gedrückt, während die Rolle noch gesperrt war: wird nachgeholt
   const top = (p.sneak ? 1.9 : 4.3) * (H.carryK || 1), k = 1 - Math.exp(-dt * (m > 0 ? 17 : 22)); // zieht schneller an und steht schneller
@@ -5673,7 +5676,7 @@ function hPlayer(dt) {
   const a = H.near; if (a && a.hold && (H.btn.A || K.A)) { H.hold += dt; if (H.hold >= a.hold) { H.hold = 0; H.btn.A = K.A = false; if (a.t) hTaskDone(a.t); else a.fn(); } } else H.hold = 0;
   const lot = rig.lotus, cat = rig.cat, mov = v > .35; let tp;
   const two = H.gun && H.weapon.two;
-  if (H.rollT > 0) tp = P_ROLL; else if (H.sit) tp = P_SIT; else if (H.aimT > 0) tp = two ? P_AIM2 : P_AIM; else if (H.hold > 0 || H.mini || H.chan > 0) tp = P_USE; else if (lot) tp = poseLotus(G.time, hpose, 0);
+  if (H.fallen) tp = P_FALL; else if (H.rollT > 0) tp = P_ROLL; else if (H.sit) tp = P_SIT; else if (H.aimT > 0) tp = two ? P_AIM2 : P_AIM; else if (H.hold > 0 || H.mini || H.chan > 0) tp = P_USE; else if (lot) tp = poseLotus(G.time, hpose, 0);
   else if (p.sneak) tp = poseSneak(p.ph, hpose, mov ? 1 : 0); else if (mov) tp = (cat ? poseRunCat : poseRun)(p.ph, hpose, .08 + v * .025); else tp = poseIdle(G.time, hpose);
   if (two && tp === hpose) { tp.aL = .72; tp.eL = .7; tp.aR = .1; tp.eR = 1.3; tp.az = -.3; tp.ay = 0; } // Gewehr quer vor dem Körper getragen
   applyPose(rig, tp, 1 - Math.exp(-dt * 14), 0); applySway(rig, mov ? p.ph : G.time * 2.4, mov ? .8 : .3); applyLife(rig, dt, G.time, false, mov);
@@ -5786,7 +5789,7 @@ function hMapDraw() {
   c.save(); c.translate(S / 2, S / 2); c.rotate(Math.PI / 2 - p.ang); c.fillStyle = '#3dffb0'; c.strokeStyle = '#0a0816'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(11, 0); c.lineTo(-7, -7.5); c.lineTo(-3, 0); c.lineTo(-7, 7.5); c.closePath(); c.fill(); c.stroke(); c.restore();
 }
 function hCamera(dt) {
-  const p = H.p, portrait = camera.aspect < 1, vault = !H.v.flow && H.phase === 4, zk = vault ? 1.14 : 1, hgt = (portrait ? 11.6 : 8.8) * zk, back = (portrait ? 10.2 : 8.6) * zk, fov = portrait ? 60 : 46;
+  const p = H.p, portrait = camera.aspect < 1, vault = !H.v.flow && H.phase === 4, zk = vault ? 1.14 : H.v.zoom || 1, hgt = (portrait ? 11.6 : 8.8) * zk, back = (portrait ? 10.2 : 8.6) * zk, fov = portrait ? 60 : 46;
   // Vorlauf: die Kamera schaut ein Stück in Blickrichtung voraus und zieht weich nach
   const aiming = H.gun && H.aimShow, la = (portrait ? 1.5 : 1.9) * (aiming ? 1.7 : 1), fa = aiming ? H.aimA : p.ang; H.lkx = damp(H.lkx, Math.sin(fa) * la + p.vx * .22, aiming ? 5 : 3.4, dt); H.lkz = damp(H.lkz, Math.cos(fa) * la * .8 + p.vz * .22, aiming ? 5 : 3.4, dt); // beim Zielen schaut die Kamera weiter in Schussrichtung
   { const f = Math.exp(-dt * 11); H.kick[0] *= f; H.kick[1] *= f; }
@@ -6561,7 +6564,7 @@ const MEET_FLOW = {
   start() { hGoal(); hSay(matchMedia('(pointer:coarse)').matches ? 'Feuer-Knopf: tippen schießt, ziehen zielt selbst · Rolle weicht aus' : 'WASD laufen · Maus zielt und schießt · Umschalt oder Rechtsklick: Rolle · R nachladen'); },
   goal() {
     const x = H.x, M2 = MEET_MODES[x.mode], left = this.alive();
-    if (DUEL && DUEL.team) return ['TEAMDUELL', TD.dead ? 'Du bist raus. Schau zu' : 'Schalt das andere Team aus'];
+    if (DUEL && DUEL.team) return TD.ctf ? ctfGoal() : ['TEAMDUELL', TD.dead ? 'Du bist raus. Schau zu' : 'Schalt das andere Team aus'];
     if (x.mode === 'duel' && x.st !== 'in' && x.st !== 'talk') return ['DUELL', duelName() + ' gegen dich. Wer zuerst liegt, verliert'];
     if (x.st === 'in') return ['TREFFPUNKT · ' + H.v.arena.toUpperCase(), 'Geh rein. Sie warten schon'];
     if (x.st === 'talk') return ['ÜBERGABE', '„Du bist spät. Wo ist das Geld?“'];
@@ -6571,8 +6574,9 @@ const MEET_FLOW = {
     if (x.rest > 0) return ['ATEMPAUSE', 'Nächste Welle in ' + Math.ceil(x.rest) + ' …'];
     return [M2[0], x.mode === 'clear' ? 'Welle ' + x.wave + ' von 3 · noch ' + left : x.mode === 'hold' ? 'Im Kreis bleiben: ' + Math.ceil(Math.max(0, x.need - x.zone)) + ' s' : x.mode === 'case' ? M2[1] : x.boss.a === 0 ? 'Der Anführer ist da: schalt ihn aus' : 'Erst seine Leute. Welle ' + x.wave + ' von 3'];
   },
-  list() { const x = H.x; if (x.st === 'in' || x.st === 'talk') return null; if (x.mode === 'duel') return [[duelName() + ' am Boden', x.obj]]; const o = [['Ausgeschaltet: ' + x.kills + ' von 10', x.kills >= 10]]; if (x.mode === 'case') o.push(['Koffer', x.cs]); if (x.mode === 'hold') o.push(['Übergabe ' + Math.min(100, Math.round(x.zone / x.need * 100)) + ' %', x.zone >= x.need]); if (x.mode === 'boss') o.push(['Schlüssel vom Anführer', x.key]); if (x.grade) o.push(['Wertung ' + x.grade + ' · Beute ×' + x.mult, true]); return o; },
+  list() { const x = H.x; if (TD.on && TD.ctf) return ctfList(); if (x.st === 'in' || x.st === 'talk') return null; if (x.mode === 'duel') return [[duelName() + ' am Boden', x.obj]]; const o = [['Ausgeschaltet: ' + x.kills + ' von 10', x.kills >= 10]]; if (x.mode === 'case') o.push(['Koffer', x.cs]); if (x.mode === 'hold') o.push(['Übergabe ' + Math.min(100, Math.round(x.zone / x.need * 100)) + ' %', x.zone >= x.need]); if (x.mode === 'boss') o.push(['Schlüssel vom Anführer', x.key]); if (x.grade) o.push(['Wertung ' + x.grade + ' · Beute ×' + x.mult, true]); return o; },
   marks() {
+    if (TD.on && TD.ctf) return ctfMarks();
     const x = H.x, V = H.v, o = [];
     if (x.st === 'in') o.push([V.door[0], -1.2, '🚪']); else if (x.st === 'out') { o.push([V.exit[0], V.exit[1], '🏃']); if (!x.bonus) o.push([V.zone[0], V.zone[1], '🔥']); }
     else if (x.st === 'loot') o.push(x.mode === 'boss' && x.keyAt ? [x.keyAt[0], x.keyAt[1], '🔑'] : [V.zone[0], V.zone[1], '💰']);
@@ -9336,7 +9340,7 @@ function tdStart(L) {
   const P = [{ id: save.uid, name: netName(save.nick) || 'Gastgeber', team: 0 }]; if (L.length === 1) P.push({ id: L[0].id, name: L[0].name, team: 1 }); else { P.push({ id: L[0].id, name: L[0].name, team: 0 }); for (const q of L.slice(1)) P.push({ id: q.id, name: q.name, team: 1 }); } /* der Erste, der angenommen hat, spielt mit mir */
   const cfg = { g: Math.random().toString(36).slice(2, 8), map: pick(MEET_MAPS), players: P }; for (const p of P.slice(1)) netEmit('x:start', cfg, p.id); tdEnter(cfg);
 }
-function tdEnter(cfg) { Object.assign(TD, { on: true, cfg, g: cfg.g, over: -1, dead: false, hp: TD_HP, sn: 0, sendT: 0, idle: 0, pups: [], endT: 0, last: '', res: null, clock: 0, me: cfg.players.find(p => p.id === save.uid) }); startCoup(cfg.map, { name: 'das andere Team', team: cfg }); }
+function tdEnter(cfg) { TD.ctf = !!cfg.ctf; if (TD.ctf) ctfReset(); Object.assign(TD, { on: true, cfg, g: cfg.g, over: -1, dead: false, hp: TD_HP, sn: 0, sendT: 0, idle: 0, pups: [], endT: 0, last: '', res: null, clock: 0, me: cfg.players.find(p => p.id === save.uid) }); startCoup(cfg.map, { name: 'das andere Team', team: cfg }); }
 netOn('x:start', (d, q) => {
   if (!d || !q || !Array.isArray(d.players) || d.players.length < 2 || d.players.length > 4 || APP.state !== 'CRIB' || !rqExpect('team', q.id) || cribBusy()) return; if (NO3D) { toast('KEIN 3D HIER', 'Das Teamduell braucht 3D'); return; }
   const cfg = { g: String(d.g).slice(0, 8), map: MEET_MAPS.includes(d.map) ? d.map : MEET_MAPS[0], players: d.players.map(p => ({ id: String(p && p.id).slice(0, 24), name: netName(p && p.name) || 'Gast', team: p && p.team ? 1 : 0 })) }; if (cfg.players[0].id !== q.id || !cfg.players.some(p => p.id === save.uid)) return; tdEnter(cfg);
@@ -9344,7 +9348,7 @@ netOn('x:start', (d, q) => {
 // beim Aufbau der Arena: Anführer raus, die Mitspieler als ferngesteuerte Figuren rein, alle auf ihre Startplätze
 function tdSetup(x) {
   const cfg = DUEL.team, F = H.v.flow, V = H.v, b = x.boss, plain = n => n.def.type === 'brute' || n.def.type === 'shield' || n.def.type === 'gren' ? 1 : 0, pool = F.gang().filter(n => n !== b).sort((q, r) => plain(q) - plain(r)), posts = F.gang(1), me = TD.me, side = t => cfg.players.filter(p => p.team === t);
-  const spot = p => { const L = side(p.team), k = L.indexOf(p); if (p.team) { const q = posts[k % posts.length].def; return [q.x, q.z, 0]; } return [V.door[0] + (L.length > 1 ? (k ? 1.2 : -1.2) : 0), -2.8, Math.PI]; };
+  const spot = p => { if (TD.ctf) return ctfSpot(p); const L = side(p.team), k = L.indexOf(p); if (p.team) { const q = posts[k % posts.length].def; return [q.x, q.z, 0]; } return [V.door[0] + (L.length > 1 ? (k ? 1.2 : -1.2) : 0), -2.8, Math.PI]; };
   b.a = 9; x.st = 'fight'; x.t = 0; x.obj = false; x.scd = TEST ? 0 : 6; x.slab = ''; Object.assign(TD, { guardT: 0, leechT: 0, stunT: 0, slowT: 0, blindT: 0, px: undefined, tgt: null, mineN: 0 }); H.hp = H.hpMax = 6; H.hpDirty = true; TD.ammo = H.ammo; TD.pups = []; const s = spot(me); H.p.x = s[0]; H.p.z = s[1]; H.p.ang = s[2];
   let i = 0; for (const p of cfg.players) { if (p === me) continue; const n = pool[i++]; if (!n) break; const q = spot(p), ally = p.team === me.team;
     Object.assign(n, { a: 0, pup: p, ally, x: q[0], z: q[1], tx: q[0], tz: q[1], ang: q[2], ta: q[2], pmv: 0, tm: 0, state: 'fight', hp: TD_HP, hpMax: TD_HP, seen: 0, psn: 0, down: false, kx: 0, kz: 0 });
@@ -9353,16 +9357,18 @@ function tdSetup(x) {
       if (r) { n.rig0 = n.rig; r.root.scale.copy(n.rig0.root.scale); n.rig0.root.parent.add(r.root); n.rig0.root.visible = false; r.faR.add(n.gunM); n.rig = r; } }
     { const e = n.tag || (n.tag = document.createElement('b')); e.className = 'td-tag ' + (ally ? 'ally' : 'foe'); e.textContent = p.name; e.hidden = false; $('heist').append(e); }
     if (!n.tdMk) { const mk = n.tdMk = new THREE.Mesh(GEO.ring, M(0xffffff, { basic: 1 })); mk.rotation.x = -Math.PI / 2; mk.userData.nc = true; H.B.mG.add(mk); } n.tdMk.material = M(ally ? 0x3dffb0 : 0xff3b4e, { basic: 1 }); n.mkCol = 0; n.grdT = n.frT = n.zapT = 0; n.tdMk.visible = true; n.tdMk.scale.setScalar(1.25); TD.pups.push(n); }
+  if (TD.ctf) { ctfSetup(x); return; }
   const mates = side(me.team).filter(p => p !== me).map(p => p.name), foes = side(1 - me.team).map(p => p.name); setTimeout(() => hSay((mates.length ? 'Mit dir: ' + mates.join(', ') + ' (grün). ' : '') + 'Gegen dich: ' + foes.join(' und ') + ' (rot)'), 400);
 }
 function tdAlive(t) { let n = TD.me.team === t && !TD.dead ? 1 : 0; for (const q of TD.pups) if (q.pup.team === t && !q.down) n++; return n; }
 function tdTick(dt, x) {
   const p = H.p, me = TD.me, now = performance.now(); x.t += dt; if (H.ammo < TD.ammo) TD.sn++; TD.ammo = H.ammo; tdSpTick(dt, x, p);
-  if (!TEST && TD.clock && now - TD.clock > 5000 && !TD.dead && TD.over < 0) { TD.hp = 0; tdOut('Du warst zu lange weg und bist raus'); } TD.clock = now; /* App im Hintergrund: wer nicht mitspielt, scheidet aus */
+  if (!TEST && TD.clock && now - TD.clock > 5000 && !TD.dead && TD.over < 0) { TD.hp = 0; tdOut(TD.ctf ? 'Du warst kurz weg. Gleich stehst du wieder' : 'Du warst zu lange weg und bist raus'); } TD.clock = now; /* App im Hintergrund: wer nicht mitspielt, scheidet aus */
   if ((TD.sendT -= dt) <= 0) { TD.sendT = .14; const m = { g: TD.g, x: +p.x.toFixed(2), z: +p.z.toFixed(2), a: +p.ang.toFixed(2), m: p.mv > .5 ? 1 : 0, s: TD.sn, h: Math.max(0, Math.round(TD.hp)), d: TD.dead ? 1 : 0 }, key = JSON.stringify(m); if (key !== TD.last || (TD.idle += .14) >= 1) { TD.last = key; TD.idle = 0; netEmit('x:pos', m); } }
-  const k = 1 - Math.exp(-dt * 11); for (const n of TD.pups) { n.seen += dt; if (!n.down) { n.x += (n.tx - n.x) * k; n.z += (n.tz - n.z) * k; n.ang = turnTo(n.ang, n.ta, k); n.pmv = n.tm ? 2.6 : 0; if (n.seen > 6) tdDown(n, n.pup.name + ' ist weg'); } n.tdMk.position.set(n.x, .05, HZ + n.z); n.tdMk.visible = !n.down; if (n.grdT > 0) n.grdT -= dt; if (n.frT > 0) n.frT -= dt; if (n.zapT > 0) { n.zapT -= dt; if (Math.random() < dt * 14) FX.spark(n.x, 1.1, HZ + n.z, 4); } { const col = n.grdT > 0 ? 0x5ec8ff : n.frT > 0 ? 0xd8f1ff : n.ally ? 0x3dffb0 : 0xff3b4e; if (n.mkCol !== col) { n.mkCol = col; n.tdMk.material = M(col, { basic: 1 }); } }
+  const k = 1 - Math.exp(-dt * 11); for (const n of TD.pups) { n.seen += dt; if (!n.down) { n.x += (n.tx - n.x) * k; n.z += (n.tz - n.z) * k; n.ang = turnTo(n.ang, n.ta, k); n.pmv = n.tm ? 2.6 : 0; if (n.seen > 6 && !TD.ctf) tdDown(n, n.pup.name + ' ist weg'); } n.tdMk.position.set(n.x, .05, n.z); n.tdMk.visible = !n.down; if (n.grdT > 0) n.grdT -= dt; if (n.frT > 0) n.frT -= dt; if (n.zapT > 0) { n.zapT -= dt; if (Math.random() < dt * 14) FX.spark(n.x, 1.1, HZ + n.z, 4); } { const col = n.grdT > 0 ? 0x5ec8ff : n.frT > 0 ? 0xd8f1ff : n.ally ? 0x3dffb0 : 0xff3b4e; if (n.mkCol !== col) { n.mkCol = col; n.tdMk.material = M(col, { basic: 1 }); } }
     if (n.tag) { hv.set(n.x, 3.0, HZ + n.z).project(camera); const off = n.down || hv.z > 1 || Math.abs(hv.x) > 1.05 || Math.abs(hv.y) > 1.05; n.tag.hidden = off; if (!off) n.tag.style.transform = 'translate(' + ((hv.x * .5 + .5) * innerWidth).toFixed(0) + 'px,' + ((-hv.y * .5 + .5) * innerHeight).toFixed(0) + 'px) translate(-50%,-100%)'; } }
   if (TD.dead) { H.coolT = 9; H.invT = 9; }
+  if (TD.ctf) { ctfTick(dt, x); if (TD.over >= 0 && (TD.endT -= dt) <= 0) tdLeave(); return; } /* Capture the Flag: niemand scheidet aus, es zählen die Flaggen */
   if (TD.over < 0) { const a0 = tdAlive(0), a1 = tdAlive(1); if (!a0 || !a1) tdEnd(a0 ? 0 : 1); }
   else if ((TD.endT -= dt) <= 0) tdLeave();
 }
@@ -9371,11 +9377,11 @@ function tdEnd(win) {
   TD.over = win; TD.endT = TEST ? .4 : 3.2; const won = win === TD.me.team, coins = freePay(won ? 120 : 20), rep = won ? 4 : 0; save.coins += coins; save.rep = (save.rep | 0) + rep; gstat('team', 1, coins); persist(); TD.res = { won, coins, rep }; H.x.obj = won;
   (won ? sfx.win : sfx.deny)(); flash(won ? '#3dffb0' : '#ff2a3c', .3); hSay(won ? 'Gewonnen! Das andere Team liegt am Boden' : 'Verloren. Dein Team liegt am Boden');
 }
-function tdLeave() { const R = TD.res; TD.on = false; { const o = $('tdBlind'); if (o) o.remove(); } for (const n of TD.pups) { if (n.tdMk) n.tdMk.visible = false; if (n.tag) { n.tag.hidden = true; n.tag.remove(); } if (n.rig0) { const r = n.rig; n.rig0.faR.add(n.gunM); n.rig = n.rig0; n.rig0 = null; n.rig.root.visible = true; r.root.parent && r.root.parent.remove(r.root); try { freeChar(r); } catch (e) {} } n.pup = null; n.ally = false; } TD.pups = []; heistOff(); DUEL = null; go('CRIB', true); if (R) setTimeout(() => toast(R.won ? 'TEAMDUELL GEWONNEN' : 'TEAMDUELL VERLOREN', '+' + R.coins + ' Geld' + (R.rep ? ' · +' + R.rep + ' Ansehen' : '')), 500); }
+function tdLeave() { const R = TD.res; if (TD.ctf) ctfOff(); TD.on = false; TD.ctf = false; { const o = $('tdBlind'); if (o) o.remove(); } for (const n of TD.pups) { if (n.tdMk) n.tdMk.visible = false; if (n.tag) { n.tag.hidden = true; n.tag.remove(); } if (n.rig0) { const r = n.rig; n.rig0.faR.add(n.gunM); n.rig = n.rig0; n.rig0 = null; n.rig.root.visible = true; r.root.parent && r.root.parent.remove(r.root); try { freeChar(r); } catch (e) {} } n.pup = null; n.ally = false; } TD.pups = []; heistOff(); DUEL = null; go('CRIB', true); if (R) setTimeout(() => toast(R.title || (R.won ? 'TEAMDUELL GEWONNEN' : 'TEAMDUELL VERLOREN'), '+' + R.coins + ' Geld' + (R.rep ? ' · +' + R.rep + ' Ansehen' : '')), 500); }
 // mein Schuss trifft eine ferngesteuerte Figur: Mitspieler bleiben unverletzt, dem Gegner wird der Treffer gemeldet
 function tdShot(n, d, crit) { if (n.ally || n.down || TD.dead || TD.over >= 0) return; if (n.grdT > 0) { FX.spark(n.x, 1.2, HZ + n.z, 6); return; } /* Panzerweste: prallt ab */ if (TD.leechT > 0) { TD.hp = Math.min(TD_HP, TD.hp + 2); H.hp = Math.max(1, Math.ceil(TD.hp / 5)); H.hpDirty = true; } netEmit('x:hit', { g: TD.g, to: n.pup.id, d: +Math.min(20, d).toFixed(1) }, n.pup.id); FX.spark(n.x, 1.2, HZ + n.z, crit ? 16 : 8); n.hitT = .18; hHitFx(n, d, crit, false); (crit ? hs.critm : hs.hitm)(); }
 netOn('x:pos', (d, q) => {
-  if (!TD.on || !d || !q || d.g !== TD.g) return; const n = TD.pups.find(n => n.pup && n.pup.id === q.id); if (!n) return; n.seen = 0; if (n.down) return;
+  if (!TD.on || !d || !q || d.g !== TD.g) return; const n = TD.pups.find(n => n.pup && n.pup.id === q.id); if (!n) return; n.seen = 0; if (TD.ctf) ctfSeen(n, d); if (n.down) return;
   n.tx = clamp(+d.x || 0, -60, 60); n.tz = clamp(+d.z || 0, -60, 60); n.ta = +d.a || 0; n.tm = d.m ? 1 : 0; n.hp = clamp(+d.h || 0, 0, TD_HP);
   const s = d.s | 0; if (s > n.psn) { n.psn = s; const mx = n.x + Math.sin(n.ta) * .7, mz = n.z + Math.cos(n.ta) * .7; hs.shot(.6); FX.spark(mx, 1.35, HZ + mz, 6); for (let i = 1; i < 9; i++) emit(mx + Math.sin(n.ta) * i, 1.3, HZ + mz + Math.cos(n.ta) * i, { v: [0, 0, 0], sp: .25, life: .16 + i * .012, s: [.14, .02], c: n.ally ? [.5, 1, .8] : [1, .5, .4], a: 1 }); }
   if (d.d) tdDown(n, n.pup.name + ' liegt am Boden');
@@ -9384,10 +9390,10 @@ netOn('x:hit', (d, q) => {
   if (!TD.on || !d || !q || d.g !== TD.g || d.to !== save.uid || TD.dead || TD.over >= 0) return; const from = TD.cfg.players.find(p => p.id === q.id); if (!from || from.team === TD.me.team) return; /* nur Gegner aus dieser Partie können mich treffen */
   if (H.rollT > 0) { hSay('Ausgewichen!'); flash('#fff2c0', .08); return; } tdHurt(clamp(+d.d || 0, 0, 20));
 });
-function tdHurt(d) { if (TD.dead || TD.over >= 0 || !(d > 0)) return; if (TD.guardT > 0) { flash('#9fd0ff', .1); return; } TD.hp -= d; H.hp = Math.max(1, Math.ceil(TD.hp / 5)); H.hpDirty = true; hs.hurt(); flash('#ff2a3c', .4); G.shake = Math.max(G.shake, .45); FX.spark(H.p.x, 1.2, HZ + H.p.z, 10); if (TD.hp <= 0) tdOut(); }
-function tdOut(line) { TD.dead = true; TD.hp = 0; H.hp = 0; H.hpDirty = true; TD.last = ''; TD.sendT = 0; hGoal(); hSay(line || (tdAlive(TD.me.team) ? 'Du bist raus. Dein Team kämpft weiter' : 'Du bist raus')); }
-function tdQuit() { show('pause', false); if (TD.over < 0) { TD.dead = true; netEmit('x:pos', { g: TD.g, x: 0, z: 0, a: 0, m: 0, s: TD.sn, h: 0, d: 1 }); TD.res = null; } tdLeave(); if (TD.over < 0) cribSay('Du hast das Teamduell verlassen'); }
-netOn('leave', q => { if (!TD.on) return; const n = TD.pups.find(n => n.pup && n.pup.id === q.id); if (n) tdDown(n, q.name + ' ist weg'); });
+function tdHurt(d) { if (TD.dead || TD.over >= 0 || !(d > 0)) return; if (TD.guardT > 0) { flash('#9fd0ff', .1); return; } TD.calm = 0; TD.hp -= d; H.hp = Math.max(1, Math.ceil(TD.hp / 5)); H.hpDirty = true; hs.hurt(); flash('#ff2a3c', .4); G.shake = Math.max(G.shake, .45); FX.spark(H.p.x, 1.2, HZ + H.p.z, 10); if (TD.hp <= 0) tdOut(); }
+function tdOut(line) { if (TD.ctf) { ctfDie(line); return; } TD.dead = true; TD.hp = 0; H.hp = 0; H.hpDirty = true; TD.last = ''; TD.sendT = 0; hGoal(); hSay(line || (tdAlive(TD.me.team) ? 'Du bist raus. Dein Team kämpft weiter' : 'Du bist raus')); }
+function tdQuit() { const ctf = TD.ctf; show('pause', false); if (TD.over < 0) { TD.dead = true; netEmit('x:pos', { g: TD.g, x: 0, z: 0, a: 0, m: 0, s: TD.sn, h: 0, d: 1 }); TD.res = null; if (ctf) netEmit('c:bye', { g: TD.g }); } tdLeave(); if (TD.over < 0) cribSay(ctf ? 'Du hast Capture the Flag verlassen' : 'Du hast das Teamduell verlassen'); }
+netOn('leave', q => { if (!TD.on) return; const n = TD.pups.find(n => n.pup && n.pup.id === q.id); if (n) { if (TD.ctf) ctfGone(n, true); else tdDown(n, q.name + ' ist weg'); } });
 function tdPanel(P) {
   P.append(el('p', 'cp-note first', 'Das Schießduell aus der Arena, aber gegen echte Gegner. Lädst du einen ein, heißt es 1 gegen 1. Bei zweien spielt der Erste mit dir gegen den Zweiten, bei dreien ist es 2 gegen 2. Mitspieler haben einen grünen Ring, Gegner einen roten.'));
   const n = tdReal().length, b = el('button', 'cbtn wide start', n ? 'MITSPIELER EINLADEN' : 'NIEMAND DA'); b.disabled = !n || NO3D; b.onclick = () => { audioInit(); menuTap(); tdInvite(); }; P.append(b);
@@ -9396,7 +9402,7 @@ function tdPanel(P) {
 /* ---------- Spezialattacken im Online-Duell ----------
    Wer eine zündet, meldet sie allen (x:sp). Jedes Gerät zeigt Granate, Feuer oder Mine an derselben Stelle.
    Schaden und Wirkung nimmt sich der Getroffene selbst: auf seinem Bildschirm zählt, ob er rechtzeitig weg war. */
-const TD_SP = { nade: 1, flash: 1, adren: 1, guard: 1, molly: 1, taser: 1, rush: 1, drone: 1, boom: 1, frost: 1, leech: 1, blink: 1, mine: 1, minex: 1 };
+const TD_SP = { nade: 1, flash: 1, adren: 1, guard: 1, molly: 1, taser: 1, rush: 1, drone: 1, boom: 1, frost: 1, leech: 1, blink: 1, mine: 1, minex: 1, spawn: 1 };
 function tdCast(k, x, z, to, extra) { const m = Object.assign({ g: TD.g, k, x: +x.toFixed(2), z: +z.toFixed(2) }, to ? { to } : null, extra || null); netEmit('x:sp', m); tdFx(m, save.uid); }
 function tdSpecial() {
   const x = H.x, k = save.special, sp = SPECIALS[k], p = H.p; if (!TD.on || TD.dead || TD.over >= 0) return false; if (!sp) { sfx.deny(); hSay('Keine Spezialattacke ausgerüstet. Freischalten im Bunker'); return false; } if (x.scd > 0 || TD.stunT > 0) { sfx.deny(); return false; }
@@ -9425,7 +9431,7 @@ function tdFx(d, fromId) {
   else if (k === 'molly') { x.fires.push({ x: px, z: pz, t: 4.5, acc: .25, mine: !foe }); noise(.35, .4, 700); if (mine) flash('#ff9040', .14); }
   else if (k === 'taser') { tone(1500, .3, 'sawtooth', .1, 260); if (tome) { if (TD.guardT > 0) return; TD.stunT = 1.6; TD.sx = p.x; TD.sz = p.z; flash('#bfe6ff', .2); hSay('Elektroschock! Du kannst dich kurz nicht rühren'); } else if (tp) { tp.zapT = 1.6; FX.spark(tp.x, 1.2, HZ + tp.z, 30); } }
   else if (k === 'frost') { tone(1800, .35, 'sine', .08, 600); if (tome) { if (TD.guardT > 0) return; TD.slowT = 4; flash('#bfe6ff', .16); hSay('Kältespray! Du bist vier Sekunden langsam'); } else if (tp) { tp.frT = 4; FX.spark(tp.x, 1.2, HZ + tp.z, 24); } }
-  else if (k === 'guard') { if (pn) pn.grdT = clamp(+d.t || 3, 0, 3); }
+  else if (k === 'guard' || k === 'spawn') { if (pn) pn.grdT = clamp(+d.t || 3, 0, 3); }
   else if (k === 'blink') { if (pn) { FX.dust(pn.x, .3, HZ + pn.z, 10); pn.x = pn.tx = px; pn.z = pn.tz = pz; pn.grdT = 1; FX.spark(px, 1, HZ + pz, 20); tone(900, .18, 'sine', .08, 1800); } else FX.spark(px, 1, HZ + pz, 20); }
   else if (k === 'mine') { if (x.mines.length < 12) x.mines.push({ id: String(d.id || '').slice(0, 10), x: px, z: pz, t: 25, arm: .8, mine: !foe }); }
   else if (k === 'minex') { const m = x.mines.find(m => m.id === d.id); if (m && !mine) { m.t = 0; x.booms.push({ x: m.x, z: m.z, t: 1.0, fx: m.x, fz: m.z, r: 2.2, dmg: 0, safe: true, i: bi() }); } }
@@ -9443,6 +9449,178 @@ function tdSpTick(dt, x, p) {
   else if (TD.slowT > 0) { TD.slowT -= dt; if (TD.px !== undefined) { p.x = TD.px + (p.x - TD.px) * .5; p.z = TD.pz + (p.z - TD.pz) * .5; } if (Math.random() < dt * 22) emit(p.x + rand(-.4, .4), rand(.3, 1.6), HZ + p.z + rand(-.4, .4), { v: [0, .6, 0], sp: .3, life: .5, s: [.18, .03], c: [.7, .9, 1], a: .9 }); }
   TD.px = p.x; TD.pz = p.z;
   { let o = $('tdBlind'); if (TD.blindT > 0) { TD.blindT -= dt; H.coolT = Math.max(H.coolT, .2); if (!o) { o = document.createElement('div'); o.id = 'tdBlind'; $('heist').append(o); } o.style.opacity = Math.min(1, Math.max(0, TD.blindT) / .9).toFixed(2); } else if (o) o.remove(); }
+}
+/* =====================================================================================================
+   CAPTURE THE FLAG (ctf.js): zwei Teams, zwei Flaggen, bis 3 gegen 3. Baut auf dem Teamduell auf:
+   Laufen, Schießen, Treffer und Spezialattacken laufen über dieselben Themen (x:pos, x:hit, x:sp).
+   Neu sind nur die Flaggen, das Wiederaufstehen und der Spielstand.
+   Themen:
+     c:start  Einladender → Mitspieler   { g, map, ctf, players: [{ id, name, team }] }
+     c:st     Schiedsrichter → alle      dreimal pro Sekunde und sofort bei jeder Änderung: Punkte, beide Flaggen, Restzeit, Sieger
+     c:bye    wer geht → alle            ich bin raus
+   Schiedsrichter ist immer der erste Spieler der Liste, der noch da ist. Fällt er aus, übernimmt der nächste mit dem letzten Stand.
+   Regeln: gegnerische Flagge berühren = tragen. Träger getroffen = Flagge liegt. Eigene liegende Flagge berühren = zurück in die Basis.
+   Getragene Flagge in die eigene Basis = Punkt. Drei Punkte gewinnen, nach acht Minuten gewinnt, wer vorn liegt.
+   ===================================================================================================== */
+const CTF = { sc: [0, 0], osc: [0, 0], f: [], old: [], v: 0, from: '', sendT: 0, left: 0, respT: 0, rs: 0, noFoe: 0, secs: -1, won: -1, pick: null };
+const CTF_WIN = 3, CTF_TIME = 480, CTF_RESP = 5, CTF_GREEN = 0x3dffb0, CTF_RED = 0xff3b4e;
+
+/* ---------- Karte: Flaggenhof. Spiegelgleich, links und rechts je eine Basis, in der Mitte Deckung und drei Wege ---------- */
+COUPS.ctf1 = meetVenue('ctf1', 'Flaggenhof', {
+  title: 'CAPTURE THE FLAG', sub: 'Flagge holen, nach Hause tragen. Drei Punkte gewinnen', light: .92, ctf: true, zoom: 1.3,
+  spawn: [0, -8, Math.PI], door: [0, -1.4], exit: [0, 40], inside: [-20, -16, 20, 0], field: [-20, -16, 20, 0], caseAt: [0, -15.3], zone: [0, -1.2],
+  bases: [[-17, -8], [17, -8]], spawns: [[[-18.7, -3.2], [-18.7, -12.8], [-18.9, -8]], [[18.7, -3.2], [18.7, -12.8], [18.9, -8]]],
+  gates: [[-9, -15.6], [9, -15.6]], lights: [[0, -8, 12, 0xffe6b8, .34], [-15, -8, 9, 0xffffff, .26], [15, -8, 9, 0xffffff, .26], [-7, -3.4, 7, 0xffd9a0, .22], [7, -12.6, 7, 0xffd9a0, .22]],
+  areas: [{ bounds: [-21.4, -17.4, 21.4, 1.4], floors: [[-21.4, -17.4, 21.4, 1.4, 'asphalt'], [-20, -16, 20, 0, 'concrete'], [-3.2, -12, 3.2, -4, 'pave']],
+    walls: [[-20, -16.2, 20, -15.8], [-20.2, -16, -19.8, 0], [19.8, -16, 20.2, 0], [-20, -.2, 20, .2]], doors: [],
+    props: [['lcont', -13.2, -8, 2.4, 4.6, 0x2a6fb0], ['lcont', 13.2, -8, 2.4, 4.6, 0xb5482f], ['jersey', -15.6, -3.8, 2.4, .5], ['jersey', 15.6, -3.8, 2.4, .5], ['jersey', -15.6, -12.2, 2.4, .5], ['jersey', 15.6, -12.2, 2.4, .5],
+      ['lrack', 0, -8, 1, 5.2], ['wreck', -6.6, -4.4, 0, 0x5a3a36], ['wreck', 6.6, -4.4, 0, 0x3a4a5a], ['wreck', -6.6, -11.6, 0, 0x4a4e5c], ['wreck', 6.6, -11.6, 0, 0x6a4a44],
+      ['crate', -9.8, -7.4], ['crate', -9.8, -8.6], ['crate', 9.8, -7.4], ['crate', 9.8, -8.6], ['pillar', -3.4, -13.2], ['pillar', 3.4, -13.2], ['pillar', -3.4, -2.8], ['pillar', 3.4, -2.8],
+      ['lbarrel', -10.6, -14.8, 0x2f6b8a], ['lbarrel', 10.6, -14.8, 0x2f6b8a], ['lbarrel', -10.6, -1.2], ['lbarrel', 10.6, -1.2]], nav: [] }],
+  barrels: [], gang: meetGang([[0, -13.6, 0], [-1.6, -14.4, 0], [1.6, -14.4, 0]], [[-9, -15.2], [9, -15.2], [0, -15.2]], ['gun', 'gun', 'gun', 'gun', 'gun', 'gun', 'gun', 'gun', 'gun', 'boss']),
+  extra(g, B) {
+    for (let z = -15.2; z < -.4; z += 1.6) flat(g, .16, .9, 0, .02, z, 0xf4f1e6, { basic: true }); // Mittellinie
+    B.ctf = this.bases.map(q => {
+      const pad = new THREE.Mesh(GEO.disc, new THREE.MeshBasicMaterial({ color: lin(0xffffff), transparent: true, opacity: .2, depthWrite: false })); pad.scale.set(1.9, 1, 1.9); pad.userData.nc = true; add(g, pad, q[0], .03, q[1]);
+      const ring = new THREE.Mesh(GEO.ring, M(0xffffff, { basic: 1 })); ring.scale.setScalar(1.9); ring.rotation.x = -Math.PI / 2; ring.userData.nc = true; add(g, ring, q[0], .05, q[1]);
+      cyl(g, .46, .16, q[0], .08, q[1], 0x3a3d48, { r: .7 });
+      const fl = new THREE.Group(); g.add(fl); cyl(fl, .04, 2.4, 0, 1.2, 0, 0xe4e7ee, { m: .8, r: .3 }); sl(fl, .07, 0, 2.42, 0, 0xffd98a, { m: 1, r: .3 }); const cloth = box(fl, .9, .56, .05, .49, 2.02, 0, 0xffffff, { basic: 1 }); cloth.userData.nc = true; halo(fl, .3, 1.9, 0, 2.6, 0xffffff, .45);
+      return { pad, ring, fl, cloth }; });
+  },
+});
+
+const ctfName = id => { const p = TD.cfg.players.find(p => p.id === id); return p ? p.name : 'Jemand'; };
+const ctfHud = () => { const me = TD.me; $('ctfA').textContent = CTF.sc[me.team]; $('ctfB').textContent = CTF.sc[1 - me.team]; $('ctfT').textContent = ctfClock(); };
+const ctfClock = () => { const s = Math.max(0, Math.ceil(CTF.left)); return (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); };
+function ctfReset() { Object.assign(CTF, { sc: [0, 0], osc: [0, 0], f: [0, 1].map(() => ({ s: 0, by: '', x: 0, z: 0, t: 0 })), old: [0, 1].map(() => ({ s: 0, by: '' })), v: 0, from: '', sendT: 0, left: CTF_TIME, respT: 0, rs: 0, noFoe: 0, secs: -1, won: -1 }); }
+// Startplatz: jedes Team in seiner Ecke, Blick zur Mitte. Beim Wiederaufstehen ein zufälliger der drei Plätze.
+function ctfSpot(p, any) { const S = H.v.spawns[p.team], L = TD.cfg.players.filter(q => q.team === p.team), q = any ? pick(S) : S[L.indexOf(p) % S.length]; return [q[0], q[1], p.team ? -Math.PI / 2 : Math.PI / 2]; }
+function ctfSetup(x) {
+  const B = H.B, me = TD.me; H.carryK = 1; H.fallen = false; H.noRoll = false; TD.calm = 0; $('hAlarmBox').hidden = true; $('ctfHud').hidden = false; ctfHud();
+  for (let t = 0; t < 2; t++) { const o = B.ctf[t], col = t === me.team ? CTF_GREEN : CTF_RED; o.cloth.material = M(col, { basic: 1 }); o.ring.material = M(col, { basic: 1 }); o.pad.material.color.copy(lin(col)); }
+  for (const n of TD.pups) { n.gone = false; n.left = false; } ctfDraw(0);
+  const a = TD.cfg.players.filter(p => p.team === me.team).length, b = TD.cfg.players.length - a;
+  setTimeout(() => { toast('CAPTURE THE FLAG · ' + a + ' GEGEN ' + b, 'Hol die rote Flagge und bring sie in deine grüne Basis. Drei Punkte gewinnen'); }, 300);
+}
+// wer steht wo: ich selbst und die ferngesteuerten Figuren
+function ctfWho() { const L = [{ id: TD.me.id, team: TD.me.team, x: H.p.x, z: H.p.z, ok: !TD.dead }]; for (const n of TD.pups) L.push({ id: n.pup.id, team: n.pup.team, x: n.x, z: n.z, ok: !n.down && !n.gone }); return L; }
+function ctfAuth() { for (const q of TD.cfg.players) { if (q.id === TD.me.id) return q.id; const n = TD.pups.find(n => n.pup === q); if (n && !n.gone) return q.id; } return TD.me.id; }
+const ctfPack = () => ({ g: TD.g, v: CTF.v, sc: CTF.sc, f: CTF.f.map(f => [f.s, f.by, +f.x.toFixed(1), +f.z.toFixed(1)]), l: Math.round(CTF.left), w: CTF.won });
+// der Schiedsrichter: läuft nur auf einem Gerät und entscheidet über Aufnehmen, Fallenlassen, Zurückbringen und Punkte
+function ctfRule(dt) {
+  const L = ctfWho(), V = H.v; let ch = false;
+  for (let t = 0; t < 2 && CTF.won < 0; t++) { const f = CTF.f[t], hb = V.bases[t], eb = V.bases[1 - t];
+    if (f.s === 1) { const c = L.find(q => q.id === f.by);
+      if (!c || !c.ok) { f.s = 2; f.t = 20; if (c) { f.x = c.x; f.z = c.z; } ch = true; }
+      else { f.x = c.x; f.z = c.z; if (Math.hypot(c.x - eb[0], c.z - eb[1]) < 1.9) { CTF.sc[1 - t]++; f.s = 0; ch = true; } } }
+    else { if (f.s === 2 && (f.t -= dt) <= 0) { f.s = 0; f.by = ''; ch = true; continue; } const fx = f.s ? f.x : hb[0], fz = f.s ? f.z : hb[1];
+      for (const q of L) { if (!q.ok || Math.hypot(q.x - fx, q.z - fz) > 1.35) continue; if (q.team !== t) { f.s = 1; f.by = q.id; f.x = q.x; f.z = q.z; ch = true; break; } if (f.s === 2) { f.s = 0; f.by = q.id; ch = true; break; } } } }
+  if (CTF.won < 0) { if (CTF.sc[0] >= CTF_WIN) CTF.won = 0; else if (CTF.sc[1] >= CTF_WIN) CTF.won = 1; else if (CTF.left <= 0) CTF.won = CTF.sc[0] > CTF.sc[1] ? 0 : CTF.sc[1] > CTF.sc[0] ? 1 : 2; if (CTF.won >= 0) ch = true; }
+  if (ch) { CTF.v++; CTF.sendT = 0; }
+  if ((CTF.sendT -= dt) <= 0) { CTF.sendT = .33; netEmit('c:st', ctfPack()); }
+  if (ch) ctfEvents();
+}
+netOn('c:st', (d, q) => {
+  if (!TD.on || !TD.ctf || !d || !q || d.g !== TD.g || q.id === save.uid || TD.over >= 0 || !Array.isArray(d.f) || !Array.isArray(d.sc) || q.id !== ctfAuth()) return;
+  const v = d.v | 0; if (CTF.from === q.id && v < CTF.v) return; /* ein älterer Stand, der sich verspätet hat */ CTF.from = q.id; CTF.v = v;
+  for (let t = 0; t < 2; t++) { const a = d.f[t], f = CTF.f[t]; if (!Array.isArray(a)) continue; f.s = a[0] === 1 ? 1 : a[0] === 2 ? 2 : 0; f.by = String(a[1] || '').slice(0, 24); f.x = clamp(+a[2] || 0, -60, 60); f.z = clamp(+a[3] || 0, -60, 60); CTF.sc[t] = Math.max(CTF.sc[t], clamp(d.sc[t] | 0, 0, 9)); }
+  const l = clamp(+d.l || 0, 0, CTF_TIME); if (Math.abs(l - CTF.left) > 1.5) CTF.left = l; CTF.won = d.w === 0 || d.w === 1 || d.w === 2 ? d.w : -1; ctfEvents();
+});
+// was hat sich geändert? Daraus entstehen die Ansagen, auf jedem Gerät gleich
+function ctfEvents() {
+  const me = TD.me, a = CTF.sc[me.team], b = CTF.sc[1 - me.team];
+  for (let t = 0; t < 2; t++) { const f = CTF.f[t], o = CTF.old[t], own = t === me.team, got = CTF.sc[1 - t] > CTF.osc[1 - t]; if (f.s === o.s && f.by === o.by && !got) continue; const who = ctfName(f.by), iam = f.by === me.id;
+    if (got) { toast(own ? 'PUNKT FÜR DIE GEGNER' : 'PUNKT FÜR EUCH!', (own ? ctfName(o.by) + ' hat eure Flagge geholt' : (o.by === me.id ? 'Du hast' : ctfName(o.by) + ' hat') + ' die Flagge heimgebracht') + ' · ' + a + ' : ' + b); (own ? sfx.deny : sfx.win)(); flash(own ? '#ff2a3c' : '#3dffb0', .26); G.shake = Math.max(G.shake, .25); }
+    else if (f.s === 1) { if (iam) { toast('DU HAST DIE FLAGGE!', 'Bring sie in deine grüne Basis. Du läufst etwas langsamer'); hs.gold(); flash('#3dffb0', .16); } else if (own) { toast('EURE FLAGGE IST WEG!', who + ' trägt sie. Triff ihn, dann fällt sie'); hs.spot(); flash('#ff2a3c', .14); } else hSay(who + ' hat die rote Flagge. Gib Deckung'); }
+    else if (f.s === 2) hSay(own ? 'Eure Flagge liegt am Boden. Hinlaufen bringt sie zurück' : 'Die rote Flagge liegt am Boden. Schnapp sie dir');
+    else if (o.s === 2) { hSay(own ? (f.by ? (iam ? 'Du hast' : who + ' hat') + ' eure Flagge zurückgebracht' : 'Eure Flagge ist wieder zu Hause') : 'Die rote Flagge ist zurück in ihrer Basis'); if (own) hs.ok(); }
+    o.s = f.s; o.by = f.by; }
+  CTF.osc[0] = CTF.sc[0]; CTF.osc[1] = CTF.sc[1];
+  const ef = CTF.f[1 - me.team], carry = ef.s === 1 && ef.by === me.id; H.carryK = carry ? .86 : 1; H.noRoll = carry; ctfHud();
+  for (const n of TD.pups) if (n.tag) { const c = CTF.f[1 - n.pup.team], on = c.s === 1 && c.by === n.pup.id, s = (on ? '🚩 ' : '') + n.pup.name; if (n.tag.textContent !== s) n.tag.textContent = s; }
+  H.dirty = true; hGoal(); if (CTF.won >= 0 && TD.over < 0) ctfEnd(CTF.won);
+}
+// pro Bild: Aufstehen, Erholung, wer ist noch da, Schiedsrichter, Uhr, Flaggen zeichnen
+function ctfTick(dt, x) {
+  const p = H.p, me = TD.me;
+  if (TD.over >= 0) { if (ctfAuth() === me.id && (CTF.sendT -= dt) <= 0) { CTF.sendT = .33; netEmit('c:st', ctfPack()); } ctfDraw(dt); return; } /* das Ergebnis weiter senden, bis alle es haben */
+  if (TD.dead) { CTF.respT -= dt; const s = Math.ceil(CTF.respT); if (s !== CTF.rs) { CTF.rs = s; hGoal(); if (s > 0) tone(440, .05, 'square', .05); } p.vx = p.vz = 0; if (CTF.respT <= 0) ctfRespawn(); }
+  else { TD.calm = (TD.calm || 0) + dt; if (TD.calm > 6 && TD.hp < TD_HP) { TD.hp = Math.min(TD_HP, TD.hp + dt * 2.5); const h = Math.max(1, Math.ceil(TD.hp / 5)); if (h !== H.hp) { H.hp = h; H.hpDirty = true; } } }
+  let foes = 0; for (const n of TD.pups) { if (!n.gone && n.seen > 6) ctfGone(n); if (!n.ally && !n.gone) foes++; }
+  if (foes) CTF.noFoe = 0; else if ((CTF.noFoe += dt) > 3) { ctfEnd(me.team, 'Das andere Team ist weg. Ihr gewinnt'); return; }
+  CTF.left = Math.max(0, CTF.left - dt); { const s = Math.ceil(CTF.left); if (s !== CTF.secs) { CTF.secs = s; $('ctfT').textContent = ctfClock(); if (s === 60) hSay('Noch eine Minute'); } }
+  if (ctfAuth() === me.id) ctfRule(dt);
+  ctfDraw(dt);
+}
+function ctfDraw(dt) {
+  const B = H.B, V = H.v, me = TD.me; if (!B || !B.ctf) return;
+  for (let t = 0; t < 2; t++) { const f = CTF.f[t], o = B.ctf[t], fl = o.fl; let x = V.bases[t][0], z = V.bases[t][1], y = .16, tilt = 0;
+    if (f.s === 1) { const c = f.by === me.id ? H.p : TD.pups.find(n => n.pup && n.pup.id === f.by); if (c) { x = c.x - Math.sin(c.ang) * .3; z = c.z - Math.cos(c.ang) * .3; } else { x = f.x; z = f.z; } y = .55; }
+    else if (f.s === 2) { x = f.x; z = f.z; y = 0; tilt = .5; }
+    fl.position.set(x, y, z); fl.rotation.z = tilt; fl.rotation.y = Math.sin(H.t * 2.4 + t * 2) * .3; o.ring.rotation.z += dt * .7; o.pad.material.opacity = f.s === 0 ? .22 : .1 + Math.abs(Math.sin(H.t * 4)) * .1; }
+}
+// getroffen: liegen bleiben, nach fünf Sekunden in der eigenen Basis wieder aufstehen
+function ctfDie(line) { TD.dead = true; TD.hp = 0; H.hp = 0; H.hpDirty = true; H.fallen = true; H.carryK = 1; H.noRoll = false; TD.last = ''; TD.sendT = 0; CTF.respT = CTF_RESP; CTF.rs = CTF_RESP; hs.thud(); hGoal(); hSay(line || 'Erwischt! Gleich stehst du wieder in deiner Basis'); }
+function ctfRespawn() {
+  const p = H.p, s = ctfSpot(TD.me, true); TD.dead = false; TD.hp = TD_HP; TD.calm = 0; H.hp = H.hpMax; H.hpDirty = true; H.fallen = false; p.x = s[0]; p.z = s[1]; p.ang = s[2]; p.vx = p.vz = 0; TD.px = p.x; TD.pz = p.z;
+  TD.guardT = 2.5; TD.stunT = TD.slowT = TD.blindT = 0; H.coolT = 0; H.invT = 0; H.rollT = 0; H.ammo = H.weapon.mag; TD.ammo = H.ammo; H.reloadT = 0; $('hbRl').hidden = true; H.hudW = true; TD.last = ''; TD.sendT = 0;
+  netEmit('x:sp', { g: TD.g, k: 'spawn', x: +p.x.toFixed(2), z: +p.z.toFixed(2), t: 2.5 }); flash('#9fd0ff', .14); hs.ok(); FX.dust(p.x, .3, HZ + p.z, 10); hSay('Weiter gehts. Zwei Sekunden bist du geschützt'); hGoal();
+}
+// ein Mitspieler ist weg (verlassen oder sechs Sekunden stumm). Meldet er sich wieder, spielt er weiter.
+function ctfGone(n, left) { if (n.gone && (!left || n.left)) return; const was = n.gone; n.gone = true; if (left) n.left = true; n.down = true; n.state = 'down'; n.pmv = 0; n.hp = 0; n.a = 9; if (!was) hSay(n.pup.name + ' ist weg'); }
+function ctfSeen(n, d) {
+  if (n.left) return; if (n.gone) { n.gone = false; n.a = 0; hSay(n.pup.name + ' ist wieder da'); }
+  if (n.down && !d.d) { n.down = false; n.state = 'fight'; n.hp = TD_HP; n.kx = n.kz = 0; n.x = n.tx = clamp(+d.x || 0, -60, 60); n.z = n.tz = clamp(+d.z || 0, -60, 60); n.ang = n.ta = +d.a || 0; FX.dust(n.x, .3, HZ + n.z, 8); }
+}
+netOn('c:bye', (d, q) => { if (!TD.on || !TD.ctf || !d || !q || d.g !== TD.g) return; const n = TD.pups.find(n => n.pup && n.pup.id === q.id); if (n) ctfGone(n, true); });
+function ctfEnd(win, why) {
+  if (TD.over >= 0) return; TD.over = win; TD.endT = TEST ? .4 : 3.8; const me = TD.me, draw = win === 2, won = win === me.team, coins = freePay(draw ? 60 : won ? 150 : 30), rep = won ? 5 : draw ? 1 : 0, a = CTF.sc[me.team], b = CTF.sc[1 - me.team];
+  save.coins += coins; save.rep = (save.rep | 0) + rep; gstat('ctf', 1, coins); persist(); TD.res = { won, coins, rep, title: (draw ? 'UNENTSCHIEDEN' : won ? 'FLAGGENSIEG' : 'VERLOREN') + ' · ' + a + ' : ' + b }; H.x.obj = won; H.carryK = 1; H.noRoll = false;
+  (won ? sfx.win : sfx.deny)(); flash(won ? '#3dffb0' : draw ? '#ffe14a' : '#ff2a3c', .3); toast(draw ? 'UNENTSCHIEDEN' : won ? 'GEWONNEN!' : 'VERLOREN', why || (draw ? 'Die Zeit ist um' : a + ' : ' + b)); hGoal();
+}
+function ctfOff() { H.carryK = 1; H.fallen = false; H.noRoll = false; $('hAlarmBox').hidden = false; $('ctfHud').hidden = true; for (const n of TD.pups) { n.gone = n.left = false; } }
+/* ---------- Anzeige: Ziel oben links, Punkte, Uhr, Zeichen auf der Karte ---------- */
+function ctfGoal() {
+  const me = TD.me, T = 'CAPTURE THE FLAG', ef = CTF.f[1 - me.team], of = CTF.f[me.team];
+  if (TD.over >= 0) return [T, 'Vorbei. Gleich geht es zurück in die Crib'];
+  if (TD.dead) return [T, 'Du liegst. Weiter in ' + Math.max(1, Math.ceil(CTF.respT)) + ' …'];
+  if (ef.s === 1 && ef.by === me.id) return [T, 'Du hast die Flagge! Ab in deine grüne Basis'];
+  if (of.s === 1) return [T, ctfName(of.by) + ' hat eure Flagge! Triff ihn'];
+  if (of.s === 2) return [T, 'Eure Flagge liegt am Boden. Lauf hin'];
+  if (ef.s === 1) return [T, ctfName(ef.by) + ' trägt die rote Flagge. Gib Deckung'];
+  return [T, ef.s === 2 ? 'Die rote Flagge liegt am Boden. Schnapp sie dir' : 'Hol die rote Flagge aus der Basis der Gegner'];
+}
+function ctfList() { return [['Drei geholte Flaggen gewinnen', false]]; }
+function ctfMarks() {
+  const me = TD.me, V = H.v, o = [], ef = CTF.f[1 - me.team], of = CTF.f[me.team], hb = V.bases[me.team], eb = V.bases[1 - me.team];
+  if (ef.s === 1 && ef.by === me.id) o.push([hb[0], hb[1], '🏠']); else if (ef.s === 0) o.push([eb[0], eb[1], '🚩']); else o.push([ef.x, ef.z, '🚩']);
+  if (of.s) o.push([of.x, of.z, '⚠️']);
+  return o;
+}
+/* ---------- Start: Teams wählen, einladen, losspielen ---------- */
+function ctfStart(L, teams) {
+  if (NO3D) { sfx.deny(); toast('KEIN 3D HIER', 'Capture the Flag braucht 3D'); return; } L = (L || []).filter(q => !q.bot).slice(0, 5); if (!L.length) { sfx.deny(); cribSay('Für Capture the Flag braucht es mindestens einen echten Gegner'); return; }
+  const P = [{ id: save.uid, name: netName(save.nick) || 'Gastgeber', team: 0 }]; for (const q of L) P.push({ id: q.id, name: q.name, team: teams && teams[q.id] === 0 ? 0 : 1 });
+  const cnt = t => P.filter(p => p.team === t).length; for (let i = 0; i < 6 && Math.abs(cnt(0) - cnt(1)) > 1; i++) { const big = cnt(0) > cnt(1) ? 0 : 1, m = P.filter((p, k) => k && p.team === big).pop(); if (!m) break; m.team = 1 - big; } /* hat jemand abgesagt, werden die Teams ausgeglichen */
+  const cfg = { g: Math.random().toString(36).slice(2, 8), map: 'ctf1', ctf: 1, players: P }; for (const p of P.slice(1)) netEmit('c:start', cfg, p.id); tdEnter(cfg);
+}
+netOn('c:start', (d, q) => {
+  if (!d || !q || !Array.isArray(d.players) || d.players.length < 2 || d.players.length > 6 || APP.state !== 'CRIB' || !rqExpect('ctf', q.id) || cribBusy()) return; if (NO3D) { toast('KEIN 3D HIER', 'Capture the Flag braucht 3D'); return; }
+  const cfg = { g: String(d.g).slice(0, 8), map: 'ctf1', ctf: 1, players: d.players.map(p => ({ id: String(p && p.id).slice(0, 24), name: netName(p && p.name) || 'Gast', team: p && p.team ? 1 : 0 })) }; if (cfg.players[0].id !== q.id || !cfg.players.some(p => p.id === save.uid)) return; tdEnter(cfg);
+});
+function ctfPanel(P) {
+  const real = tdReal().slice(0, 5), K = CTF.pick || (CTF.pick = new Map());
+  P.append(el('p', 'cp-note first', 'Zwei Teams, zwei Flaggen. Lauf in die Basis der Gegner, schnapp dir ihre Flagge und trag sie in deine eigene. Wer drei Flaggen heimbringt, gewinnt. Wer getroffen wird, steht nach fünf Sekunden wieder in seiner Basis.'));
+  { const box = el('div', 'spbox'), cur = SPECIALS[save.special]; box.append(el('b', '', 'SPEZIALATTACKE'), el('p', '', cur ? cur.ic + ' ' + cur.name + ': ' + cur.tag : 'Noch keine ausgerüstet. Im Bunker gibt es zwölf zur Auswahl.')); const row = el('div', 'spchips'); for (const id of save.specials) { const s = SPECIALS[id]; if (!s) continue; const c = el('button', 'cbtn mini' + (save.special === id ? ' on' : ''), s.ic + ' ' + s.name); c.onclick = () => { sfx.click(); save.special = id; persist(); cribPanel('ctf'); }; row.append(c); } const more = el('button', 'cbtn mini', '＋ Mehr im Bunker'); more.onclick = () => { sfx.click(); cribPanel('bunker'); }; row.append(more); box.append(row); P.append(box); }
+  P.append(el('h3', 'wr-h', 'Teams'));
+  if (!real.length) { P.append(el('p', 'cp-note', 'Gerade ist kein echter Freund in deiner Crib. Lad welche ein: Zu zweit geht 1 gegen 1, gedacht ist es für 2 gegen 2 und 3 gegen 3.')); return; }
+  const L = el('div', 'rq-list'), go = el('button', 'cbtn wide start', ''), TXT = { 0: '🟢 dein Team', 1: '🔴 Gegner', '-1': 'nicht dabei' }, CLS = { 0: 'yes', 1: 'foe', '-1': 'busy' };
+  const upd = () => { let a = 1, b = 0; for (const q of real) { const t = K.get(q.id); if (t === 0) a++; else if (t === 1) b++; } const bad = NO3D ? 'KEIN 3D HIER' : !b ? 'EIN GEGNER FEHLT' : a > 3 || b > 3 ? 'HÖCHSTENS 3 PRO TEAM' : ''; go.textContent = bad || 'EINLADEN · ' + a + ' GEGEN ' + b; go.disabled = !!bad; };
+  { const r = el('div', 'rq-row yes'); r.append(el('b', '', netName(save.nick) || 'Du'), el('small', '', '🟢 dein Team')); L.append(r); }
+  real.forEach((q, i) => { if (!K.has(q.id)) K.set(q.id, i % 2 ? 0 : 1); const r = el('button', 'rq-row pick ' + CLS[K.get(q.id)]), lab = el('small', '', TXT[K.get(q.id)]); r.append(el('b', '', q.name), lab);
+    r.onclick = () => { sfx.click(); const t = K.get(q.id), nx = t === 1 ? 0 : t === 0 ? -1 : 1; K.set(q.id, nx); r.className = 'rq-row pick ' + CLS[nx]; lab.textContent = TXT[nx]; upd(); }; L.append(r); });
+  go.onclick = () => { audioInit(); menuTap(); const who = real.filter(q => K.get(q.id) !== -1), teams = {}; for (const q of who) teams[q.id] = K.get(q.id); rqAsk({ game: 'ctf', label: 'Capture the Flag', who, start: A => ctfStart(A, teams) }); };
+  P.append(L, el('p', 'cp-note', 'Tipp einen Namen an, um ihn ins andere Team zu setzen oder auszulassen.'), go, el('p', 'cp-note', 'Sieg: 150 Geld und 5 Ansehen. Sagt jemand ab, werden die Teams ausgeglichen. Nach acht Minuten gewinnt, wer vorn liegt.')); upd();
 }
 /* =====================================================================================================
    HUB: Titelbild, Hauptmenü, Crib, Shop und Tasche im Comic-Stil (2D-Canvas und HTML).
@@ -9939,7 +10117,7 @@ function cribDraw(dt, c) {
   hubVignette(c, .5);
 }
 // Schrank, Bunker, Kartentisch und Coup-Tisch öffnen ein Blatt über der Bude. Solange es offen ist, steht die Figur still.
-const PANEL_NAME = { ward: 'KLEIDERSCHRANK', table: 'KARTENTISCH', bunker: 'BUNKER', coup: 'COUPS', plan: 'COUP-TISCH', games: 'GAMES', trade: 'TAUSCHEN', invite: 'FREUNDE EINLADEN', c4: 'VIER GEWINNT', luegner: 'IMPOSTER', emo: 'EMOTES', players: 'FREUNDE', team: 'DUELL', rqpick: 'WEN EINLADEN?', turm: 'BLOCKKRIEG', muehle: 'MÜHLE', piano: 'PIANO DUO', quiz: 'QUIZ-BATTLE', build: 'CRIB-AUSBAU', kniffel: 'KNIFFEL', imp: 'UMONG AS', duel: 'DUELL' };
+const PANEL_NAME = { ward: 'KLEIDERSCHRANK', table: 'KARTENTISCH', bunker: 'BUNKER', coup: 'COUPS', plan: 'COUP-TISCH', games: 'GAMES', trade: 'TAUSCHEN', invite: 'FREUNDE EINLADEN', c4: 'VIER GEWINNT', luegner: 'IMPOSTER', emo: 'EMOTES', players: 'FREUNDE', team: 'DUELL', ctf: 'CAPTURE THE FLAG', rqpick: 'WEN EINLADEN?', turm: 'BLOCKKRIEG', muehle: 'MÜHLE', piano: 'PIANO DUO', quiz: 'QUIZ-BATTLE', build: 'CRIB-AUSBAU', kniffel: 'KNIFFEL', imp: 'UMONG AS', duel: 'DUELL' };
 /* =====================================================================================================
    CRIB-AUSBAU: Stufen, Möbel, Haustier
    Kreislauf: Coups bringen Geld → Möbel bringen Wohnwert → genug Wohnwert plus Geld hebt die Crib eine Stufe →
@@ -10229,9 +10407,10 @@ function cribPanel(kind) {
   else if (kind === 'rqpick') rqPickPanel(P);
   else if (kind === 'muehle') muPanel(P);
   else if (kind === 'trade') tradeBody(P);
-  else if (kind === 'plan' || kind === 'games') { const list = kind === 'plan' ? [['coup', '💰', 'COUPS', 'Allein losziehen: Geld und Ansehen für deine Crib'], ['games', '🎮', 'GAMES', 'Umong As, Imposter, 1 gegen 1, Quiz-Battle und mehr']] : [['imp', '🎭', 'UMONG AS', 'Einer spielt falsch. Aufgaben, Sitzungen, Abstimmung. Online mit Freunden'], ['duel', '⚔️', 'DUELL', '1 gegen 1 bis 2 gegen 2 in der Arena. Gegen Freunde oder den Computer, mit Spezialattacke'], ['piano', '🎹', 'PIANO DUO', 'Zu zweit ein Stück spielen. Derselbe Ton von beiden kostet ein Leben'], ['quiz', '🧠', 'QUIZ-BATTLE', 'Zehn Fragen, alle tippen gleichzeitig. Tempo gibt Punkte, am Ende steht das Siegertreppchen'], ['c4', '🔴', 'VIER GEWINNT', 'Vier in eine Reihe, auf zwei Gewinnsätze. Gegen einen Freund oder den Computer'], ['luegner', '🤥', 'IMPOSTER', 'Alle kennen den geheimen Begriff, nur einer blufft sich mit einem Hinweis durch. Zehn Minuten, 3 bis 7 Spieler'], ['turm', '🏪', 'BLOCKKRIEG', 'Echtzeit-Duell um zwei Gassen: Karten ausspielen, Läden zerlegen. Acht Karten wählst du selbst']];
+  else if (kind === 'plan' || kind === 'games') { const list = kind === 'plan' ? [['coup', '💰', 'COUPS', 'Allein losziehen: Geld und Ansehen für deine Crib'], ['games', '🎮', 'GAMES', 'Umong As, Imposter, 1 gegen 1, Quiz-Battle und mehr']] : [['imp', '🎭', 'UMONG AS', 'Einer spielt falsch. Aufgaben, Sitzungen, Abstimmung. Online mit Freunden'], ['duel', '⚔️', 'DUELL', '1 gegen 1 bis 2 gegen 2 in der Arena. Gegen Freunde oder den Computer, mit Spezialattacke'], ['ctf', '🚩', 'CAPTURE THE FLAG', 'Flagge der Gegner klauen und in die eigene Basis tragen. 2 gegen 2 oder 3 gegen 3, online, mit Schießen und Spezialattacke'], ['piano', '🎹', 'PIANO DUO', 'Zu zweit ein Stück spielen. Derselbe Ton von beiden kostet ein Leben'], ['quiz', '🧠', 'QUIZ-BATTLE', 'Zehn Fragen, alle tippen gleichzeitig. Tempo gibt Punkte, am Ende steht das Siegertreppchen'], ['c4', '🔴', 'VIER GEWINNT', 'Vier in eine Reihe, auf zwei Gewinnsätze. Gegen einen Freund oder den Computer'], ['luegner', '🤥', 'IMPOSTER', 'Alle kennen den geheimen Begriff, nur einer blufft sich mit einem Hinweis durch. Zehn Minuten, 3 bis 7 Spieler'], ['turm', '🏪', 'BLOCKKRIEG', 'Echtzeit-Duell um zwei Gassen: Karten ausspielen, Läden zerlegen. Acht Karten wählst du selbst']];
     for (const [k, ic, t, d] of list) { const b = el('button', 'ptile'); b.append(el('i', '', ic), el('b', '', t), el('small', '', d)); b.onclick = () => { audioInit(); sfx.click(); cribPanel(k); }; P.append(b); }
     if (kind === 'games') { const bk = el('button', 'cbtn mini', '◀ Coup-Tisch'); bk.style.marginTop = '10px'; bk.onclick = () => { sfx.click(); cribPanel('plan'); }; P.append(bk); } }
+  else if (kind === 'ctf') ctfPanel(P);
   else if (kind === 'duel' || kind === 'team') { CRIB.panel = 'duel'; P.append(el('p', 'cp-note first', 'Schießduell in der Arena: Wer zuerst am Boden liegt, verliert. Gegen Freunde aus deiner Crib (1 gegen 1 bis 2 gegen 2) oder gegen den Computer. Deine Spezialattacke gilt überall.'));
     { const box = el('div', 'spbox'), cur = SPECIALS[save.special]; box.append(el('b', '', 'SPEZIALATTACKE'), el('p', '', cur ? cur.ic + ' ' + cur.name + ': ' + cur.tag : 'Noch keine ausgerüstet. Im Bunker gibt es zwölf zur Auswahl.')); const row = el('div', 'spchips'); for (const id of save.specials) { const s = SPECIALS[id]; if (!s) continue; const c = el('button', 'cbtn mini' + (save.special === id ? ' on' : ''), s.ic + ' ' + s.name); c.onclick = () => { sfx.click(); save.special = id; persist(); cribPanel('duel'); }; row.append(c); } const more = el('button', 'cbtn mini', '＋ Mehr im Bunker'); more.onclick = () => { sfx.click(); cribPanel('bunker'); }; row.append(more); box.append(row); P.append(box); }
     P.append(el('h3', 'wr-h', 'Gegen Freunde'));
