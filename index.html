@@ -4,6 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Big Fart</title>
+<script>
+/* Fehlerfänger: läuft vor allem anderen. Auf dem iPhone verschluckt die Vorschau den Wortlaut eines Fehlers ("Script error."),
+   deshalb werden alle Rückrufe (Ereignisse, Zeitgeber, Bilder) einzeln abgesichert: so bleibt der echte Text erhalten und landet lesbar auf dem Bildschirm. */
+window.bfLog = []; window.bfErr = function (e, where) { try {
+  var m = e && e.message ? e.message : e && e.reason ? (e.reason.message || String(e.reason)) : String(e), st = e && e.stack ? String(e.stack).split('\n').slice(0, 3).join(' | ').slice(0, 300) : '';
+  if (/ResizeObserver loop/.test(m)) return; var t = (where ? where + ': ' : '') + m + (st && st.indexOf(m) < 0 ? ' · ' + st : st ? ' · ' + st.replace(m, '').slice(0, 220) : ''), L = window.bfLog, same = L.filter(function (x) { return x.t === t; })[0];
+  if (same) { same.n++; if (same.n > 2) return; } else { if (L.length >= 6) return; L.push({ t: t, n: 1 }); }
+  var b = document.getElementById('bfErr'); if (!b) { b = document.createElement('div'); b.id = 'bfErr'; b.onclick = function () { b.hidden = true; }; (document.body || document.documentElement).appendChild(b); }
+  b.hidden = false; b.textContent = 'FEHLER · ' + (window.BFV || 'Start') + ' · Screenshot an Claude schicken, Tippen schließt\n' + L.map(function (x) { return '• ' + x.t; }).join('\n');
+} catch (x) {} };
+addEventListener('error', function (e) { if (e && (e.error || e.message)) bfErr(e.error || e, 'Skript' + (e.lineno ? ' ' + e.lineno + ':' + e.colno : '')); });
+addEventListener('unhandledrejection', function (e) { bfErr(e.reason || e, 'Promise'); });
+(function () { if (window.__TEST) return; var wm = new WeakMap(), wrap = function (fn, where) { if (typeof fn !== 'function') return fn; var w = wm.get(fn); if (!w) { w = function () { try { return fn.apply(this, arguments); } catch (e) { bfErr(e, where); } }; wm.set(fn, w); } return w; };
+  var P = EventTarget.prototype, ael = P.addEventListener, rel = P.removeEventListener;
+  P.addEventListener = function (t, fn, o) { return ael.call(this, t, t === 'error' || t === 'unhandledrejection' ? fn : wrap(fn, 'Ereignis ' + t), o); };
+  P.removeEventListener = function (t, fn, o) { return rel.call(this, t, (typeof fn === 'function' && wm.get(fn)) || fn, o); };
+  ['setTimeout', 'setInterval', 'requestAnimationFrame'].forEach(function (k) { var o = window[k]; window[k] = function (fn) { var a = Array.prototype.slice.call(arguments); a[0] = wrap(fn, k === 'requestAnimationFrame' ? 'Bild' : 'Zeitgeber'); return o.apply(window, a); }; });
+})();
+</script>
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
 <meta name="apple-mobile-web-app-title" content="Big Fart">
@@ -525,6 +544,15 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 .stars{margin-left:8px;letter-spacing:1px;white-space:nowrap}.stars i{font-style:normal;font-size:14px;color:rgba(23,18,31,.2)}.stars i.on{color:#f5a300;text-shadow:0 1px 0 rgba(0,0,0,.25)}
 .coup-t small.goals{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:5px}.coup-t small.goals span{opacity:.75}.coup-t small.goals span i{font-style:normal;margin-right:3px;color:rgba(23,18,31,.3)}.coup-t small.goals span.on{opacity:1}.coup-t small.goals span.on i{color:#f5a300}
 .pstars{display:flex;justify-content:center;gap:12px;margin:8px 0 2px;font:700 14px/1 var(--body)}.pstars span{opacity:.45}.pstars span i{font-style:normal;margin-right:4px}.pstars span.on{opacity:1}.pstars span.on i{color:#ffd21f}.pstars span.new{animation:blink .5s steps(2) 4}.pperk,.pnext{display:block;margin-top:6px;font:700 13.5px/1.25 var(--body)}.pperk{color:#3dffb0}.pnext{opacity:.7}
+.plybox{margin:4px 0 12px}.ply-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}.ply-head>b{font:400 17px/1 var(--display);color:#17121f}.ply-sort{display:flex;gap:4px;flex-wrap:wrap}.ply-sort .cbtn.mini{padding:5px 8px;font-size:11.5px}
+#frBody .ply-head>b{color:#f4e9cd}#frBody .ply-sum{color:#c9c2d6}
+.ply-sum{margin:0 0 6px;font:700 12.5px/1 var(--body);color:#5a5266}
+.ply-row{display:flex;align-items:center;gap:8px;background:#fffaf0;color:#17121f;border:2.5px solid #17121f;border-radius:13px;padding:5px 8px 5px 6px;margin-bottom:6px;box-shadow:3px 3px 0 #17121f}.ply-row.me{background:#fff0bf}.ply-row:not(.on){opacity:.62;box-shadow:none}
+.ply-pos{flex:0 0 24px;text-align:center;font:400 15px/1 var(--display)}.ply-row canvas{flex:0 0 36px;width:36px;height:42px}.ply-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.ply-tx b{font:700 15px/1.1 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ply-tx em{font:600 11px/1 var(--body);font-style:normal;color:#8a6a1e;text-transform:uppercase;letter-spacing:.05em}.ply-tx small{font:600 11.5px/1.2 var(--body);color:#5a5266}
+.ply-tx .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9a96a3;margin-right:5px;vertical-align:0}.ply-row.on .dot{background:#22c56b;box-shadow:0 0 0 2px rgba(34,197,107,.25)}
+.ply-val{flex:0 0 auto;font:700 13.5px/1 var(--body);white-space:nowrap}.ply-row .join{flex:0 0 auto;padding:7px 8px;font-size:11.5px}
+.ply-rules{margin:6px 0;padding:8px;border-radius:10px;background:#17121f;color:#f4e9cd;font:12px/1.3 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all}
+#bfErr{position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#3a0d12;color:#ffd9dc;border:2px solid #ff5a6a;border-radius:10px;padding:8px 10px;font:12px/1.35 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;max-height:45vh;overflow:auto;-webkit-user-select:text;user-select:text}#bfErr[hidden]{display:none}
 .td-tag{position:absolute;left:0;top:0;z-index:3;pointer-events:none;font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em;padding:3px 7px 2px;border-radius:9px;background:rgba(10,12,20,.78);white-space:nowrap}.td-tag.ally{color:#3dffb0;box-shadow:inset 0 0 0 1.5px #3dffb0}.td-tag.foe{color:#ff6b78;box-shadow:inset 0 0 0 1.5px #ff3b4e}
 .bf-ver{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:max(5px,env(safe-area-inset-bottom));font:700 11px/1 var(--body);color:#f4e9cd;opacity:.55;pointer-events:none;z-index:2}
 /* Spielstand-Sicherung */
@@ -1142,7 +1170,7 @@ body.in-coup #toast{top:14%;font-size:clamp(17px,5vw,26px)}body.in-coup #toast s
 
 </script>
 <script>
-(() => {
+try { (() => {
 "use strict";
 const $ = id => document.getElementById(id);
 const TEST = !!window.__TEST;
@@ -1543,7 +1571,7 @@ function setMute(m) { save.mute = m; if (AU.master) AU.master.gain.value = m ? 0
 
 /* ================= Renderer, Licht, Schatten ================= */
 // Version dieser Datei, wird beim Bauen eingesetzt und steht klein im Menü: So sieht man sofort, welcher Stand gerade läuft.
-const BF_VERSION = 'v47';
+const BF_VERSION = 'v49'; window.BFV = 'Version ' + BF_VERSION.replace(/^v/, '');
 // Manche Ansichten (Datei-Vorschau, alte Geräte) geben keine 3D-Fläche her. Dann läuft alles Flache weiter (Menü, Crib, alle Spiele dort), nur Coups, Duell und Fluchtfahrt nicht.
 let NO3D = false, renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true, powerPreference: 'high-performance' }); }
@@ -4942,8 +4970,8 @@ function boot() {
   buildTextures(); buildVehicleGeo(); buildAlley(); alley.visible = true;
   makeActors(); setChar(save.char); applyQuality(); setMute(save.mute);
   if (PREVIEW) { document.title = 'Big Fart · Preview'; document.querySelector('.brand p').textContent = 'PREVIEW · ALLES FREI'; }
-  goMenu(); initCloud(); csInit();
-  window.__game = { IMP_SPOTS, IMP_ROOMS, impAct, impMiniWin, FURN, impStart, impInvite, impPub, IMP, hAlarm, hReload, hMelee, hSee, copSend, copTick, ammoSettle, ammoPlace, wCarry, perk, perkSet, starsAll, PERKS, COP_DEFS, hFire, hHurt, netEmit, setPaused, G, TD, tdStart, tdInvite, tdEnter, tdAlive, MEET_MAPS, BF_VERSION, NO3D, twStart4, twInvite4, twNames, freePay, FREE_CAP, pkInvite, pkView, pkRemote, pkCloseRemote, pkKey, HQ, hubPace, CS, csLoad, csPush, csSid, csInit, csFmt, cribCovered, RQ, rqAsk, rqAnswer, rqCancel, rqHere, rqPick, rqRunning, c4Invite, muInvite, twInvite, piaInvite, qzInvite, knInvite, mmInvite, lgInvite, knStart, netRejoin, roomLast, roomMark, netAway, EMOTES, EMO, EMO_FREE, emoDo, emoBuy, emoOwn, emoPose, TW, TW_CARDS, TW_KEYS, TW_PICK, twNew, twStep, twPlay, twAi, twStart, twQuit, twDeck, twMine, twDraw, twView, twTick, LG, LG_WORDS, LG_RAW, lgStart, lgPass, lgPassNext, lgPause, lgEnd, lgQuit, lgPick, lgOpenCard, lgTick, MU, MU_ADJ, MU_MILLS, muNew, muAct, muBrain, muMoves, muTakes, muCount, muStart, muOpen, muTap, muQuit, muPub, muClean, C4, c4Start, c4Drop, c4Bot, c4Win, c4Row, c4Mine, c4Quit, cribBusy, invJoin, invCheck, JAGD, chaseTick, INV, invLink, PIA_SONGS, drawDude, AV, qzStart, qzPick, qzPool, qzSeen, qzAnswer, qzMine, qzQuit, QZ_CATS, MAU, QZ, mmNew, mmAct, mmBrain, mmPub, mmCan, mmStart, mmQuit, mmClean, mmTake, PIA, piaStart, piaPress, piaChart, piaTick, piaOff, TRD, trOffer, heatOf, heatAdd, heatTip, heatKey, HEAT_STEP, CLIST, gaveToday, gotToday, IMP_PROPS, IMP_MINI, impSee, impMiniOpen, impMiniWin, impMiniClose, AV, avOpen, SPECIALS, duelSpecial, duelStart, duelName, netCloud, cribOf, knSettle, frOpen2: () => frOpen(), IMP, IMP_CFG, IMP_SPOTS, IMP_ROOMS, impStart, impAct, impTick, impOff, impPath, impOk, impP: id => impP(id), wearUI, piecePrice, dudeLook, TBL, KN_CATS, knScore, knAct, knBrain, knNew, knStart, knRender, knTotal, tblTick, tblOff, NET, netOpen, netClose, netEmit, netLocal, RANKS, rankOf, coupPay, frOpen, cribSayOut, CRIB_LV, FURN, PETS, CSLOT, cribVal, cribFree, cribCol, JAGD, chaseFire, chaseStart, chaseAct, chaseOff, INTRO, SET, INTRO_FOR, INTRO_POOL, introPick, renderer, G, P, L: () => L, tick, render: () => renderer.render(scene, camera), act, obstacles: () => obstacles, coins: () => coins, gems: () => gems, pows: () => pows, startCoup, setupLevel, save, laneX, sectionAt, speedAt, inTunnel, elev, airAt, GEN, scene, camera, skipIntro, activate, goMenu, setLv: v => { curLv = v; }, sun, INTRO, SET, C, AU, SONG, rig: () => rig, cop: () => copRig, OB, beginRun, audio: { musicStep, sirenMix, musicMix, sfx }, setChar, useItem, ITEMS, CHARS, AZ, flow, CRE, POW, hook: () => hook, itemInit, H, startHeist: id => { hideAll(); H.pick = id || 'bank'; heistStart(); }, startEscape, APP, go, hubFrame, CRIB, SHOP, SKY, TABLE, CARD_GAMES, cribAct, tableStart, tableMove, shopOpen, bagOpen, WEAPONS, OUTFITS, dudeLook, heistOff, PK, pkOpen, pkAct, pkTick, pkEval, pkDeal, pkClose, pkStrength, COUPS, coupOpen, cribPanel, cribClose, pokerSit, MENU, RADIO, hx: { hDodge, hReload, hReloadTry, hFire, hGangWake, hHurt, hCow, hBail, hAim, hRetry2: hRetry, hReset, hPhase, hTaskDone, hGetGun, hDrillStart, hThreat, hShoot, hPressA, hMiniHit, hDescend, hFinish, hRetry, hSee, hPath, hPush, COUPS } };
+  goMenu(); initCloud(); csInit(); plyInit();
+  window.__game = { PLY, plyLoad, plyBeat, plyJoin, IMP_SPOTS, IMP_ROOMS, impAct, impMiniWin, FURN, impStart, impInvite, impPub, IMP, hAlarm, hReload, hMelee, hSee, copSend, copTick, ammoSettle, ammoPlace, wCarry, perk, perkSet, starsAll, PERKS, COP_DEFS, hFire, hHurt, netEmit, setPaused, G, TD, tdStart, tdInvite, tdEnter, tdAlive, MEET_MAPS, BF_VERSION, NO3D, twStart4, twInvite4, twNames, freePay, FREE_CAP, pkInvite, pkView, pkRemote, pkCloseRemote, pkKey, HQ, hubPace, CS, csLoad, csPush, csSid, csInit, csFmt, cribCovered, RQ, rqAsk, rqAnswer, rqCancel, rqHere, rqPick, rqRunning, c4Invite, muInvite, twInvite, piaInvite, qzInvite, knInvite, mmInvite, lgInvite, knStart, netRejoin, roomLast, roomMark, netAway, EMOTES, EMO, EMO_FREE, emoDo, emoBuy, emoOwn, emoPose, TW, TW_CARDS, TW_KEYS, TW_PICK, twNew, twStep, twPlay, twAi, twStart, twQuit, twDeck, twMine, twDraw, twView, twTick, LG, LG_WORDS, LG_RAW, lgStart, lgPass, lgPassNext, lgPause, lgEnd, lgQuit, lgPick, lgOpenCard, lgTick, MU, MU_ADJ, MU_MILLS, muNew, muAct, muBrain, muMoves, muTakes, muCount, muStart, muOpen, muTap, muQuit, muPub, muClean, C4, c4Start, c4Drop, c4Bot, c4Win, c4Row, c4Mine, c4Quit, cribBusy, invJoin, invCheck, JAGD, chaseTick, INV, invLink, PIA_SONGS, drawDude, AV, qzStart, qzPick, qzPool, qzSeen, qzAnswer, qzMine, qzQuit, QZ_CATS, MAU, QZ, mmNew, mmAct, mmBrain, mmPub, mmCan, mmStart, mmQuit, mmClean, mmTake, PIA, piaStart, piaPress, piaChart, piaTick, piaOff, TRD, trOffer, heatOf, heatAdd, heatTip, heatKey, HEAT_STEP, CLIST, gaveToday, gotToday, IMP_PROPS, IMP_MINI, impSee, impMiniOpen, impMiniWin, impMiniClose, AV, avOpen, SPECIALS, duelSpecial, duelStart, duelName, netCloud, cribOf, knSettle, frOpen2: () => frOpen(), IMP, IMP_CFG, IMP_SPOTS, IMP_ROOMS, impStart, impAct, impTick, impOff, impPath, impOk, impP: id => impP(id), wearUI, piecePrice, dudeLook, TBL, KN_CATS, knScore, knAct, knBrain, knNew, knStart, knRender, knTotal, tblTick, tblOff, NET, netOpen, netClose, netEmit, netLocal, RANKS, rankOf, coupPay, frOpen, cribSayOut, CRIB_LV, FURN, PETS, CSLOT, cribVal, cribFree, cribCol, JAGD, chaseFire, chaseStart, chaseAct, chaseOff, INTRO, SET, INTRO_FOR, INTRO_POOL, introPick, renderer, G, P, L: () => L, tick, render: () => renderer.render(scene, camera), act, obstacles: () => obstacles, coins: () => coins, gems: () => gems, pows: () => pows, startCoup, setupLevel, save, laneX, sectionAt, speedAt, inTunnel, elev, airAt, GEN, scene, camera, skipIntro, activate, goMenu, setLv: v => { curLv = v; }, sun, INTRO, SET, C, AU, SONG, rig: () => rig, cop: () => copRig, OB, beginRun, audio: { musicStep, sirenMix, musicMix, sfx }, setChar, useItem, ITEMS, CHARS, AZ, flow, CRE, POW, hook: () => hook, itemInit, H, startHeist: id => { hideAll(); H.pick = id || 'bank'; heistStart(); }, startEscape, APP, go, hubFrame, CRIB, SHOP, SKY, TABLE, CARD_GAMES, cribAct, tableStart, tableMove, shopOpen, bagOpen, WEAPONS, OUTFITS, dudeLook, heistOff, PK, pkOpen, pkAct, pkTick, pkEval, pkDeal, pkClose, pkStrength, COUPS, coupOpen, cribPanel, cribClose, pokerSit, MENU, RADIO, hx: { hDodge, hReload, hReloadTry, hFire, hGangWake, hHurt, hCow, hBail, hAim, hRetry2: hRetry, hReset, hPhase, hTaskDone, hGetGun, hDrillStart, hThreat, hShoot, hPressA, hMiniHit, hDescend, hFinish, hRetry, hSee, hPath, hPush, COUPS } };
   if (save.refund) { const r = save.refund; delete save.refund; save.stamp = Date.now(); persist(); setTimeout(() => toast('+' + r + ' MÜNZEN', 'Erstattung für alte Items'), 900); }
   if (TEST) { const l = $('loader'); if (l) l.remove(); } else requestAnimationFrame(frame);
 }
@@ -7260,7 +7288,8 @@ function netCloud(base) {
   return {
     kind: 'cloud', rate: .2, back: .45,
     open(r, who, c) { room = r; me = who; cb = c; req('PUT', 'p/' + me.id, { n: who.name, c: who.char, f: who.fit, r: who.rep, a: who.av || null, x: 5, z: 10.2, d: 'u', m: false, t: 0 }); if (NET.host) { req('DELETE', 'ev'); this.info({ uid: me.id, name: who.name, crib: save.crib }); } // der Gastgeber räumt beim Öffnen alte Ereignisse weg
-      es = new EventSource(url('')); es.addEventListener('put', e => { const m = JSON.parse(e.data); apply(m.path, m.data, false); first = false; }); es.addEventListener('patch', e => { const m = JSON.parse(e.data); apply(m.path, m.data, true); }); es.onerror = () => { NET.stats.err = (NET.stats.err | 0) + 1; }; },
+      try { es = new EventSource(url('')); } catch (e) { es = null; return; } /* in der Vorschau der Claude-App verbietet iOS die Verbindung und wirft hier sofort einen Fehler: dann läuft die Crib ohne Leitung weiter (die Probe in netOpen schaltet auf Probe-Gäste um) */
+      es.addEventListener('put', e => { const m = JSON.parse(e.data); apply(m.path, m.data, false); first = false; }); es.addEventListener('patch', e => { const m = JSON.parse(e.data); apply(m.path, m.data, true); }); es.onerror = () => { NET.stats.err = (NET.stats.err | 0) + 1; }; },
     info(o) { req('PUT', 'host', { j: JSON.stringify(o) }); },
     presence(s) { req('PATCH', 'p/' + me.id, { x: s.x, z: s.z, d: s.d, m: !!s.m, a: s.a ? 1 : 0, t: ++n }); },
     send(topic, data, to) { const e = { f: me.id, t: topic, d: JSON.stringify(data === undefined ? null : data) }; /* als Text: Die Datenbank wirft leere Listen, leere Objekte und null sonst einfach weg */ if (to) e.to = to; req('POST', 'ev', e).then(r => { if (r && r.name) mine.push([clock + 8, r.name]); }); },
@@ -7350,6 +7379,53 @@ function csBox(B) {
 function csForm(B, title, note) {
   const row = el('div', 'inv-join'), inp = document.createElement('input'), go = el('button', 'cbtn', 'LADEN'), err = el('p', 'inv-err cs-note', note || ''); inp.type = 'text'; inp.maxLength = 9; inp.placeholder = 'XXXX-XXXX'; inp.autocomplete = 'off'; inp.autocapitalize = 'characters'; inp.spellcheck = false; inp.setAttribute('aria-label', 'Spielstand-Code'); inp.style.fontSize = '19px'; inp.style.letterSpacing = '.06em';
   go.onclick = () => { audioInit(); sfx.click(); go.disabled = true; err.className = 'inv-err cs-note'; err.textContent = 'Suche …'; csLoad(inp.value).then(msg => { go.disabled = false; err.className = msg ? 'inv-err' : 'inv-err cs-note'; err.textContent = msg || 'Geladen. Die Seite startet neu.'; if (!msg) sfx.power('x2'); else sfx.deny(); }); }; row.append(inp, go); B.append(el('h3', 'wr-h', title), row, err);
+}
+/* =====================================================================================================
+   SPIELERLISTE (friends.js): Wer das Spiel über diese Datenbank spielt, steht automatisch in der Liste. Hinzufügen muss man niemanden.
+   Ablage: players/<Kennung> = { n: Name, c: eigener Crib-Code, r: Ansehen, m: Geld, s: Sterne, k: Coups, ch/f/av: Aussehen,
+                                 st: wo gerade (menu, crib, coup), room: Code der Crib, in der man gerade ist, o: 1 solange die Seite offen ist, t: Zeit des Servers }
+   Alle 40 Sekunden meldet sich jedes Gerät. Online ist, wer sich in den letzten 95 Sekunden gemeldet hat. Die Uhr ist die des Servers,
+   damit falsch gestellte Handy-Uhren nichts durcheinanderbringen. Der Spielstand-Code steht hier nicht drin.
+   ===================================================================================================== */
+const PLY = { list: [], state: '', skew: 0, sent: '', sentAt: 0, sort: 'rep', busy: false, got: 0, box: null, pollT: 0, join: null };
+const plyBase = () => TEST ? window.__PLY || '' : FIREBASE_URL, plyOn = () => !PREVIEW && !!plyBase() && save.online !== 0 && !!save.avDone && !!save.uid;
+const PLY_SORT = [['rep', '⭐', 'Ansehen'], ['coins', '💰', 'Geld'], ['stars', '★', 'Sterne'], ['coups', '🎯', 'Coups']];
+function plyWhere() { const real = NET.on && NET.tr && NET.tr.kind === 'cloud' && !NET.down && !!NET.room; if (APP.state === 'CRIB') return { st: 'crib', room: real ? NET.room : '' }; if (NET.away && real) return { st: 'coup', room: NET.room }; return { st: G.state === 'heist' || G.state === 'chase' ? 'coup' : 'menu', room: '' }; }
+function plyBeat(off) {
+  if (!plyOn()) return Promise.resolve(false); const w = plyWhere(), body = { n: netName(save.nick) || 'Du', c: save.code, r: save.rep | 0, m: Math.max(0, save.coins | 0), s: starsAll(), k: save.coups | 0, ch: save.char, f: Object.assign({}, save.wear), av: save.av, st: w.st, room: w.room, o: off ? 0 : 1, t: { '.sv': 'timestamp' } };
+  PLY.sent = w.st + w.room + body.n + body.r; PLY.sentAt = Date.now(); const at = PLY.sentAt;
+  return fetch(plyBase() + '/players/' + save.uid + '.json', { method: 'PATCH', body: JSON.stringify(body), keepalive: !!off }).then(r => { if (!r.ok) { PLY.state = 'rules'; return false; } return r.json().then(o => { if (o && isFinite(o.t) && o.t > 1e12) PLY.skew = o.t - (at + Date.now()) / 2; return true; }, () => true); }, () => { PLY.state = 'net'; return false; });
+}
+function plyClean(id, o) {
+  if (!o || typeof o !== 'object' || !/^[a-z0-9]{4,24}$/.test(id)) return null; const code = /^[A-HJ-NP-Z2-9]{5}$/.test(o.c || '') ? o.c : '', room = /^[A-HJ-NP-Z2-9]{5}$/.test(o.room || '') ? o.room : '', t = +o.t || 0; if (!code || !t) return null;
+  return { id, name: netName(o.n) || 'Gast', code, room, rep: clamp(o.r | 0, 0, 99999), coins: clamp(o.m | 0, 0, 9999999), stars: clamp(o.s | 0, 0, 99), coups: clamp(o.k | 0, 0, 99999), st: ['menu', 'crib', 'coup'].includes(o.st) ? o.st : 'menu', on: o.o !== 0, t, look: dudeLook(STYLES[o.ch] ? o.ch : 'rico', wearClean(o.f), avClean(o.av)), me: id === save.uid };
+}
+const plyNow = () => Date.now() + PLY.skew, plyLive = p => p.me || (p.on && plyNow() - p.t < 95000);
+// Liste holen: erst selbst melden (das gibt auch die Serverzeit), dann alle lesen
+function plyLoad() {
+  if (!plyOn()) { PLY.state = PREVIEW ? 'preview' : !plyBase() ? 'none' : save.online === 0 ? 'off' : 'setup'; return Promise.resolve(); } if (PLY.busy) return Promise.resolve(); PLY.busy = true;
+  return plyBeat().then(ok => ok === false && PLY.state === 'net' ? null : fetch(plyBase() + '/players.json').then(r => r.ok ? r.json() : Promise.reject('rules'), () => Promise.reject('net')).then(all => { const L = []; for (const id in all || {}) { const p = plyClean(id, all[id]); if (p) L.push(p); } const me = L.find(p => p.me); if (me && !(PLY.skew > 0 || PLY.skew < 0)) PLY.skew = me.t - PLY.sentAt; PLY.list = L; PLY.state = 'ok'; PLY.got = Date.now(); }, why => { PLY.state = why; })).then(() => { PLY.busy = false; if (PLY.box && PLY.box.isConnected) plyDraw(); });
+}
+function plyAgo(p) { const s = Math.max(0, (plyNow() - p.t) / 1000); return s < 100 ? 'gerade eben' : s < 3600 ? 'vor ' + Math.round(s / 60) + ' Min.' : s < 86400 ? 'vor ' + Math.round(s / 3600) + ' Std.' : s < 86400 * 2 ? 'gestern' : 'vor ' + Math.round(s / 86400) + ' Tagen'; }
+function plyDraw() {
+  const B = PLY.box; if (!B) return; const keepY = B.parentNode ? B.parentNode.scrollTop : 0; B.textContent = ''; const key = PLY.sort, here = NET.on && NET.tr && NET.tr.kind === 'cloud' && !NET.down && APP.state === 'CRIB' ? NET.room : '';
+  const head = el('div', 'ply-head'); head.append(el('b', '', 'SPIELER')); const chips = el('div', 'ply-sort'); for (const [k, ic, lab] of PLY_SORT) { const c = el('button', 'cbtn mini' + (key === k ? ' on' : ''), ic + ' ' + lab); c.onclick = () => { sfx.click(); PLY.sort = k; plyDraw(); }; chips.append(c); } head.append(chips); B.append(head);
+  if (PLY.state !== 'ok') { const msg = { '': 'Liste wird geladen …', preview: 'In der Vorschau gibt es keine Spielerliste.', none: 'Online ist in dieser Datei nicht eingerichtet.', off: 'Online ist ausgeschaltet. Schalte es ein, dann siehst du, wer spielt.', setup: 'Erstell erst deinen Charakter.', net: 'Die Datenbank ist von hier aus gerade nicht erreichbar. In der Vorschau bei Claude ist das normal, über deinen GitHub-Link geht es.', rules: 'Die Datenbank lehnt ab. In Firebase fehlt unter „Regeln“ der Block für „players“.' }[PLY.state] || ''; B.append(el('p', PLY.state === 'rules' || PLY.state === 'net' ? 'inv-warn' : 'cp-note', msg)); if (PLY.state === 'rules') { const pre = el('pre', 'ply-rules', '"players": { ".read": true, "$id": { ".write": true } }'); B.append(pre); } return; }
+  const L = PLY.list.slice().sort((a, b) => b[key] - a[key] || b.rep - a.rep || (a.name < b.name ? -1 : 1)), on = L.filter(plyLive).length; B.append(el('p', 'ply-sum', on + ' von ' + L.length + ' online'));
+  L.slice(0, 60).forEach((p, i) => { const live = plyLive(p), row = el('div', 'ply-row' + (p.me ? ' me' : '') + (live ? ' on' : '')), cv = document.createElement('canvas'), host = p.room && p.room !== p.code ? L.find(q => q.code === p.room) : null; cv.width = 72; cv.height = 84; drawDude(cv.getContext('2d'), 36, 80, 40, p.look, 'd', 0, false);
+    const where = !live ? 'offline · zuletzt ' + plyAgo(p) : p.st === 'coup' ? 'online · auf einem Coup' : p.st === 'crib' && p.room ? (p.room === p.code ? 'online · in ' + (p.me ? 'deiner' : 'seiner') + ' Crib' : 'online · zu Gast' + (host ? ' bei ' + host.name : '')) : p.st === 'crib' ? 'online · in der Crib (nicht verbunden)' : 'online · im Menü';
+    const tx = el('div', 'ply-tx'), nm = el('b', '', p.name + (p.me ? ' (du)' : '')), sub = el('small', '', where); sub.prepend(el('i', 'dot', '')); tx.append(nm, el('em', '', rankOf(p.rep).name), sub);
+    const val = el('span', 'ply-val', (PLY_SORT.find(s => s[0] === key)[1]) + ' ' + p[key]); row.append(el('span', 'ply-pos', i < 3 ? ['🥇', '🥈', '🥉'][i] : '' + (i + 1)), cv, tx, val);
+    if (!p.me && live && p.room) { const same = p.room === here, b = el('button', 'cbtn mini join', same ? 'HIER' : 'BEITRETEN'); b.disabled = same; b.onclick = () => { audioInit(); menuTap(); plyJoin(p.room); }; row.append(b); } B.append(row); });
+  B.append(el('p', 'cp-note', 'Hier steht automatisch jeder, der über euren Link spielt. Beitreten geht, sobald jemand in einer Crib ist.')); if (B.parentNode) B.parentNode.scrollTop = keepY;
+}
+function plyJoin(code) { if (APP.state === 'CRIB') { cribClose(); invJoin(code); } else { NET.visit = code === save.code ? '' : code; go('CRIB'); } setTimeout(() => plyBeat(), 1500); }
+// Liste in ein Menü hängen: lädt sofort und frischt alle 12 Sekunden auf, solange sie zu sehen ist
+function plyBox(P) { const B = PLY.box = el('div', 'plybox'); P.append(B); plyDraw(); plyLoad(); return B; }
+function plyInit() {
+  setInterval(() => { if (!plyOn() || document.hidden) return; const w = plyWhere(), sig = w.st + w.room + (netName(save.nick) || 'Du') + (save.rep | 0), open = PLY.box && PLY.box.isConnected && PLY.box.offsetParent !== null;
+    if (open && (PLY.pollT += 1) >= 12) { PLY.pollT = 0; plyLoad(); } else if (Date.now() - PLY.sentAt > 40000 || (sig !== PLY.sent && Date.now() - PLY.sentAt > 3000)) plyBeat(); }, 1000);
+  addEventListener('pagehide', () => { plyBeat(true); }); document.addEventListener('visibilitychange', () => { if (document.hidden) plyBeat(true); else plyBeat(); }); setTimeout(() => plyBeat(), 1200);
 }
 /* =====================================================================================================
    DEALER-BOT (table.js): leitet Tischspiele für mehrere Spieler.
@@ -9154,10 +9230,14 @@ function go(next, quick) {
   if (next === APP.state || (APP.busy && !quick)) return;
   const id = ++APP.seq; hJoyEnd(); // jeder Wechsel bekommt eine Nummer: ein verspäteter Wechsel, der inzwischen überholt wurde, verpufft
   const sw = () => { if (H.on) heistOff(); if (JAGD.on) chaseOff(); /* ein Wechsel ins Menü beendet immer, was im 3D-Teil noch läuft */ APP.next = next; if (LEAVE[APP.state]) LEAVE[APP.state](); APP.prev = APP.state; APP.state = next; APP.t = 0; const two = !!HUB2D[next]; hc.hidden = !two; if (two) G.state = 'hub'; const top = $('hubTop'); top.hidden = !(two || next === 'CREW'); top.dataset.s = next; if (ENTER[next]) ENTER[next](); hubRefresh(); };
-  if (quick || TEST) { APP.busy = false; $('wipe').className = ''; sw(); return; }
-  APP.busy = true; const w = $('wipe'); w.className = 'in'; sfx.whoosh && tone(180, .25, 'sine', .08, 520);
-  setTimeout(() => { if (APP.seq !== id) return; sw(); w.className = 'out'; setTimeout(() => { if (APP.seq !== id) return; w.className = ''; APP.busy = false; }, 340); }, 280);
+  // Ein Fehler beim Wechsel darf das Spiel nie einfrieren: früher blieb dann der gestreifte Wisch für immer stehen. Jetzt wird er gemeldet und der Wisch läuft zu Ende.
+  const run = TEST ? sw : () => { try { sw(); } catch (e) { bfErr(e, 'Wechsel nach ' + next); } };
+  if (quick || TEST) { APP.busy = false; $('wipe').className = ''; run(); return; }
+  APP.busy = true; APP.busyAt = Date.now(); const w = $('wipe'); w.className = 'in'; try { sfx.whoosh && tone(180, .25, 'sine', .08, 520); } catch (e) {}
+  setTimeout(() => { if (APP.seq !== id) return; run(); w.className = 'out'; setTimeout(() => { if (APP.seq !== id) return; w.className = ''; APP.busy = false; }, 340); }, 280);
 }
+// Sicherung: steht der Wisch länger als zwei Sekunden, wird er weggeräumt
+setInterval(() => { if (APP.busy && Date.now() - (APP.busyAt || 0) > 2000) { APP.busy = false; $('wipe').className = ''; } }, 700);
 function hubRefresh() { $('hubCoins').textContent = save.coins; $('hubRep').textContent = save.rep | 0; }
 // Musik im Menü: derselbe Beat wie im Spiel, nur langsamer und dumpfer. Beim ersten Tippen blendet er weich ein.
 const RADIO = [{ name: 'Lo-Fi FM', rate: .86, cut: 3000, vol: 1 }, { name: 'Nachtfahrt 101', rate: 1, cut: 9000, vol: 1 }, { name: 'Slowed & Dusty', rate: .72, cut: 1500, vol: 1 }, { name: 'Radio aus', rate: .86, cut: 3000, vol: 0 }];
@@ -9597,7 +9677,7 @@ function cribDraw(dt, c) {
   hubVignette(c, .5);
 }
 // Schrank, Bunker, Kartentisch und Coup-Tisch öffnen ein Blatt über der Bude. Solange es offen ist, steht die Figur still.
-const PANEL_NAME = { ward: 'KLEIDERSCHRANK', table: 'KARTENTISCH', bunker: 'BUNKER', coup: 'COUPS', plan: 'COUP-TISCH', games: 'GAMES', trade: 'TAUSCHEN', invite: 'FREUNDE EINLADEN', c4: 'VIER GEWINNT', luegner: 'IMPOSTER', emo: 'EMOTES', team: 'TEAMDUELL', rqpick: 'WEN EINLADEN?', turm: 'BLOCKKRIEG', muehle: 'MÜHLE', piano: 'PIANO DUO', quiz: 'QUIZ-BATTLE', build: 'CRIB-AUSBAU', kniffel: 'KNIFFEL', imp: 'UMONG AS', duel: 'DUELL' };
+const PANEL_NAME = { ward: 'KLEIDERSCHRANK', table: 'KARTENTISCH', bunker: 'BUNKER', coup: 'COUPS', plan: 'COUP-TISCH', games: 'GAMES', trade: 'TAUSCHEN', invite: 'FREUNDE EINLADEN', c4: 'VIER GEWINNT', luegner: 'IMPOSTER', emo: 'EMOTES', players: 'FREUNDE', team: 'TEAMDUELL', rqpick: 'WEN EINLADEN?', turm: 'BLOCKKRIEG', muehle: 'MÜHLE', piano: 'PIANO DUO', quiz: 'QUIZ-BATTLE', build: 'CRIB-AUSBAU', kniffel: 'KNIFFEL', imp: 'UMONG AS', duel: 'DUELL' };
 /* =====================================================================================================
    CRIB-AUSBAU: Stufen, Möbel, Haustier
    Kreislauf: Coups bringen Geld → Möbel bringen Wohnwert → genug Wohnwert plus Geld hebt die Crib eine Stufe →
@@ -9716,6 +9796,7 @@ function invLink(code) { try { if (location.protocol === 'http:' || location.pro
 function invCopy(text, what) { const ok = () => toast('KOPIERT', what), no = () => toast(text.length < 12 ? text : 'GEHT HIER NICHT', text.length < 12 ? 'Bitte abtippen' : 'Kopieren ist hier gesperrt. Halte den Link gedrückt oder schick den Code.'); try { navigator.clipboard.writeText(text).then(ok, no); } catch (e) { no(); } }
 function invBody(P) {
   const code = NET.on && NET.room ? NET.room : save.code, mine = code === save.code, link = invLink(code), text = 'Komm in ' + (mine ? 'meine' : 'die') + ' Crib bei Big Fart. Code: ' + code;
+  { const pb = el('button', 'cbtn wide start', '👥 WER IST ONLINE? · RANGLISTE'); pb.style.marginBottom = '10px'; pb.onclick = () => { audioInit(); menuTap(); cribPanel('players'); }; P.append(pb); }
   P.append(el('p', 'cp-note first', mine ? 'Schick deinen Freunden den Link. Wer ihn öffnet, landet direkt in deiner Crib. Der Code geht auch: im Menü unter Freunde eintippen.' : 'Du bist hier zu Gast. Mit diesem Link oder Code kommen andere in dieselbe Crib.'));
   const box = el('div', 'frcode inv'); box.append(el('small', '', mine ? 'Dein Crib-Code' : 'Code dieser Crib'), el('b', '', code)); const cc = el('button', 'cbtn mini', 'Kopieren'); cc.onclick = () => { sfx.click(); invCopy(code, 'Code ' + code); }; box.append(cc); P.append(box);
   if (NET.down) P.append(el('p', 'inv-warn', NET.down === 'rules' ? 'Die Datenbank lehnt die Verbindung ab. In Firebase unter „Regeln“ müssen Lesen und Schreiben für „rooms“ erlaubt und veröffentlicht sein.' : 'Online ist von hier aus gerade nicht erreichbar. In der Vorschau bei Claude ist das normal, über deinen GitHub-Link geht es.'));
@@ -9855,6 +9936,7 @@ function frOpen() {
   inp.oninput = () => { save.nick = netName(inp.value); persist(); }; inp.onblur = () => { inp.value = save.nick; };
   const tx = el('div', ''); tx.append(el('small', '', 'So sehen dich deine Freunde'), inp, el('p', '', '⭐ ' + (save.rep | 0) + ' Ansehen · ' + rk.name + (rk.next ? ' · noch ' + (rk.next[0] - (save.rep | 0)) + ' bis ' + rk.next[1] : ''))); me.append(cv, tx); B.append(me);
   const code = el('div', 'frcode'), cb = el('button', 'cbtn mini', 'Kopieren'); cb.onclick = () => { sfx.click(); try { navigator.clipboard.writeText(save.code).then(() => toast('KOPIERT', 'Code ' + save.code), () => toast(save.code, 'Code bitte abtippen')); } catch (e) { toast(save.code, 'Code bitte abtippen'); } };
+  plyBox(B); // Rangliste: wer spielt, wer ist online, wem kann ich beitreten
   code.append(el('small', '', 'Dein Crib-Code'), el('b', '', save.code), cb); B.append(code); csBox(B);
   const on = !!onlineUrl(), use = on && save.online !== 0;
   if (on) { const sw = el('div', 'frrow'); sw.append(el('b', '', 'Online')); const bt = el('div', 'gbtns'); for (const [v, lab] of [[1, 'An: Freunde'], [0, 'Aus: Probe-Gäste']]) { const b = el('button', 'cbtn mini' + ((save.online !== 0 ? 1 : 0) === v ? ' on' : ''), lab); b.onclick = () => { sfx.click(); save.online = v; persist(); frOpen(); }; bt.append(b); } sw.append(bt); B.append(sw); }
@@ -9874,6 +9956,7 @@ function cribPanel(kind) {
   else if (kind === 'build') { CRIB.placing = ''; buildBody(P); }
   else if (kind === 'coup') coupList(P, true);
   else if (kind === 'invite') invBody(P);
+  else if (kind === 'players') plyBox(P);
   else if (kind === 'piano') piaPanel(P);
   else if (kind === 'quiz') qzPanel(P);
   else if (kind === 'c4') c4Panel(P);
@@ -10244,7 +10327,7 @@ if (APP.on) {
   for (const b of $('shopTabs').children) b.onclick = () => { audioInit(); sfx.click(); SHOP.tab = b.dataset.t; shopOpen(); };
   for (const [id, i] of [['cribA', 0], ['cribB', 1]]) $(id).addEventListener('pointerdown', e => { e.preventDefault(); const a = CRIB.acts[i]; if (a) { $(id).classList.add('on'); setTimeout(() => $(id).classList.remove('on'), 140); cribAct(a); } });
 }
-})();
+})(); } catch (e) { bfErr(e, "Start"); }
 </script>
 </body>
 </html>
