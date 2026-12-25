@@ -554,6 +554,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 .ply-val{flex:0 0 auto;font:700 13.5px/1 var(--body);white-space:nowrap}.ply-row .join{flex:0 0 auto;padding:7px 8px;font-size:11.5px}
 .ply-rules{margin:6px 0;padding:8px;border-radius:10px;background:#17121f;color:#f4e9cd;font:12px/1.3 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all}
 #bfErr{position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#3a0d12;color:#ffd9dc;border:2px solid #ff5a6a;border-radius:10px;padding:8px 10px;font:12px/1.35 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;max-height:45vh;overflow:auto;-webkit-user-select:text;user-select:text}#bfErr[hidden]{display:none}
+#bfUpd{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));z-index:99998;background:#123a2a;color:#d9ffe9;border:2px solid #3dffb0;border-radius:12px;padding:10px 12px;font:700 15px/1.25 'Barlow Condensed',system-ui,sans-serif;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 .spbox{background:#17121f;color:#f4e9cd;border-radius:14px;padding:9px 12px 10px;margin:8px 0 4px}.spbox b{display:block;font:400 15px/1 var(--display);color:#ffd98a;margin-bottom:5px}.spbox p{margin:0 0 8px;font:600 13px/1.25 var(--body)}.spchips{display:flex;flex-wrap:wrap;gap:5px}.spchips .cbtn.mini{padding:6px 8px;font-size:12px}.spchips .cbtn.mini.on{background:#ffd21f;color:#17121f;box-shadow:0 0 0 2px #fff inset}
 #tdBlind{position:absolute;inset:0;z-index:4;background:#fff;pointer-events:none}
 .ctf-hud{width:104px;padding:5px 8px 6px;border-radius:12px;background:rgba(16,14,34,.72);border:1px solid rgba(255,255,255,.12);text-align:center;box-sizing:border-box}.ctf-hud div{display:flex;justify-content:center;align-items:baseline;gap:7px;font:700 28px/1 'Barlow Condensed',sans-serif}.ctf-hud b:first-child{color:#3dffb0}.ctf-hud b:last-child{color:#ff6b78}.ctf-hud i{font-style:normal;color:#cfd3e6;opacity:.7}.ctf-hud small{display:block;margin-top:3px;font:700 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;color:#cfd3e6}
@@ -1608,7 +1609,7 @@ function setMute(m) { save.mute = m; if (AU.master) AU.master.gain.value = m ? 0
 
 /* ================= Renderer, Licht, Schatten ================= */
 // Version dieser Datei, wird beim Bauen eingesetzt und steht klein im Menü: So sieht man sofort, welcher Stand gerade läuft.
-const BF_VERSION = 'v59'; window.BFV = 'Version ' + BF_VERSION.replace(/^v/, '');
+const BF_VERSION = 'v60'; window.BFV = 'Version ' + BF_VERSION.replace(/^v/, '');
 // Manche Ansichten (Datei-Vorschau, alte Geräte) geben keine 3D-Fläche her. Dann läuft alles Flache weiter (Menü, Crib, alle Spiele dort), nur Coups, Duell und Fluchtfahrt nicht.
 let NO3D = false, renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true, powerPreference: 'high-performance' }); }
@@ -7465,14 +7466,23 @@ const NET_RATE = .125, NET_BACK = .26; // gesendet wird 8-mal pro Sekunde, gezei
 const netName = s => String(s == null ? '' : s).replace(/[^\p{L}\p{N} ._-]/gu, '').trim().slice(0, 12);
 const netMe = () => ({ id: save.uid, name: netName(save.nick) || 'Du', char: save.char, fit: Object.assign({}, save.wear), rep: save.rep | 0, av: save.av });
 const wearClean = w => { const o = {}; for (const k of WEAR_KEYS) o[k] = w && typeof w[k] === 'string' && w[k] !== 'std' && OUTFITS[w[k]] ? w[k] : ''; return o; };
+/* Versionsabgleich: Jeder meldet im Raum seine Version. Wer auf jemanden mit neuerer Version trifft, bekommt einen Knopf zum Neuladen;
+   wer auf jemanden mit älterer trifft, einen Hinweis. Verschiedene Versionen im selben Spiel passen nicht zusammen (andere Karten, andere Regeln). */
+const BFN = TEST && window.__BFN ? window.__BFN | 0 : parseInt(BF_VERSION.slice(1)) || 0;
+function verReload(v) { try { const u = new URL(location.href); if (/github\.io$/.test(u.hostname)) { u.searchParams.set('v', v); location.replace(u.href); return; } } catch (e) {} location.reload(); } // der Zusatz in der Adresse zwingt den Browser, die Seite frisch zu holen
+function verCheck(q) {
+  if (!BFN || !q || q.bot || NET.tr && NET.tr.kind !== 'cloud') return; const v = q.ver | 0;
+  if (v > BFN) { if ($('bfUpd')) return; const b = el('button', '', '⬆️ Neue Version ' + v + ' ist da. ' + q.name + ' hat sie schon. Tippen lädt neu'); b.id = 'bfUpd'; b.onclick = () => verReload(v); document.body.append(b); }
+  else if (v < BFN) setTimeout(() => toast('ALTE VERSION', q.name + ' spielt noch ' + (v ? 'Version ' + v : 'eine alte Version') + ' und muss die Seite neu laden'), 1500);
+}
 function netOn(topic, fn) { (NET.subs[topic] || (NET.subs[topic] = [])).push(fn); }
 function netEmit(topic, data, to) { if (!NET.on) return; if (balFlip()) data = balWire(topic, data); NET.stats.out++; NET.tr.send(topic, data, to); } // to: nur an diese Kennung
-function netClean(info) { return { id: String(info.id).slice(0, 24), name: netName(info.name) || 'Gast', char: STYLES[info.char] ? info.char : 'rico', fit: typeof info.fit === 'string' ? (OUTFITS[info.fit] ? info.fit : 'std') : wearClean(info.fit), rep: clamp(info.rep | 0, 0, 99999), bot: !!info.bot, av: avClean(info.av) }; }
+function netClean(info) { return { id: String(info.id).slice(0, 24), name: netName(info.name) || 'Gast', char: STYLES[info.char] ? info.char : 'rico', fit: typeof info.fit === 'string' ? (OUTFITS[info.fit] ? info.fit : 'std') : wearClean(info.fit), rep: clamp(info.rep | 0, 0, 99999), bot: !!info.bot, av: avClean(info.av), ver: clamp(info.ver | 0, 0, 9999) }; }
 function netOpen(room, transport) {
   netClose(); NET.room = String(room); NET.me = netMe(); NET.host = NET.room === save.code; NET.hostInfo = null; NET.tr = transport || (onlineUrl() && save.online !== 0 ? netCloud(onlineUrl()) : netLocal()); NET.on = true; NET.t = 0; NET.sendT = 0; NET.keepT = 0; NET.last = '';
   if (!transport) { NET.down = ''; if (NET.tr.kind === 'cloud') { const room0 = NET.room, tr = NET.tr; fetch(onlineUrl() + '/rooms/' + room0 + '/host.json').then(r => r.ok ? '' : 'rules', () => 'net').then(why => { if (!why || NET.tr !== tr || !NET.on) return; NET.down = why; if (room0 === save.code) { netOpen(room0, netLocal()); NET.down = why; } netFire('down', why, null); }); } } /* Probe: Antwortet die Datenbank nicht, geht es in der eigenen Crib mit Probe-Gästen weiter, statt allein im Leeren zu stehen */
   NET.tr.open(NET.room, NET.me, {
-    join(info) { const q = netClean(info); if (q.id === NET.me.id || NET.peers.size >= 8) return; q.look = dudeLook(q.char, q.fit, q.av); q.buf = []; q.x = 5; q.z = 10.4; q.dir = 'u'; q.mv = false; q.ph = 0; q.show = false; q.say = ''; q.sayT = 0; NET.peers.set(q.id, q); netFire('join', q, q); },
+    join(info) { const q = netClean(info); if (q.id === NET.me.id || NET.peers.size >= 8) return; q.look = dudeLook(q.char, q.fit, q.av); q.buf = []; q.x = 5; q.z = 10.4; q.dir = 'u'; q.mv = false; q.ph = 0; q.show = false; q.say = ''; q.sayT = 0; NET.peers.set(q.id, q); netFire('join', q, q); verCheck(q); },
     leave(id) { const q = NET.peers.get(id); if (q) { NET.peers.delete(id); netFire('leave', q, q); } },
     state(id, s) { const q = NET.peers.get(id); if (!q || !s) return; NET.stats.in++; q.buf.push({ t: NET.t, x: clamp(+s.x || 0, .3, CROOM[0] - .3), z: clamp(+s.z || 0, .3, CROOM[1] - .2), d: 'udlr'.includes(s.d) && s.d ? s.d : 'd', m: !!s.m }); q.away = !!s.a; /* unterwegs: auf einem Coup oder in einem anderen Bild, aber noch im Raum */ if (q.buf.length > 8) q.buf.shift(); },
     msg(id, topic, data) { const q = NET.peers.get(id); if (!q) return; NET.stats.in++; netFire(String(topic), data, q); },
@@ -7520,7 +7530,7 @@ function netCloud(base) {
   const sync = () => {
     const P = tree.p = tree.p && typeof tree.p === 'object' ? tree.p : {}, E = tree.ev = tree.ev && typeof tree.ev === 'object' ? tree.ev : {};
     if (tree.host && typeof tree.host === 'object' && JSON.stringify(tree.host) !== hostSent) { hostSent = JSON.stringify(tree.host); let h = tree.host; if (typeof h.j === 'string') { try { h = JSON.parse(h.j); } catch (x) { h = null; } } if (h && typeof h === 'object') { NET.hostInfo = h; netFire('host', h, null); } }
-    for (const id in P) { const v = P[id]; if (id === me.id || !v || typeof v !== 'object' || live[id] === undefined) continue; if (!known[id]) { known[id] = ' '; cb.join({ id, name: v.n, char: v.c, fit: v.f, rep: v.r, av: v.a }); } const key = v.x + ',' + v.z + v.d + v.m + (v.a ? 'a' : ''); if (v.x !== undefined && key !== known[id]) { known[id] = key; cb.state(id, { x: v.x, z: v.z, d: v.d, m: v.m, a: v.a }); } }
+    for (const id in P) { const v = P[id]; if (id === me.id || !v || typeof v !== 'object' || live[id] === undefined) continue; if (!known[id]) { known[id] = ' '; cb.join({ id, name: v.n, char: v.c, fit: v.f, rep: v.r, av: v.a, ver: v.v }); } const key = v.x + ',' + v.z + v.d + v.m + (v.a ? 'a' : ''); if (v.x !== undefined && key !== known[id]) { known[id] = key; cb.state(id, { x: v.x, z: v.z, d: v.d, m: v.m, a: v.a }); } }
     for (const id in known) if (!P[id]) { delete known[id]; delete live[id]; cb.leave(id); }
     for (const k in E) { if (seen[k]) continue; seen[k] = 1; const e = E[k]; if (first || !e || typeof e !== 'object' || e.f === me.id || (e.to && e.to !== me.id) || !known[e.f]) continue; let d = e.d; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { continue; } } cb.msg(String(e.f), String(e.t), d); }
   };
@@ -7532,7 +7542,7 @@ function netCloud(base) {
   };
   return {
     kind: 'cloud', rate: .2, back: .45,
-    open(r, who, c) { room = r; me = who; cb = c; req('PUT', 'p/' + me.id, { n: who.name, c: who.char, f: who.fit, r: who.rep, a: who.av || null, x: 5, z: 10.2, d: 'u', m: false, t: 0 }); if (NET.host) { req('DELETE', 'ev'); this.info({ uid: me.id, name: who.name, crib: save.crib }); } // der Gastgeber räumt beim Öffnen alte Ereignisse weg
+    open(r, who, c) { room = r; me = who; cb = c; req('PUT', 'p/' + me.id, { n: who.name, c: who.char, f: who.fit, r: who.rep, a: who.av || null, v: BFN, x: 5, z: 10.2, d: 'u', m: false, t: 0 }); if (NET.host) { req('DELETE', 'ev'); this.info({ uid: me.id, name: who.name, crib: save.crib }); } // der Gastgeber räumt beim Öffnen alte Ereignisse weg
       try { es = new EventSource(url('')); } catch (e) { es = null; return; } /* in der Vorschau der Claude-App verbietet iOS die Verbindung und wirft hier sofort einen Fehler: dann läuft die Crib ohne Leitung weiter (die Probe in netOpen schaltet auf Probe-Gäste um) */
       es.addEventListener('put', e => { const m = JSON.parse(e.data); apply(m.path, m.data, false); first = false; }); es.addEventListener('patch', e => { const m = JSON.parse(e.data); apply(m.path, m.data, true); }); es.onerror = () => { NET.stats.err = (NET.stats.err | 0) + 1; }; },
     info(o) { req('PUT', 'host', { j: JSON.stringify(o) }); },
