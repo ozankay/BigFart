@@ -541,6 +541,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 .sbar{height:8px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}.sbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd21f,#ff9a3a);border-radius:5px}
 .perks{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.perks span{font:700 11.5px/1 var(--body);padding:5px 8px 4px;border-radius:9px;background:rgba(255,255,255,.07);color:#a89f8e}.perks span i{font-style:normal;margin-right:5px;color:#ffd98a}.perks span.on{background:rgba(61,255,176,.14);color:#c9ffe9}.perks span.on i{color:#3dffb0}
 .ammobox .gbtns{display:flex;gap:8px;margin-top:8px}.ammobox .gbtns .cbtn{flex:1}
+.coup.lock{opacity:.7;filter:saturate(.4)}.coup .lockic{flex:0 0 44px;font-style:normal;font-size:30px;text-align:center}.coup-t small.need{display:block;margin-top:4px;font-weight:700;color:#8a1c1c}
 .stars{margin-left:8px;letter-spacing:1px;white-space:nowrap}.stars i{font-style:normal;font-size:14px;color:rgba(23,18,31,.2)}.stars i.on{color:#f5a300;text-shadow:0 1px 0 rgba(0,0,0,.25)}
 .coup-t small.goals{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:5px}.coup-t small.goals span{opacity:.75}.coup-t small.goals span i{font-style:normal;margin-right:3px;color:rgba(23,18,31,.3)}.coup-t small.goals span.on{opacity:1}.coup-t small.goals span.on i{color:#f5a300}
 .pstars{display:flex;justify-content:center;gap:12px;margin:8px 0 2px;font:700 14px/1 var(--body)}.pstars span{opacity:.45}.pstars span i{font-style:normal;margin-right:4px}.pstars span.on{opacity:1}.pstars span.on i{color:#ffd21f}.pstars span.new{animation:blink .5s steps(2) 4}.pperk,.pnext{display:block;margin-top:6px;font:700 13.5px/1.25 var(--body)}.pperk{color:#3dffb0}.pnext{opacity:.7}
@@ -1316,8 +1317,8 @@ function mergeSave(s) {
   { const ok = v => typeof v === 'string' && v !== 'std' && !!OUTFITS[v], so = s.own && typeof s.own === 'object' ? s.own : null, sw = s.wear && typeof s.wear === 'object' ? s.wear : null, cur = save.own || {}, cw = save.wear || {}, own = {}, wear = {};
     for (const k of WEAR_KEYS) { own[k] = (cur[k] || []).filter(ok); for (const id of (so && Array.isArray(so[k]) ? so[k] : []).concat(save.outfits)) if (ok(id) && !own[k].includes(id)) own[k].push(id); const v = sw ? sw[k] : cw[k] || save.outfit; wear[k] = ok(v) && own[k].includes(v) ? v : ''; }
     save.own = own; save.wear = wear; }
-  save.mags = isFinite(s.mags) && s.mags !== null && s.mags !== undefined ? clamp(s.mags | 0, 0, 99) : 8; save.stars = {}; if (s.stars && typeof s.stars === 'object') for (const k of ['bank', 'poker', 'gas', 'meet', 'juwel', 'club', 'hafen']) { const v = s.stars[k] | 0; if (v > 0) save.stars[k] = v & 7; }
-  save.heat = {}; if (s.heat && typeof s.heat === 'object') for (const k of ['bank', 'poker', 'gas', 'meet', 'duel', 'juwel', 'club', 'hafen']) { const h = s.heat[k]; if (Array.isArray(h) && isFinite(h[0]) && isFinite(h[1])) save.heat[k] = [clamp(h[0] | 0, 0, 3), +h[1]]; }
+  save.mags = isFinite(s.mags) && s.mags !== null && s.mags !== undefined ? clamp(s.mags | 0, 0, 99) : 8; save.stars = {}; if (s.stars && typeof s.stars === 'object') for (const k of ['bank', 'poker', 'gas', 'meet', 'juwel', 'club', 'hafen', 'trans', 'museum', 'gala']) { const v = s.stars[k] | 0; if (v > 0) save.stars[k] = v & 7; }
+  save.heat = {}; if (s.heat && typeof s.heat === 'object') for (const k of ['bank', 'poker', 'gas', 'meet', 'duel', 'juwel', 'club', 'hafen', 'trans', 'museum', 'gala']) { const h = s.heat[k]; if (Array.isArray(h) && isFinite(h[0]) && isFinite(h[1])) save.heat[k] = [clamp(h[0] | 0, 0, 3), +h[1]]; }
   save.qseen = s.qv === 2 && typeof s.qseen === 'string' ? s.qseen.replace(/[^01]/g, '').slice(0, 3000) : ''; save.qv = 2; save.freewin = Array.isArray(s.freewin) && s.freewin.length === 2 ? [String(s.freewin[0]).slice(0, 20), clamp(s.freewin[1] | 0, 0, 100000)] : ['', 0]; save.sid = typeof s.sid === 'string' && /^[A-HJ-NP-Z2-9]{8}$/.test(s.sid) ? s.sid : save.sid || ''; save.emotes = (Array.isArray(s.emotes) ? s.emotes : []).filter((k, i, a) => typeof k === 'string' && k.length < 12 && a.indexOf(k) === i).slice(0, 40); save.twdeck = Array.isArray(s.twdeck) ? s.twdeck.filter(k => typeof k === 'string').slice(0, 8) : null; save.lseen = (Array.isArray(s.lseen) ? s.lseen : []).filter((v, i, a) => Number.isInteger(v) && v >= 0 && v < 2000 && a.indexOf(v) === i).slice(0, 2000); /* neuer Fragentopf: die Merkliste fängt einmal von vorn an */ save.gave = Array.isArray(s.gave) && typeof s.gave[0] === 'string' ? [s.gave[0].slice(0, 20), clamp(s.gave[1] | 0, 0, 1e6)] : ['', 0]; save.got = Array.isArray(s.got) && typeof s.got[0] === 'string' ? [s.got[0].slice(0, 20), clamp(s.got[1] | 0, 0, 1e6)] : ['', 0];
   save.online = s.online === 0 ? 0 : 1; save.av = avClean(s.av); save.avDone = s.avDone !== undefined ? (s.avDone ? 1 : 0) : s.gift ? 1 : 0; /* wer schon vor dem Editor gespielt hat, behält seinen Look und wird nicht gefragt */ save.specials = (Array.isArray(s.specials) ? s.specials : []).filter((k, i, a) => SPECIALS[k] && a.indexOf(k) === i); save.special = save.specials.includes(s.special) ? s.special : save.specials[0] || '';
   save.rep = clamp(s.rep | 0, 0, 999999); save.coups = clamp(s.coups | 0, 0, 999999); save.nick = typeof s.nick === 'string' ? s.nick.slice(0, 12) : ''; save.guests = s.guests === undefined ? 2 : clamp(s.guests | 0, 0, 4);
@@ -1574,7 +1575,7 @@ function setMute(m) { save.mute = m; if (AU.master) AU.master.gain.value = m ? 0
 
 /* ================= Renderer, Licht, Schatten ================= */
 // Version dieser Datei, wird beim Bauen eingesetzt und steht klein im Menü: So sieht man sofort, welcher Stand gerade läuft.
-const BF_VERSION = 'v50'; window.BFV = 'Version ' + BF_VERSION.replace(/^v/, '');
+const BF_VERSION = 'v51'; window.BFV = 'Version ' + BF_VERSION.replace(/^v/, '');
 // Manche Ansichten (Datei-Vorschau, alte Geräte) geben keine 3D-Fläche her. Dann läuft alles Flache weiter (Menü, Crib, alle Spiele dort), nur Coups, Duell und Fluchtfahrt nicht.
 let NO3D = false, renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true, powerPreference: 'high-performance' }); }
@@ -4163,7 +4164,7 @@ function curtain() {
   c.classList.remove('out'); c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { c.classList.add('out'); setTimeout(() => { c.hidden = true; }, 420); }, 160)));
 }
 // „Coup starten“ führt zuerst in den spielbaren Raub (heist.js). Der endet mit startEscape() und übergibt Beute und Alarmstufe.
-function startCoup(id, duel) { DUEL = duel || null; $('hbS').hidden = true; $('hbCt').textContent = 'Bedrohen'; chaseOff(); audioInit(); sfx.click(); hideAll(); H.pick = typeof id === 'string' && COUPS[id] ? id : COUPS[save.coup] ? save.coup : 'bank'; if (COUPS[H.pick].pick) H.pick = TEST && window.__MEETMAP || COUPS[H.pick].pick(); /* der Treffpunkt würfelt eine seiner drei Karten */ if (TEST && window.__NOHEIST) startEscape({ loot: 0, stage: 0 }); else heistStart(); }
+function startCoup(id, duel) { if (!duel && typeof id === 'string' && COUPS[id] && !coupOpenFor(id) && !TEST) { sfx.deny(); return; } DUEL = duel || null; $('hbS').hidden = true; $('hbCt').textContent = 'Bedrohen'; chaseOff(); audioInit(); sfx.click(); hideAll(); H.pick = typeof id === 'string' && COUPS[id] ? id : COUPS[save.coup] ? save.coup : 'bank'; if (COUPS[H.pick].pick) H.pick = TEST && window.__MEETMAP || COUPS[H.pick].pick(); /* der Treffpunkt würfelt eine seiner drei Karten */ if (TEST && window.__NOHEIST) startEscape({ loot: 0, stage: 0 }); else heistStart(); }
 // Die Flucht: das bisherige Spiel, unverändert. res kommt aus dem Coup; ohne res (Nochmal) bleibt die Beute des letzten Coups im Sack.
 function startEscape(res) {
   chaseOff(); if (H.on) heistOff(); // nie zwei Spielteile gleichzeitig
@@ -5271,7 +5272,7 @@ function hReset(cp) {
   const V = H.v, B = H.B, p = H.p;
   Object.assign(H, { over: false, done: false, mini: null, hold: 0, aimT: 0, target: null, drill: -1, vaultT: 0, loot: 0, lootN: 0, seen: 0, hitT: 0, fd: null, gun: false, coolT: 0, chan: 0, sayT: 0, dirty: true, t: 0, klax: 0, camT: 0, endT: 0, out: null });
   H.fireT = 0; H.drawT = 0; H.mz = null; H.lkx = 0; H.lkz = 0; H.hp = H.hpMax = (V.hp || 4) + (save.crib.lvl >= 5 ? 1 : 0) + ((save.coups | 0) < 3 ? 1 : 0); /* die ersten drei Coups: ein Leben geschenkt */ /* Crib-Stufe 5: ein Leben mehr */ H.hpDirty = true; H.ammo = H.weapon ? 0 : 0; H.reloadT = 0; H.lastShot = -1; H.noiseAcc = 0; H.invT = 0; H.rollT = 0; H.rollCd = 0; H.bufRoll = 0; H.bufFire = 0; H.stopT = 0; H.slowT = 0; H.konterT = 0; H.perfect = 0; H.rlTried = false; H.rlMax = 1; H.combo = 0; H.comboT = 0; H.kick[0] = H.kick[1] = 0; H.aimShow = false; H.aimN = null; H.aimA = 0; H.hudW = true; H.fire.held = false; H.fire.ang = null; H.mouse.down = false; H.x = {}; H.calm = false; H.busy = false; H.sit = false; H.gangFire = 0;
-  H.alarm = cp ? cp.alarm : 0; H.stage = stageOf(H.alarm); H.area = cp ? cp.area : 0; H.camsOff = cp ? cp.camsOff : false; H.lightK = cp ? cp.lightK : 1; H.weapon = WEAPONS[save.weapon] || WEAPONS.pistol; H.ammo = H.weapon.mag; H.pk = perkSet(); copReset(cp); if (H.pk.weste && !DUEL) { H.hp = ++H.hpMax; }
+  H.alarm = cp ? cp.alarm : 0; H.stage = stageOf(H.alarm); H.area = cp ? cp.area : 0; H.camsOff = cp ? cp.camsOff : false; H.lightK = cp ? cp.lightK : 1; H.weapon = WEAPONS[save.weapon] || WEAPONS.pistol; H.ammo = H.weapon.mag; H.pk = perkSet(); H.carryK = 1; copReset(cp); if (H.pk.weste && !DUEL) { H.hp = ++H.hpMax; }
   H.tasks = V.tasks.map((t, i) => Object.assign({}, t, { done: cp ? cp.tasks[i] : false }));
   const sp = cp ? cp.pos : V.spawn; p.x = sp[0]; p.z = sp[1]; p.ang = sp[2]; p.vx = p.vz = 0; p.mv = 0; H.btn = {}; H.keys = {}; hJoyEnd();
   for (const id in H.doors) { const d = H.doors[id]; d.locked = d.d.kind === 'lock' ? !H.tasks.every(t => t.done) : d.d.kind === 'vault'; d.open = 0; d.r.off = false; if (d.d.kind === 'lock') { d.r.pass = !d.locked; d.r.led.material = M(d.locked ? 0xff2a3c : 0x3dffb0, { basic: true }); } if (d.d.kind === 'vault') { d.leaves[0].rotation.y = 0; d.r.pass = false; } }
@@ -5326,7 +5327,7 @@ function hGun(on) {
 /* ---------- Sehen und Hören ---------- */
 function hWatch(w, ang, range, half, dt, wide) {
   const p = H.p, dx = p.x - w.x, dz = p.z - w.z, d = Math.hypot(dx, dz); let vis = false;
-  if (H.calm) { w.det = Math.max(0, w.det - dt); return false; }
+  if (H.calm || (H.v.flow && H.v.flow.hidden && H.v.flow.hidden(w))) { w.det = Math.max(0, w.det - dt); return false; } // Ruhe im Laden oder Verkleidung (Gala): niemand schaut hin
   if (d < range * (wide ? 1.7 : 1) && (wide || Math.abs(wrapA(Math.atan2(dx, dz) - ang)) < half || (d < 1.15 && !p.sneak && w.kind === 'guard'))) vis = hSee(w.a, w.x, w.z, p.x, p.z);
   if (wide) return vis;
   if (vis) { w.det = Math.min(1, w.det + dt * (1.75 - 1.2 * d / range) * (p.sneak ? .5 : 1) * (w.kind === 'cam' ? .85 : H.lightK) * (H.fair || 1)); H.seen = Math.max(H.seen, w.det); w.lx = p.x; w.lz = p.z; }
@@ -5661,7 +5662,7 @@ function hPlayer(dt) {
   if (H.over || H.done || H.fd || H.mini || H.busy) ix = iz = m = 0;
   p.sneak = !!(H.btn.sneak || K.sneak);
   if (H.rollCd > 0) { H.rollCd -= dt; if (H.rollCd <= 0) $('hbB').classList.remove('cd'); } if (H.bufRoll > 0) { H.bufRoll -= dt; if (H.rollT <= 0 && H.rollCd <= 0) hDodge(); } // gedrückt, während die Rolle noch gesperrt war: wird nachgeholt
-  const top = p.sneak ? 1.9 : 4.3, k = 1 - Math.exp(-dt * (m > 0 ? 17 : 22)); // zieht schneller an und steht schneller
+  const top = (p.sneak ? 1.9 : 4.3) * (H.carryK || 1), k = 1 - Math.exp(-dt * (m > 0 ? 17 : 22)); // zieht schneller an und steht schneller
   if (H.rollT > 0) { H.rollT -= dt; const u = 1 - Math.max(0, H.rollT) / .42, sp = 10.5 * (1 - u * .6); p.vx = H.rdx * sp; p.vz = H.rdz * sp; if (Math.random() < dt * 40) emit(p.x, .1, HZ + p.z, { v: [0, .4, 0], sp: .6, life: .35, s: [.16, .4], c: [.8, .8, .9], a: .3 }); }
   else { p.vx += (ix * top - p.vx) * k; p.vz += (iz * top - p.vz) * k; }
   p.x += p.vx * dt; p.z += p.vz * dt; hPush(p, .32, H.area);
@@ -6898,6 +6899,191 @@ COUPS.hafen.flow = {
     if (x.st === 'in' && vNear(V.exit)) { if (H.loot > 0) hFinish(true); else if (x.hot || H.stage > 0) hBail('ABGEBROCHEN', 'Ohne Beute kein Abgang'); }
   },
 };
+/* =====================================================================================================
+   DREI COUPS ZUM FREISPIELEN (venues3.js). Jeder bringt eine Funktion mit, die es vorher nicht gab.
+     Geldtransporter (ab 4 Sternen)   Hecktür sprengen (laut) oder Schlüssel holen (leise). Fünf Geldsäcke: Jeder, den du trägst, macht dich langsamer.
+     Museum (ab 8 Sternen)            Laserschranken. Rote blinken und dürfen nie berührt werden, unter blauen kommt man nur mit der Rolle durch.
+     Gala (ab 12 Sternen)             Verkleidung. In Kellnerweste übersehen dich die Wachen im Saal, in den Privaträumen nicht.
+   Freigeschaltet wird über die Sterne aus allen Coups (info.need). Engine und Ablauf wie bei den anderen Schauplätzen.
+   ===================================================================================================== */
+const V3_WALLS = [[-12, -15.2, 12, -14.8], [-12.2, -15, -11.8, 0], [11.8, -15, 12.2, 0], [-14.4, 0, -14, 10], [14, 0, 14.4, 10], [-14, 10, 14, 10.4], [-14, -.2, -12, .2], [12, -.2, 14, .2]];
+const coupOpenFor = id => { const I = COUPS[id] && COUPS[id].info, n = I ? I.need | 0 : 0; return PREVIEW || !n || starsAll() >= n; };
+
+/* ---------- Der Geldtransporter ---------- */
+COUPS.trans = {
+  id: 'trans', name: 'Der Geldtransporter', title: 'DEPOT NORD', sub: 'Fünf Säcke im Wagen. Jeder macht dich langsamer', hp: 5, light: .66, shotWhy: 'Schüsse im Depot',
+  info: { tag: 'Der Geldwagen parkt über Nacht im Depot. Hecktür sprengen oder den Schlüssel aus dem Wachhaus holen. Jeder Sack bremst dich.', risk: 3, pay: 'bis 850', time: 'mittel', col: '#3f9a5a', need: 4, steps: ['Aufs Gelände', 'Sprengen oder Schlüssel holen', 'Säcke schleppen', 'Raus, solange du noch laufen kannst'] },
+  spawn: [0, 7.6, Math.PI], inside: [-11.8, -14.8, 11.8, -.4], exit: [0, 7.6], door: [0, .4], rear: [0, -6.1], keyAt: [-9.6, -12.7],
+  areas: [{
+    bounds: [-14, -16, 14, 10],
+    floors: [[-14, 0, 14, 10, 'asphalt'], [-12, -15, 12, 0, 'concrete']],
+    walls: [[-12, -.2, -1.6, .2], [1.6, -.2, 12, .2]].concat(V3_WALLS), doors: [],
+    props: [['van', 0, -9], ['lcont', -7.5, -4.6, 2.6, 5, 0x2a6fb0], ['lcont', 7.5, -4.6, 2.6, 5, 0xb5522a], ['jersey', -3.3, -3.2, 2.4, .5], ['jersey', 3.3, -3.2, 2.4, .5], ['crate', -3, -12.6], ['crate', 3.4, -12.8], ['lbarrel', 6.8, -10.4, 0x2f6b8a],
+      ['lrack', 8.6, -13.9, 4, .9], ['desk', -9.6, -14, 1.8, .7], ['cabinet', -7.6, -14.2], ['jersey', -5.6, 2.2, 2.4, .5], ['jersey', 5.6, 2.2, 2.4, .5], ['dumpster', 12.6, 8.4], ['crate', -12.6, 8.6]],
+    nav: [[0, 7.6], [0, 1.4], [0, -1.4], [-4.6, -1.4], [-10.4, -1.4], [-10.4, -8], [-10.4, -12.6], [-4.6, -8], [-4.6, -13.6], [4.6, -1.4], [10.4, -1.4], [10.4, -8], [10.4, -12.2], [4.6, -8], [4.6, -11.6], [0, -5.2], [0, -13.2]],
+  }],
+  guards: [{ id: 't1', a: 0, name: 'Der Wachmann', path: [[-10.4, -1.4, 1.2], [-10.4, -12.6, 1.6], [-4.6, -13.6, 1], [-4.6, -1.4, 1.2]] }, { id: 't2', a: 0, name: 'Der zweite Wachmann', path: [[10.4, -12.2, 1.4], [10.4, -1.4, 1.2], [4.6, -1.4, 1], [4.6, -11.6, 1.6], [4.6, -1.4]] }],
+  staff: [], gang: [], cams: [{ a: 0, x: 11.5, z: -1, ang: -2.2, sweep: .5, range: 8, per: 8 }], tasks: [], vault: NOVAULT,
+};
+COUPS.trans.decor = function (g, B) {
+  for (const [x, z, s, c, o] of [[0, -5.4, 8, 0xffe9c0, .4], [-10.4, -7, 6, 0xffe9c0, .2], [10.4, -7, 6, 0xffe9c0, .2], [-9.6, -13, 5, 0xffd9a0, .4], [0, 7.6, 5, 0x3dffb0, .25], [0, 4, 8, 0xc8d6ff, .18]]) hPool(g, x, z, s, c, o);
+  // Hecktür des Wagens (schwingt auf), Sprengladung, fünf Säcke auf der Ladefläche, Schlüsselkasten am Wachhaus
+  const piv = new THREE.Group(); add(g, piv, -.95, 0, -6.72); const d = box(piv, 1.9, 1.5, .1, .95, 1.25, 0, 0xd8dde8, { r: .5, m: .5 }); d.userData.nc = true; B.tdoor = piv;
+  B.c4 = new THREE.Group(); add(g, B.c4, 0, 1.1, -6.62); box(B.c4, .34, .22, .08, 0, 0, 0, 0x8a1c1c, { r: .7 }); B.c4led = box(B.c4, .07, .07, .04, .1, .04, .05, 0xff2a3c, { basic: true }); B.c4.visible = false;
+  B.bags = [0, 1, 2, 3, 4].map(i => { const m = new THREE.Group(); add(g, m, -.6 + (i % 3) * .6, .92 + (i > 2 ? .3 : 0), -7.4 - (i > 2 ? .15 : 0)); box(m, .42, .34, .36, 0, 0, 0, 0xcbb98a, { r: .9 }); box(m, .14, .1, .14, 0, .2, 0, 0x8a7a52, { r: .9 }); const t = box(m, .2, .2, .02, 0, 0, .19, 0x2f6b3a, { basic: true }); t.userData.nc = true; return m; });
+  box(g, .5, .6, .12, -9.6, 1.3, -14.72, 0x8a8f9c, { r: .5, m: .6 }); B.keyLed = box(g, .08, .08, .04, -9.45, 1.48, -14.64, 0xff2a3c, { basic: true }); B.keyLed.userData.nc = true;
+  for (const sx of [-1, 1]) { cyl(g, .1, 3.4, sx * 1.75, 1.7, 0, 0x8a8c9c); box(g, .5, .16, .3, sx * 1.75, 3.45, .1, 0xffe9c0, { basic: true }); } for (let x = -12; x < 13; x += 4.4) flat(g, 2, .14, x, .015, 9, 0x8a8c9c, { basic: true });
+};
+COUPS.trans.flow = {
+  slow() { return Math.round((1 - H.carryK) * 100); },
+  reset() { const x = H.x, B = H.B; Object.assign(x, { st: 'out', hot: false, open: false, hasKey: false, c4: -1, beep: 0, bags: 5, carry: 0, key: '' }); H.carryK = 1; H.calm = false; hGun(true); B.tdoor.rotation.y = 0; B.c4.visible = false; for (const b of B.bags) b.visible = true; B.keyLed.material = asMat(0xff2a3c, { basic: true }); },
+  start() { hGoal(); hSay('Sprengen geht schnell, weckt aber das ganze Depot. Der Schlüssel hängt im Wachhaus hinten links.'); },
+  goal() {
+    const x = H.x; if (x.st === 'out') return ['GELDTRANSPORTER', 'Durchs Tor. Der Wagen steht mitten auf dem Hof'];
+    if (!x.open) return x.c4 >= 0 ? ['IN DECKUNG', 'Weg vom Wagen! In ' + Math.ceil(x.c4) + ' Sekunden knallt es'] : x.hasKey ? ['GELDTRANSPORTER', 'Du hast den Schlüssel. Schließ die Hecktür leise auf'] : ['GELDTRANSPORTER', 'Hecktür sprengen (laut) oder den Schlüssel aus dem Wachhaus holen (leise)'];
+    return x.carry ? [x.bags ? 'ZUGREIFEN' : 'ABGANG', (x.bags ? 'Noch ' + x.bags + ' im Wagen. ' : '') + 'Du trägst ' + x.carry + (x.carry === 1 ? ' Sack' : ' Säcke') + ' und bist ' + this.slow() + ' % langsamer'] : ['ZUGREIFEN', 'Fünf Säcke liegen im Wagen. Jeder macht dich langsamer'];
+  },
+  marks() { const x = H.x, V = H.v, o = []; if (x.st === 'out') { o.push([V.door[0], V.door[1], '🚪']); return o; } if (!x.open) { o.push([V.rear[0], V.rear[1], x.hasKey ? '🔑' : '🧨']); if (!x.hasKey && x.c4 < 0) o.push([V.keyAt[0], V.keyAt[1], '🗝️']); } else if (x.bags) o.push([V.rear[0], V.rear[1], '💰']); if (H.loot > 0) o.push([V.exit[0], V.exit[1], '🏃']); return o; },
+  acts(out) {
+    const x = H.x, V = H.v; if (x.st === 'out') return;
+    if (!x.open && x.c4 < 0) { if (x.hasKey) out.push({ x: V.rear[0], z: V.rear[1], r: 1.5, icon: '🔑', label: 'Aufschließen', hold: 1.2, fn: () => { x.open = true; hs.lock(); toast('OFFEN', 'Leise aufgeschlossen. Niemand hat was gehört'); hGoal(); } });
+      else out.push({ x: V.rear[0], z: V.rear[1], r: 1.5, icon: '🧨', label: 'Sprengladung', hold: 1.4, fn: () => { x.c4 = 5; x.beep = 0; H.B.c4.visible = true; hs.task(); hSay('Fünf Sekunden. Geh in Deckung!'); hGoal(); } });
+      if (!x.hasKey) out.push({ x: V.keyAt[0], z: V.keyAt[1], r: 1.4, icon: '🗝️', label: 'Schlüsselkasten', hold: 0, mini: 'hack', t: { title: 'SCHLÜSSELKASTEN', fn: () => { x.hasKey = true; H.B.keyLed.material = asMat(0x3dffb0, { basic: true }); hs.lock(); toast('SCHLÜSSEL', 'Passt auf die Hecktür des Geldwagens'); hGoal(); } } }); }
+    if (x.open && x.bags > 0) out.push({ x: V.rear[0], z: V.rear[1], r: 1.5, icon: '💰', label: 'Sack nehmen', hold: .6, fn: () => this.take() });
+  },
+  take() { const x = H.x, V = H.v; if (x.bags <= 0) return; x.bags--; x.carry++; H.B.bags[x.bags].visible = false; H.carryK = Math.max(.42, 1 - x.carry * .115); vLoot(118 + (Math.random() * 44 | 0) + Math.round(H.df * 22), V.rear[0], V.rear[1], 'GELDSACK ' + x.carry, 'auf der Schulter'); if (x.carry >= 3) hSay(x.carry === 5 ? 'Alle fünf. Du kommst kaum noch vom Fleck' : 'Schwer. Du bist ' + this.slow() + ' % langsamer'); },
+  boom() {
+    const x = H.x, V = H.v, p = H.p, rx = V.rear[0], rz = V.rear[1] - .4; x.c4 = -1; x.open = true; x.hot = true; H.B.c4.visible = false; FX.spark(rx, 1.1, HZ + rz, 50); FX.dust(rx, .4, HZ + rz, 20); flash('#ffb060', .22); G.shake = Math.max(G.shake, .7); noise(.6, .55, 260); tone(80, .6, 'sine', .45, 28);
+    for (let i = 0; i < 12; i++) emit(rx + rand(-1.4, 1.4), .3, HZ + rz + rand(-1.2, 1.6), { v: [0, rand(3, 7), 0], sp: 2, life: .55, s: [.5, .1], c: [1, .55, .15], a: .9, g: -6 });
+    if (Math.hypot(p.x - rx, p.z - rz) < 3.3) { if (H.rollT > 0) hSay('Gerade noch weggerollt'); else hHurt(2, 'Du standest zu nah an deiner eigenen Sprengladung.', rx, rz); }
+    for (const n of H.npcs) { if (n.a !== 0 || n.state === 'down') continue; const dx = n.x - rx, dz = n.z - rz, d = Math.hypot(dx, dz); if (d < 3.3) hDamage(n, 8, MEET_EXPL, dx / (d || 1), dz / (d || 1), false); }
+    hAlarm(45, 'Eine Explosion im Depot'); hCall(0, rx, rz); toast('TÜR IST AUF', 'Das hat jeder gehört. Greif zu und verschwinde'); hGoal();
+  },
+  threat() { H.x.hot = true; }, shot() { H.x.hot = true; },
+  tick(dt) {
+    const x = H.x, V = H.v, B = H.B, p = H.p;
+    if (x.st === 'out' && p.z < -.6) { x.st = 'in'; hGoal(); hs.ok(); }
+    if (x.c4 >= 0) { const s0 = Math.ceil(x.c4); x.c4 -= dt; x.beep -= dt; if (x.beep <= 0) { x.beep = x.c4 < 1.5 ? .16 : .5; tone(1500, .05, 'square', .07); B.c4led.visible = !B.c4led.visible; } if (Math.ceil(x.c4) !== s0) hGoal(); if (x.c4 <= 0) this.boom(); }
+    B.tdoor.rotation.y = damp(B.tdoor.rotation.y, x.open ? -1.9 : 0, 5, dt);
+    const key = x.st + x.open + x.hasKey + x.bags + (x.c4 >= 0); if (key !== x.key) { x.key = key; hGoal(); }
+    if (x.st === 'in' && vNear(V.exit)) { if (H.loot > 0) hFinish(true); else if (x.hot || H.stage > 0) hBail('ABGEBROCHEN', 'Ohne Beute kein Abgang'); }
+  },
+};
+
+/* ---------- Das Museum ---------- */
+// Laser: [x0, z0, x1, z1, Art, Periode, Dauer an, Versatz, Seite des Diamant-Vierecks]. rot = blinkt, blau = dauernd an, nur mit der Rolle zu unterqueren.
+const MUS_L = [[-11.8, -5.2, -4.4, -5.2, 'red', 3.4, 2.0, 0], [-3.6, -5.2, 3.6, -5.2, 'blue'], [4.4, -5.2, 11.8, -5.2, 'red', 3.4, 2.0, 1.7],
+  [-1.9, -9.6, 1.9, -9.6, 'red', 0, 0, 0, 0], [1.9, -9.6, 1.9, -13.4, 'red', 0, 0, 0, 1], [-1.9, -13.4, 1.9, -13.4, 'red', 0, 0, 0, 2], [-1.9, -9.6, -1.9, -13.4, 'red', 0, 0, 0, 3],
+  [-11.8, -8.6, -9.6, -8.6, 'blue'], [-9.6, -8.6, -9.6, -11.4, 'blue'], [-11.8, -11.4, -9.6, -11.4, 'blue'],
+  [9.6, -8.6, 11.8, -8.6, 'red', 2.8, 1.6, 0], [9.6, -8.6, 9.6, -11.4, 'red', 2.8, 1.6, 0], [9.6, -11.4, 11.8, -11.4, 'red', 2.8, 1.6, 0]];
+COUPS.museum = {
+  id: 'museum', name: 'Das Museum', title: 'NACHTS IM MUSEUM', sub: 'Rote Strahlen nie berühren. Unter blauen rollst du durch', hp: 4, light: .5, shotWhy: 'Schüsse im Museum',
+  info: { tag: 'Der Diamant liegt hinter Laserschranken. Rote blinken, unter blauen kommst du nur mit der Rolle durch.', risk: 3, pay: 'bis 950', time: 'mittel', col: '#35d0ff', need: 8, steps: ['Durch den Eingang', 'Laser abpassen oder abschalten', 'Diamant und zwei Gemälde', 'Raus'] },
+  spawn: [0, 7.6, Math.PI], inside: [-11.8, -14.8, 11.8, -.4], exit: [0, 7.6], door: [0, .4], gem: [0, -11.5], panel: [10.4, -1.5], pics: [[-10.9, -10], [10.9, -10]],
+  areas: [{
+    bounds: [-14, -16, 14, 10],
+    floors: [[-14, 0, 14, 10, 'pave'], [-12, -15, 12, 0, 'marble'], [-2.4, -14, 2.4, -9, 'carpet']],
+    walls: [[-12, -.2, -1.6, .2], [1.6, -.2, 12, .2]].concat(V3_WALLS), doors: [{ id: 'front', x: 0, z: 0, w: 3.2, ax: 'x', kind: 'auto' }],
+    props: [['pillar', -4, -5.2], ['pillar', 4, -5.2], ['pillar', -7, -2.4], ['pillar', 7, -2.4], ['counter', 0, -11.5, .8, .8], ['counter', -6.4, -8.4, 1.4, .9], ['counter', 6.4, -8.4, 1.4, .9], ['sofa', 0, -2.2, 2.4, .8],
+      ['desk', 10.6, -.9, 1.6, .6], ['plant', -11.2, -1], ['plant', -11.2, -14.2], ['plant', 11.2, -14.2], ['planter', -5.6, 1.1, 2.2, .9], ['planter', 5.6, 1.1, 2.2, .9]],
+    nav: [[0, 7.6], [0, 1.4], [0, -1.2], [-3, -3.6], [3, -3.6], [-9, -2.6], [9, -2.6], [-8.6, -6.8], [8.6, -6.8], [-8.4, -13.2], [8.4, -13.2], [-4.2, -7], [4.2, -7], [-4.2, -13.6], [4.2, -13.6], [0, -7.4], [0, -14.2], [10.2, -1.9]],
+  }],
+  guards: [{ id: 'm1', a: 0, name: 'Der Nachtwächter', path: [[-9, -2.6, 1.4], [-8.4, -13.2, 1.6], [-4.2, -13.6, .6], [4.2, -13.6, .6], [8.4, -13.2, 1.6], [9, -2.6, 1.4], [3, -3.6, .6], [-3, -3.6, .6]] }],
+  staff: [], gang: [], cams: [{ a: 0, x: -11.4, z: -.8, ang: 1.9, sweep: .5, range: 7, per: 8 }], tasks: [], vault: NOVAULT,
+};
+COUPS.museum.decor = function (g, B) {
+  for (const [x, z, s, c, o] of [[0, -11.5, 6, 0xbfeaff, .5], [-10.6, -10, 4, 0xffe9c0, .35], [10.6, -10, 4, 0xffe9c0, .35], [0, -2.4, 8, 0xc8d6ff, .2], [10.4, -1.4, 4, 0x3dffb0, .3], [0, 4.5, 9, 0xfff0d0, .3]]) hPool(g, x, z, s, c, o);
+  B.las = MUS_L.map(q => { const hz = q[1] === q[3], len = hz ? q[2] - q[0] : Math.abs(q[3] - q[1]), blue = q[4] === 'blue', y = blue ? 1.32 : .55, col = blue ? 0x3aa0ff : 0xff2a3c, mat = new THREE.MeshBasicMaterial({ color: lin(col), transparent: true, opacity: .95 }), m = new THREE.Mesh(GEO.box, mat); m.scale.set(hz ? len : .05, .05, hz ? .05 : len); m.userData.nc = true; m.userData.own = true; add(g, m, (q[0] + q[2]) / 2, y, (q[1] + q[3]) / 2);
+    for (const [px, pz] of [[q[0], q[1]], [q[2], q[3]]]) { const c = cyl(g, .05, y + .12, px, (y + .12) / 2, pz, 0x33353d, { r: .5, m: .6 }); c.userData.nc = true; } return { q, m, mat, blue, cool: 0, on: true }; });
+  // Diamant unter Glas, zwei Gemälde, Schaltkasten
+  B.gem = new THREE.Group(); add(g, B.gem, 0, 1.25, -11.5); const dm = box(B.gem, .26, .26, .26, 0, 0, 0, 0xbfeaff, { basic: true }); dm.rotation.set(.6, .8, 0); dm.userData.nc = true; const gl = box(g, .6, .5, .6, 0, 1.3, -11.5, 0xbfeaff, { basic: true, op: .22 }); gl.userData.nc = true;
+  B.pics = COUPS.museum.pics.map(([x, z], i) => { const s = i ? -1 : 1, fr = box(g, .1, 1.2, 1.5, x - s * .82, 1.6, z, 0xc9a227, { r: .5, m: .6 }), cv = box(g, .06, 1.0, 1.3, x - s * .78, 1.6, z, i ? 0x2a6fb0 : 0xb5522a, { basic: true }); fr.userData.nc = cv.userData.nc = true; return cv; });
+  B.pLed = box(g, .1, .1, .05, 10.6, 1.05, -.62, 0xff2a3c, { basic: true }); B.pLed.userData.nc = true; B.msign = vSign(g, 'STADTMUSEUM', '#27506b', 52);
+  for (let x = -11; x < 12; x += 4.4) flat(g, 2, .14, x, .015, 9, 0x8a8c9c, { basic: true });
+};
+COUPS.museum.flow = {
+  on(l, t) { const x = H.x, q = l.q; if (x.off > 0) return false; if (q[8] !== undefined) return (Math.floor(t / 1.8) % 4) !== q[8]; if (q[5]) return ((t + q[7]) % q[5]) < q[6]; return true; },
+  reset() { const x = H.x, B = H.B; Object.assign(x, { st: 'out', hot: false, gem: false, pic: [0, 0], off: 0, used: false, lt: 0, trips: 0, key: '' }); H.calm = false; hGun(true); B.gem.visible = true; for (const p of B.pics) p.visible = true; for (const l of B.las) l.cool = 0; B.pLed.material = asMat(0xff2a3c, { basic: true }); },
+  start() { hGoal(); hSay('Rote Strahlen blinken: wart die Lücke ab. Unter den blauen rollst du durch.'); },
+  goal() { const x = H.x, n = (x.gem ? 0 : 1) + x.pic.filter(v => !v).length; if (x.st === 'out') return ['MUSEUM', 'Rein durch den Haupteingang. Der Nachtwächter dreht seine Runde'];
+    if (x.off > 0) return ['LASER AUS', 'Noch ' + Math.ceil(x.off) + ' Sekunden. Beeil dich']; return x.gem ? [n ? 'MUSEUM' : 'ABGANG', n ? 'Der Diamant ist im Sack. Noch ' + n + (n === 1 ? ' Gemälde' : ' Gemälde') + ', oder raus' : 'Alles im Sack. Zurück zum Eingang'] : ['MUSEUM', 'Der Diamant liegt hinten im Laser-Viereck. Eine Seite ist immer offen']; },
+  marks() { const x = H.x, V = H.v, o = []; if (x.st === 'out') { o.push([V.door[0], V.door[1], '🚪']); return o; } if (!x.gem) o.push([V.gem[0], V.gem[1], '💎']); V.pics.forEach((p, i) => { if (!x.pic[i]) o.push([p[0], p[1], '🖼️']); }); if (!x.used) o.push([V.panel[0], V.panel[1], '🎛️']); if (H.loot > 0) o.push([V.exit[0], V.exit[1], '🏃']); return o; },
+  acts(out) {
+    const x = H.x, V = H.v; if (x.st === 'out') return;
+    if (!x.gem) out.push({ x: V.gem[0], z: V.gem[1], r: 1.45, icon: '💎', label: 'Diamant', hold: 1.2, fn: () => { x.gem = true; H.B.gem.visible = false; vLoot(470 + (Math.random() * 90 | 0) + Math.round(H.df * 80), V.gem[0], V.gem[1], 'DER DIAMANT', 'im Sack'); } });
+    V.pics.forEach((p, i) => { if (!x.pic[i]) out.push({ x: p[0], z: p[1], r: 1.3, icon: '🖼️', label: 'Gemälde', hold: 1, fn: () => { x.pic[i] = 1; H.B.pics[i].visible = false; vLoot(140 + (Math.random() * 50 | 0) + Math.round(H.df * 20), p[0], p[1], 'GEMÄLDE', 'aus dem Rahmen geschnitten'); } }); });
+    if (!x.used) out.push({ x: V.panel[0], z: V.panel[1], r: 1.4, icon: '🎛️', label: 'Schaltkasten', hold: 0, mini: 'hack', t: { title: 'LASER ABSCHALTEN', fn: () => { x.used = true; x.off = 20; H.B.pLed.material = asMat(0x3dffb0, { basic: true }); hs.task(); toast('LASER AUS', '20 Sekunden freie Bahn. Der Kasten geht nur einmal'); hGoal(); } } });
+  },
+  threat() { H.x.hot = true; }, shot() { H.x.hot = true; },
+  tick(dt) {
+    const x = H.x, V = H.v, B = H.B, p = H.p; x.lt += dt; if (x.st === 'out' && p.z < -.6) { x.st = 'in'; hGoal(); hs.ok(); }
+    if (x.off > 0) { const s0 = Math.ceil(x.off); x.off -= dt; if (Math.ceil(x.off) !== s0) hGoal(); if (x.off <= 0) { hs.spot(); hSay('Die Laser sind wieder an'); } }
+    for (const l of B.las) { const on = this.on(l, x.lt), q = l.q; if (l.cool > 0) l.cool -= dt; l.mat.opacity = on ? (l.cool > 0 ? .5 + Math.sin(H.t * 40) * .5 : .8 + Math.sin(H.t * 9 + q[0]) * .15) : .07; l.on = on;
+      if (!on || l.cool > 0 || H.over || H.done || (l.blue && H.rollT > 0)) continue; const dx = q[2] - q[0], dz = q[3] - q[1], u = clamp(((p.x - q[0]) * dx + (p.z - q[1]) * dz) / (dx * dx + dz * dz), 0, 1); if (Math.hypot(p.x - q[0] - dx * u, p.z - q[1] - dz * u) > .3) continue;
+      l.cool = 2.5; x.trips++; x.hot = true; flash('#ff2a3c', .2); hAlarm(34, 'Laserschranke ausgelöst'); hCall(0, p.x, p.z); hSay(l.blue ? 'Unter den blauen Strahlen musst du durchrollen!' : 'Erwischt! Rote Strahlen nur in der Lücke'); }
+    B.gem.rotation.y += dt * 1.2; vSignFade(B.msign, dt);
+    const key = x.st + x.gem + x.pic.join('') + x.used; if (key !== x.key) { x.key = key; hGoal(); }
+    if (x.st === 'in' && vNear(V.exit)) { if (H.loot > 0) hFinish(true); else if (x.hot || H.stage > 0) hBail('ABGEBROCHEN', 'Ohne Beute kein Abgang'); }
+  },
+};
+
+/* ---------- Die Gala ---------- */
+COUPS.gala = {
+  id: 'gala', name: 'Die Gala', title: 'VILLA SONNENBERG', sub: 'In Kellnerweste schaut dich keiner an. Nur nicht in den Privaträumen', hp: 4, light: .84, shotWhy: 'Schüsse auf der Gala',
+  info: { tag: 'Hol dir im Personalraum eine Kellnerweste: Dann übersehen dich die Wachen im Saal. In den Privaträumen fliegst du trotzdem auf.', risk: 2, pay: 'bis 850', time: 'lang', col: '#c9a227', need: 12, steps: ['Durch den Lieferanteneingang', 'Kellnerweste anziehen', 'Tresor und Schmuck', 'Durch den Saal raus'] },
+  spawn: [-9.6, 7.6, Math.PI], inside: [-11.8, -14.8, 11.8, -.4], exit: [-9.6, 7.6], door: [-9.6, .4], vest: [-10.4, -11.5], safe: [11, -13.2], jew: [-2.6, -13.3], priv: [[-3.8, -14.8, 3.8, -8.2], [4.2, -14.8, 11.8, -8.2]],
+  areas: [{
+    bounds: [-14, -16, 14, 10],
+    floors: [[-14, 0, 14, 10, 'pave'], [-12, -8, 12, 0, 'marble'], [-12, -15, -4, -8, 'concrete'], [-4, -15, 12, -8, 'carpet']],
+    walls: [[-12, -.2, -10.4, .2], [-8.8, -.2, -1.2, .2], [1.2, -.2, 12, .2], [-12, -8.2, -8.9, -7.8], [-7.1, -8.2, -.9, -7.8], [.9, -8.2, 7.1, -7.8], [8.9, -8.2, 12, -7.8], [-4.2, -15, -3.8, -8], [3.8, -15, 4.2, -8]].concat(V3_WALLS), doors: [{ id: 'front', x: 0, z: 0, w: 2.4, ax: 'x', kind: 'auto' }],
+    props: [['ptable', 2.2, -4.4], ['bar', 10.9, -3.8, .9, 4.6], ['sofa', -11.2, -3.4, .9, 2.4], ['planter', -6.6, -3.6, .9, 2.4], ['plant', 11.2, -7.2], ['plant', -11.2, -7.2],
+      ['locker', -11.3, -11.5], ['crate', -5.2, -13.9], ['rack', -9, -14.3], ['desk', -6.2, -9, 1.6, .7],
+      ['sofa', 2.4, -13.9, 2, 1], ['desk', -2.6, -14.2, 1.6, .7], ['cabinet', 3.2, -9],
+      ['desk', 7, -12.7, 2.2, .9], ['safe', 11, -14.2], ['cabinet', 5, -14.4], ['plant', 11.2, -8.9],
+      ['dumpster', -12.8, 2.2], ['planter', 5, 1.1, 2.2, .9], ['planter', -4.4, 1.1, 2.2, .9]],
+    nav: [[-9.6, 7.6], [-9.6, 1.4], [-9.6, -1.4], [-9.4, -5.6], [-8, -6.8], [-8, -9.6], [-8, -12.6], [-10.2, -11.5], [-6.6, -1.2], [-6.6, -6.4], [-3.4, -1.6], [6.4, -1.6], [6.4, -6.6], [-3.4, -6.6], [0, -6.6], [0, -9.4], [0, -11.6], [-2.6, -13.2], [8, -6.6], [8, -9.4], [8, -11.2], [10.6, -12.6], [0, -1.4], [0, 1.4], [0, 7.6]],
+  }],
+  guards: [{ id: 'g1', a: 0, name: 'Der Saalwächter', path: [[-3.4, -1.6, 2], [6.4, -1.6, 2], [6.4, -6.6, 1.5], [-3.4, -6.6, 2]] }, { id: 'g2', a: 0, name: 'Der Leibwächter', path: [[8, -6.6, 2], [8, -11.2, 3], [8, -6.6, 1], [0, -6.6, 1.5], [0, -11.6, 3], [0, -6.6, 1]] }],
+  staff: [{ id: 'gast1', a: 0, role: 'clerk', style: 'kunde', exit: [0, 7.6], spots: [[.6, -2.2, 0, 5], [4.2, -2.6, Math.PI, 4], [-1.6, -3.4, 1.2, 4]] }, { id: 'gast2', a: 0, role: 'clerk', style: 'cashier', exit: [0, 7.6], spots: [[9.6, -3, Math.PI / 2, 7], [9.6, -5.4, Math.PI / 2, 5]] }, { id: 'gast3', a: 0, role: 'clerk', style: 'kunde', exit: [0, 7.6], spots: [[4.6, -6.2, 2.4, 6], [-1.4, -5.6, .6, 5]] }],
+  gang: [], cams: [], tasks: [], vault: NOVAULT,
+};
+COUPS.gala.decor = function (g, B) {
+  for (const [x, z, s, c, o] of [[2.2, -4.4, 9, 0xffe9c0, .5], [-3, -2, 7, 0xffe9c0, .35], [9, -4, 6, 0xffd9a0, .4], [-8, -11.5, 6, 0xc8d6ff, .25], [0, -11.6, 6, 0xffd0e0, .3], [8, -11.4, 6, 0xffd9a0, .35], [-9.6, 7.6, 5, 0x3dffb0, .25], [0, 4.5, 9, 0xfff0d0, .35]]) hPool(g, x, z, s, c, o);
+  B.vest = box(g, .5, .7, .08, -11.3, 1.35, -11.2, 0xf4f1e6, { basic: true }); B.vest.userData.nc = true; const bow = box(g, .16, .08, .05, -11.3, 1.62, -11.15, 0x17121f, { basic: true }); bow.userData.nc = true;
+  B.safeD = hSafeDoor(g, 11, -13.75); B.jewel = new THREE.Group(); add(g, B.jewel, -2.6, .9, -14.1); box(B.jewel, .5, .16, .34, 0, 0, 0, 0x7a2448, { r: .6 }); for (let i = 0; i < 4; i++) { const m = box(B.jewel, .08, .08, .08, -.16 + i * .11, .12, 0, [0xff5fa8, 0x35d0ff, 0xffd21f, 0x3dffb0][i], { basic: true }); m.userData.nc = true; }
+  // rote Kordel und Schild vor den Privaträumen, Lichterkette im Saal
+  for (const x of [0, 8]) { for (const sx of [-.8, .8]) { const c = cyl(g, .05, 1, x + sx, .5, -7.6, 0xc9a227, { m: .7, r: .4 }); c.userData.nc = true; } const s = new THREE.Mesh(GEO.plane, new THREE.MeshBasicMaterial({ map: textTex('PRIVAT', 256, 96, '#7a1c2a', '#f4e9cd', 54), transparent: true })); s.scale.set(1.1, .42, 1); s.userData.nc = true; s.userData.own = true; add(g, s, x, 2.3, -7.72); }
+  for (let i = 0; i < 12; i++) { const m = box(g, .12, .12, .12, -10 + i * 1.8, 3.1, -.5, [0xffd21f, 0xff5fa8, 0x35d0ff][i % 3], { basic: true }); m.userData.nc = true; }
+  B.gsign = vSign(g, 'VILLA SONNENBERG', '#6b4a12', 44); for (let x = -11; x < 12; x += 4.4) flat(g, 2, .14, x, .015, 9, 0x8a8c9c, { basic: true });
+};
+COUPS.gala.flow = {
+  inPriv() { const p = H.p; return H.v.priv.some(r => p.x > r[0] && p.x < r[2] && p.z > r[1] && p.z < r[3]); },
+  // Verkleidung: Gäste achten nie auf dich. Wachen übersehen dich im Saal, solange du die Weste trägst und nicht aufgeflogen bist.
+  hidden(w) { const x = H.x; if (w.kind === 'staff') return true; return !!x.vest && !x.blown && !this.inPriv(); },
+  reset() { const x = H.x, B = H.B; Object.assign(x, { st: 'out', hot: false, vest: false, blown: false, safe: false, jew: false, key: '', said: 0, mk: Math.random() < .5 ? 'hack' : 'fuse' }); H.calm = false; hGun(true); B.vest.visible = true; B.jewel.visible = true; B.safeD.rotation.y = 0; hGunHide(true); },
+  start() { hGoal(); hSay('Links ist der Lieferanteneingang. Im Personalraum hängt eine Kellnerweste.'); },
+  goal() { const x = H.x, n = (x.safe ? 0 : 1) + (x.jew ? 0 : 1); if (x.st === 'out') return ['DIE GALA', 'Durch den Lieferanteneingang. Im Saal stehen zwei Wachen'];
+    if (x.blown) return ['AUFGEFLOGEN', 'Die Weste hilft nicht mehr. ' + (H.loot > 0 ? 'Raus hier' : 'Hol, was geht, und raus')]; if (!x.vest) return ['DIE GALA', 'Schleich links an der Wand zum Personalraum und zieh die Kellnerweste an'];
+    return n ? [this.inPriv() ? 'PRIVATRÄUME' : 'VERKLEIDET', this.inPriv() ? 'Hier schützt dich die Weste nicht. Bleib aus dem Blick des Leibwächters' : 'Im Saal beachtet dich keiner. Tresor im Arbeitszimmer, Schmuck im Schlafzimmer'] : ['ABGANG', 'Alles im Sack. Geh ruhig durch den Saal zum Lieferanteneingang']; },
+  marks() { const x = H.x, V = H.v, o = []; if (x.st === 'out') { o.push([V.door[0], V.door[1], '🚪']); return o; } if (!x.vest && !x.blown) o.push([V.vest[0], V.vest[1], '🤵']); if (!x.safe) o.push([V.safe[0], V.safe[1], '🔒']); if (!x.jew) o.push([V.jew[0], V.jew[1], '💍']); if (H.loot > 0) o.push([V.exit[0], V.exit[1], '🏃']); return o; },
+  acts(out) {
+    const x = H.x, V = H.v; if (x.st === 'out') return;
+    if (!x.vest && !x.blown) out.push({ x: V.vest[0], z: V.vest[1], r: 1.4, icon: '🤵', label: 'Weste anziehen', hold: 1.5, fn: () => { x.vest = true; H.B.vest.visible = false; hs.task(); toast('VERKLEIDET', 'Im Saal bist du jetzt Luft. In den Privaträumen nicht'); hGoal(); } });
+    if (!x.safe) out.push({ x: V.safe[0], z: V.safe[1], r: 1.5, icon: '🔒', label: 'Tresor', hold: 0, mini: x.mk, t: { title: 'TRESOR KNACKEN', fn: () => { x.safe = true; hs.lock(); vLoot(430 + (Math.random() * 110 | 0) + Math.round(H.df * 90), V.safe[0], V.safe[1], 'TRESOR LEER', 'Bargeld und Papiere im Sack'); } } });
+    if (!x.jew) out.push({ x: V.jew[0], z: V.jew[1], r: 1.4, icon: '💍', label: 'Schmuck', hold: 1.2, fn: () => { x.jew = true; H.B.jewel.visible = false; vLoot(190 + (Math.random() * 60 | 0) + Math.round(H.df * 30), V.jew[0], V.jew[1], 'SCHMUCK', 'aus der Schatulle'); } });
+  },
+  blow(why) { const x = H.x; if (x.blown) return; x.blown = true; x.hot = true; if (x.vest) { toast('AUFGEFLOGEN', why); hs.spot(); } hGunHide(false); hGoal(); },
+  threat() { this.blow('Ein Kellner mit Waffe fällt auf'); }, shot() { this.blow('Ein Kellner mit Waffe fällt auf'); },
+  tick(dt) {
+    const x = H.x, V = H.v, B = H.B, p = H.p; if (x.st === 'out' && p.z < -.6) { x.st = 'in'; hGoal(); hs.ok(); }
+    if (!x.blown && (H.stage > 0 || H.npcs.some(n => n.kind === 'guard' && n.a === 0 && n.state === 'alert'))) this.blow(H.stage > 0 ? 'Der Alarm läuft. Jetzt schaut jeder genau hin' : 'Ein Wächter hat dich erkannt');
+    B.safeD.rotation.y = damp(B.safeD.rotation.y, x.safe ? -1.9 : 0, 5, dt); vSignFade(B.gsign, dt);
+    const key = x.st + x.vest + x.blown + x.safe + x.jew + this.inPriv(); if (key !== x.key) { x.key = key; hGoal(); }
+    if (x.st === 'in' && vNear(V.exit)) { if (H.loot > 0) hFinish(true); else if (x.hot || H.stage > 0) hBail('ABGEBROCHEN', 'Ohne Beute kein Abgang'); }
+  },
+};
+// die Waffe steckt unter der Weste, bis geschossen oder gedroht wird
+function hGunHide(h) { if (H.gunM) H.gunM.visible = !h; }
 /* =====================================================================================================
    COUP-EXTRAS (coupx.js)
    1. Alarmstufen mit Folgen: Stufe 1 schickt eine Streife, Stufe 2 Verstärkung und der Alarm steigt von allein,
@@ -9973,7 +10159,7 @@ const dayKey = () => new Date().toDateString();
 // Preisgeld aus Spielen, die nichts kosten (Vier gewinnt, Blockkrieg, Quiz, Piano): höchstens 600 am Tag. Sonst drucken zwei Freunde mit Dauerpartien Geld.
 const FREE_CAP = 600;
 function freePay(n) { const k = dayKey(), w = save.freewin && save.freewin[0] === k ? save.freewin[1] | 0 : 0, got = clamp(n | 0, 0, Math.max(0, FREE_CAP - w)); save.freewin = [k, w + got]; if (got < n) setTimeout(() => cribSay('Tagesgrenze für Preisgeld erreicht (' + FREE_CAP + '). Morgen gibt es wieder welches'), 900); return got; }
-const heatTip = () => CLIST[hashStr(dayKey() + save.uid) % CLIST.length];
+const heatTip = () => { const L = CLIST.filter(coupOpenFor); return L[hashStr(dayKey() + save.uid) % L.length]; };
 function heatBox(P) { const box = el('div', 'heatbox'), tip = heatTip(); box.append(el('b', '', 'DIE LAGE'));
   for (const id of CLIST) { const h = heatOf(id), r = el('p', ''), dot = el('i', ''); dot.style.background = HEAT_COL[h.n]; r.append(dot, el('span', '', COUPS[id].name), el('em', '', HEAT_NAME[h.n] + ' · ' + Math.round(HEAT_MULT[h.n] * (tip === id ? 1.5 : 1) * 100) + ' %' + (h.n ? ' · kühlt in ' + Math.ceil(h.left / 60000) + ' min' : '') + (tip === id ? ' · Tipp des Tages' : ''))); box.append(r); }
   box.append(el('small', '', 'Wer gerade zugeschlagen hat, findet beim nächsten Mal weniger. Abwechseln lohnt sich.')); P.append(box); }
@@ -10335,14 +10521,17 @@ function coupIcon(id) {
   else if (id === 'meet') { c.beginPath(); c.arc(28, 28, 19, 0, 7); ink(c, '#b9a3ff', 3); c.beginPath(); c.arc(28, 28, 9, 0, 7); ink(c, '#f4e9cd', 3); c.strokeStyle = INK; c.lineWidth = 3.4; c.lineCap = 'round'; for (const [x0, y0, x1, y1] of [[28, 3, 28, 15], [28, 41, 28, 53], [3, 28, 15, 28], [41, 28, 53, 28]]) { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); } c.fillStyle = '#d8432e'; c.beginPath(); c.arc(28, 28, 3.6, 0, 7); c.fill(); }
   else if (id === 'juwel') { c.beginPath(); c.moveTo(28, 50); c.lineTo(6, 22); c.lineTo(16, 8); c.lineTo(40, 8); c.lineTo(50, 22); c.closePath(); ink(c, '#35d0ff', 3); c.strokeStyle = INK; c.lineWidth = 2.4; c.beginPath(); c.moveTo(6, 22); c.lineTo(50, 22); c.moveTo(16, 8); c.lineTo(22, 22); c.lineTo(28, 50); c.lineTo(34, 22); c.lineTo(40, 8); c.stroke(); c.fillStyle = '#f4e9cd'; c.beginPath(); c.moveTo(22, 22); c.lineTo(28, 10); c.lineTo(34, 22); c.closePath(); c.fill(); c.stroke(); }
   else if (id === 'club') { c.beginPath(); c.arc(28, 28, 21, 0, 7); ink(c, '#17121f', 3); c.beginPath(); c.arc(28, 28, 15, 0, 7); ink(c, '#c2478f', 2.4); c.beginPath(); c.arc(28, 28, 5, 0, 7); ink(c, '#f4e9cd', 2.4); c.strokeStyle = '#f4e9cd'; c.lineWidth = 1.6; for (const r2 of [9, 12]) { c.beginPath(); c.arc(28, 28, r2, -.9, .4); c.stroke(); } c.fillStyle = '#ffd21f'; for (const [x, y] of [[8, 8], [48, 10], [46, 48]]) { c.beginPath(); c.arc(x, y, 3, 0, 7); c.fill(); } }
+  else if (id === 'trans') { cbox(c, 4, 16, 34, 24, '#3f9a5a', 3, 3); cbox(c, 38, 24, 14, 16, '#f4e9cd', 3, 3); cbox(c, 41, 27, 8, 6, '#8fd0d6', 1, 2); for (const x of [14, 42]) { c.beginPath(); c.arc(x, 42, 6, 0, 7); ink(c, '#23252d', 3); } c.fillStyle = '#f4e9cd'; c.font = '400 15px Bungee, sans-serif'; c.textAlign = 'center'; c.fillText('$', 21, 34); }
+  else if (id === 'museum') { c.beginPath(); c.moveTo(4, 20); c.lineTo(28, 5); c.lineTo(52, 20); c.closePath(); ink(c, '#35d0ff', 3); for (let i = 0; i < 4; i++) cbox(c, 9 + i * 11, 22, 6, 20, '#f4e9cd', 1, 2.6); cbox(c, 4, 42, 48, 7, '#35d0ff', 1, 3); c.strokeStyle = '#ff2a3c'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(3, 30); c.lineTo(53, 34); c.stroke(); }
+  else if (id === 'gala') { c.beginPath(); c.moveTo(28, 28); c.lineTo(8, 16); c.lineTo(8, 40); c.closePath(); ink(c, '#c9a227', 3); c.beginPath(); c.moveTo(28, 28); c.lineTo(48, 16); c.lineTo(48, 40); c.closePath(); ink(c, '#c9a227', 3); c.beginPath(); c.arc(28, 28, 6, 0, 7); ink(c, '#f4e9cd', 3); c.fillStyle = '#17121f'; for (const y of [44, 50]) { c.beginPath(); c.arc(28, y, 1.8, 0, 7); c.fill(); } }
   else if (id === 'hafen') { cbox(c, 5, 22, 46, 24, '#e08a1e', 3, 3); c.strokeStyle = INK; c.lineWidth = 2.2; for (let i = 1; i < 6; i++) { c.beginPath(); c.moveTo(5 + i * 7.7, 24); c.lineTo(5 + i * 7.7, 44); c.stroke(); } cbox(c, 24, 28, 8, 12, '#f4e9cd', 1, 2.2); c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(28, 22); c.lineTo(28, 8); c.moveTo(14, 8); c.lineTo(42, 8); c.stroke(); c.strokeStyle = '#8fd0d6'; c.beginPath(); c.moveTo(4, 52); c.quadraticCurveTo(16, 46, 28, 52); c.quadraticCurveTo(40, 58, 52, 52); c.stroke(); }
   else { cbox(c, 12, 12, 22, 38, '#1fa39a', 3, 3); cbox(c, 16, 17, 14, 10, '#bfeaff', 1, 2.4); cbox(c, 8, 48, 30, 5, '#f4e9cd', 1, 3); c.strokeStyle = INK; c.lineWidth = 3.4; c.lineCap = 'round'; c.beginPath(); c.moveTo(34, 24); c.lineTo(42, 24); c.lineTo(46, 30); c.lineTo(46, 42); c.stroke(); cbox(c, 43, 40, 6, 9, '#f2b632', 2, 2.6); c.fillStyle = INK; c.fillRect(19, 33, 8, 2.6); c.fillRect(19, 38, 8, 2.6); }
   return cv;
 }
 // Übersichtskarte der Stadt: drei Pins, roter Faden dazwischen. Antippen wählt den Coup.
-const CMAP = { bank: [150, 84, 'BANK'], juwel: [262, 50, 'JUWELIER'], poker: [352, 168, 'POKER'], club: [446, 124, 'CLUB'], gas: [524, 62, 'TANKE'], hafen: [588, 184, 'HAFEN'], meet: [86, 176, 'TREFF'] }, CLIST = ['bank', 'juwel', 'poker', 'club', 'gas', 'hafen', 'meet'];
+const CMAP = { bank: [150, 84, 'BANK'], juwel: [262, 50, 'JUWELIER'], poker: [352, 168, 'POKER'], club: [446, 124, 'CLUB'], gas: [524, 62, 'TANKE'], hafen: [588, 184, 'HAFEN'], meet: [86, 176, 'TREFF'], trans: [232, 138, 'DEPOT'], museum: [356, 76, 'MUSEUM'], gala: [606, 104, 'GALA'] }, CLIST = ['bank', 'juwel', 'poker', 'club', 'gas', 'hafen', 'meet', 'trans', 'museum', 'gala'];
 function coupMap(sel, pick) {
-  const cv = document.createElement('canvas'), W = 640, Hh = 236, c = cv.getContext('2d'), r = rng(909); cv.width = W; cv.height = Hh; cv.className = 'cmap'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Stadtplan mit den sieben Coups');
+  const cv = document.createElement('canvas'), W = 640, Hh = 236, c = cv.getContext('2d'), r = rng(909); cv.width = W; cv.height = Hh; cv.className = 'cmap'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Stadtplan mit den zehn Coups');
   c.fillStyle = '#f3e9cc'; c.fillRect(0, 0, W, Hh);
   // Häuserblöcke im Raster, dazwischen die Straßen
   for (let j = 0; j < 5; j++) for (let i = 0; i < 9; i++) { const x = 8 + i * 71 + (j % 2 ? 10 : 0), y = 8 + j * 46; c.fillStyle = r() < .14 ? '#c9d8a8' : r() < .5 ? '#ddcea6' : '#d3c298'; rr(c, x, y, 58 + r() * 6, 34, 4); c.fill(); }
@@ -10352,24 +10541,25 @@ function coupMap(sel, pick) {
   c.strokeStyle = '#5a5268'; c.lineWidth = 4; c.setLineDash([14, 7]); c.beginPath(); c.moveTo(-10, 132); c.lineTo(650, 118); c.stroke(); c.setLineDash([]);
   c.globalAlpha = .1; dots(c, 0, 0, W, Hh, '#17121f', 9, 1.3); c.globalAlpha = 1;
   // roter Faden von Pin zu Pin
-  c.strokeStyle = '#d8432e'; c.lineWidth = 3; c.beginPath(); ['meet', 'bank', 'juwel', 'poker', 'club', 'gas', 'hafen'].forEach((id, i) => { const q = CMAP[id]; if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }); c.stroke();
+  c.strokeStyle = '#d8432e'; c.lineWidth = 3; c.beginPath(); ['meet', 'bank', 'trans', 'juwel', 'museum', 'poker', 'club', 'gas', 'gala', 'hafen'].forEach((id, i) => { const q = CMAP[id]; if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }); c.stroke();
   for (const id of CLIST) {
-    const q = CMAP[id], on = id === sel, col = COUPS[id].info.col, R = on ? 27 : 20;
+    const q = CMAP[id], on = id === sel, lock = !coupOpenFor(id), col = COUPS[id].info.col, R = on ? 27 : 20; if (lock) c.globalAlpha = .55;
     if (on) { c.save(); c.translate(q[0], q[1]); c.fillStyle = col; c.globalAlpha = .35; for (let i = 0; i < 10; i++) { c.rotate(Math.PI / 5); c.beginPath(); c.moveTo(0, 0); c.lineTo(52, -9); c.lineTo(52, 9); c.fill(); } c.restore(); }
     c.fillStyle = 'rgba(23,18,31,.25)'; c.beginPath(); c.ellipse(q[0] + 4, q[1] + R + 5, R * .8, 5, 0, 0, 7); c.fill();
-    c.beginPath(); c.arc(q[0], q[1], R, 0, 7); ink(c, on ? col : '#f4e9cd', on ? 4.5 : 3.5); c.drawImage(coupIcon(id), q[0] - R * .72, q[1] - R * .72, R * 1.44, R * 1.44);
-    c.font = '400 ' + (on ? 17 : 14) + 'px Bungee, Impact, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; const tw = c.measureText(q[2]).width + 16, ty = q[1] + (id === 'poker' || id === 'hafen' ? -R - 15 : R + 17); cbox(c, q[0] - tw / 2, ty - 11, tw, 22, on ? '#17121f' : '#f4e9cd', 5, 3); c.fillStyle = on ? '#f4e9cd' : '#17121f'; c.fillText(q[2], q[0], ty + 1);
+    c.beginPath(); c.arc(q[0], q[1], R, 0, 7); ink(c, on ? col : lock ? '#b9b2a2' : '#f4e9cd', on ? 4.5 : 3.5); if (lock) { c.font = (R * 1.05) + 'px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🔒', q[0], q[1] + 1); } else c.drawImage(coupIcon(id), q[0] - R * .72, q[1] - R * .72, R * 1.44, R * 1.44);
+    c.font = '400 ' + (on ? 17 : 14) + 'px Bungee, Impact, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; const tw = c.measureText(q[2]).width + 16, ty = q[1] + (id === 'poker' || id === 'hafen' ? -R - 15 : R + 17); cbox(c, q[0] - tw / 2, ty - 11, tw, 22, on ? '#17121f' : '#f4e9cd', 5, 3); c.fillStyle = on ? '#f4e9cd' : '#17121f'; c.fillText(q[2], q[0], ty + 1); c.globalAlpha = 1;
   }
   cv.onclick = e => { const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * W, y = (e.clientY - b.top) / b.height * Hh; let best = '', bd = 70; for (const id in CMAP) { const d = Math.hypot(CMAP[id][0] - x, CMAP[id][1] - y); if (d < bd) { bd = d; best = id; } } if (best) pick(best); };
   return cv;
 }
 function coupList(P, inCrib) {
   starBox(P); heatBox(P);
-  const sel = COUPS[save.coup] ? save.coup : 'bank', redo = () => { if (inCrib) cribPanel('coup'); else coupOpen(); }, wrap = el('div', 'coups');
-  const choose = id => { audioInit(); if (save.coup === id) return; sfx.click(); tone(1400, .1, 'triangle', .07, 2200); save.coup = id; persist(); redo(); };
+  const sel = COUPS[save.coup] && coupOpenFor(save.coup) ? save.coup : 'bank', redo = () => { if (inCrib) cribPanel('coup'); else coupOpen(); }, wrap = el('div', 'coups'), have = starsAll();
+  const choose = id => { audioInit(); if (save.coup === id) return; if (!coupOpenFor(id)) { const n = COUPS[id].info.need; sfx.deny(); toast('NOCH GESPERRT', COUPS[id].name + ' gibt es ab ' + n + ' Sternen. Dir fehlen ' + (n - have)); return; } sfx.click(); tone(1400, .1, 'triangle', .07, 2200); save.coup = id; persist(); redo(); };
   P.append(coupMap(sel, choose));
   for (const id of CLIST) {
     const V = COUPS[id], I = V.info, on = id === sel, b = el('button', 'coup' + (on ? ' on' : '')), tx = el('div', 'coup-t'), risk = el('span', 'risk'); b.style.setProperty('--c', I.col);
+    if (!coupOpenFor(id)) { b.classList.add('lock'); const ic = el('i', 'lockic', '🔒'); tx.append(el('b', '', V.name), el('p', '', I.tag), el('small', 'need', 'Ab ' + I.need + ' Sternen · dir fehlen ' + (I.need - have))); b.append(ic, tx); b.onclick = () => choose(id); wrap.append(b); continue; }
     risk.append('Risiko'); for (let i = 0; i < 3; i++) risk.append(el('i', i < I.risk ? 'on' : ''));
     const meta = el('div', 'coup-m'); meta.append(risk, el('span', '', 'Beute ' + I.pay), el('span', '', I.time)); { const hd = el('b', '', V.name), sb = save.stars[id] | 0; hd.append(starRow(sb, 0)); tx.append(hd, el('p', '', I.tag), meta); if (on) { tx.append(el('small', '', I.steps.join(' → '))); const gl = el('small', 'goals'); STAR_GOALS.forEach((g2, i) => { const e = el('span', sb >> i & 1 ? 'on' : ''); e.append(el('i', '', '★'), g2[1]); gl.append(e); }); tx.append(gl); } }
     b.append(coupIcon(id), tx); b.onclick = () => choose(id); wrap.append(b);
