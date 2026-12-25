@@ -516,6 +516,16 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 #cribUi.guest #cribTalk{left:max(12px,env(safe-area-inset-left))}#cribUi.guest #cribEmo{left:calc(max(12px,env(safe-area-inset-left)) + 44px)}#cribUi.guest #cribGift{left:calc(max(12px,env(safe-area-inset-left)) + 88px)}
 #cribUi #cribBuild,#cribUi #cribTalk,#cribUi #cribEmo,#cribUi #cribGift{top:calc(max(11px,env(safe-area-inset-top)) + 40px)}
 @media (max-width:359px){#cribInv span{display:none}}
+#hNote{display:block;margin-top:3px;font-weight:700;font-size:11.5px;letter-spacing:.03em;color:#ffb46a;white-space:nowrap}#hNote[hidden]{display:none}.h-alarm[data-s="3"] #hNote{color:#ff8a94}
+#hbRes{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font:700 10.5px/1 var(--body);font-style:normal;letter-spacing:.07em;color:var(--gold);background:rgba(10,12,20,.78);padding:3px 7px 2px;border-radius:8px;white-space:nowrap}#hbRes[hidden]{display:none}#hbRes.out{color:#ff6b78}
+.starbox,.ammobox{background:#17121f;color:#f4e9cd;border-radius:14px;padding:9px 12px 10px;margin:8px 0 10px}.starbox b,.ammobox b{display:block;font:400 15px/1 var(--display);color:#ffd98a;margin-bottom:6px}.starbox p,.ammobox p{margin:6px 0 0;font:600 13.5px/1.25 var(--body)}.starbox small,.ammobox small{display:block;margin-top:6px;font:600 12px/1.25 var(--body);color:#a89f8e}
+.sbar{height:8px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}.sbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd21f,#ff9a3a);border-radius:5px}
+.perks{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.perks span{font:700 11.5px/1 var(--body);padding:5px 8px 4px;border-radius:9px;background:rgba(255,255,255,.07);color:#a89f8e}.perks span i{font-style:normal;margin-right:5px;color:#ffd98a}.perks span.on{background:rgba(61,255,176,.14);color:#c9ffe9}.perks span.on i{color:#3dffb0}
+.ammobox .gbtns{display:flex;gap:8px;margin-top:8px}.ammobox .gbtns .cbtn{flex:1}
+.stars{margin-left:8px;letter-spacing:1px;white-space:nowrap}.stars i{font-style:normal;font-size:14px;color:rgba(23,18,31,.2)}.stars i.on{color:#f5a300;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.coup-t small.goals{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:5px}.coup-t small.goals span{opacity:.75}.coup-t small.goals span i{font-style:normal;margin-right:3px;color:rgba(23,18,31,.3)}.coup-t small.goals span.on{opacity:1}.coup-t small.goals span.on i{color:#f5a300}
+.pstars{display:flex;justify-content:center;gap:12px;margin:8px 0 2px;font:700 14px/1 var(--body)}.pstars span{opacity:.45}.pstars span i{font-style:normal;margin-right:4px}.pstars span.on{opacity:1}.pstars span.on i{color:#ffd21f}.pstars span.new{animation:blink .5s steps(2) 4}.pperk,.pnext{display:block;margin-top:6px;font:700 13.5px/1.25 var(--body)}.pperk{color:#3dffb0}.pnext{opacity:.7}
+.td-tag{position:absolute;left:0;top:0;z-index:3;pointer-events:none;font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em;padding:3px 7px 2px;border-radius:9px;background:rgba(10,12,20,.78);white-space:nowrap}.td-tag.ally{color:#3dffb0;box-shadow:inset 0 0 0 1.5px #3dffb0}.td-tag.foe{color:#ff6b78;box-shadow:inset 0 0 0 1.5px #ff3b4e}
 .bf-ver{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:max(5px,env(safe-area-inset-bottom));font:700 11px/1 var(--body);color:#f4e9cd;opacity:.55;pointer-events:none;z-index:2}
 /* Spielstand-Sicherung */
 .frcode.cs b{font-size:27px;letter-spacing:.08em}.cs-bad{color:#b3261e;font-weight:700}.cs-first{margin-bottom:12px;padding:10px;border:3px dashed #17121f;border-radius:14px;background:#fffaf0}.cs-first .wr-h{margin-top:0}.cs-first{color:#17121f}.inv-err.cs-note{color:inherit;opacity:.8}#frBody .cp-note{color:#f4e9cd;opacity:.9}#frBody .cp-note.cs-bad{color:#ff8a7e;opacity:1}
@@ -1087,7 +1097,7 @@ body.in-coup #toast{top:14%;font-size:clamp(17px,5vw,26px)}body.in-coup #toast s
   <div class="h-top">
     <div class="h-card"><small id="hPhase"></small><b id="hGoal"></b><ul id="hTasks"></ul></div>
     <div class="h-side"><button id="hPause" class="icon" aria-label="Pause">II</button>
-      <div class="h-alarm" id="hAlarmBox" data-s="0"><span>ALARM</span><div class="h-bar"><i id="hAlarm"></i></div><em id="hStage">Stufe 0</em><small id="hCams" data-s="on">Kameras aktiv</small></div><div id="hHp" hidden></div><canvas id="hMap" width="192" height="192" aria-label="Minimap"></canvas></div>
+      <div class="h-alarm" id="hAlarmBox" data-s="0"><span>ALARM</span><div class="h-bar"><i id="hAlarm"></i></div><em id="hStage">Stufe 0</em><small id="hNote" hidden></small><small id="hCams" data-s="on">Kameras aktiv</small></div><div id="hHp" hidden></div><canvas id="hMap" width="192" height="192" aria-label="Minimap"></canvas></div>
   </div>
   <div id="hVault" hidden><b id="hTime">20,0</b><span><i class="coin"></i><em id="hLoot">0</em></span></div>
   <div id="hDrill" hidden><span>BOHRER</span><div><i id="hDrillBar"></i></div></div>
@@ -1095,7 +1105,7 @@ body.in-coup #toast{top:14%;font-size:clamp(17px,5vw,26px)}body.in-coup #toast s
   <div id="hArrow" hidden>➤</div><div id="hThreats"><i hidden>➤</i><i hidden>➤</i><i hidden>➤</i></div>
   <div id="hMini" hidden></div>
   <div class="h-btns">
-    <div id="hHit"></div><div id="hDmgDir"></div><button id="hbD" class="hb shoot" hidden><i id="hbAmmo"></i><i id="hbRl" hidden><u></u><b id="hbRlT"></b></i><canvas id="hbDw" class="wic" width="132" height="76"></canvas><small>Zielen</small></button>
+    <div id="hHit"></div><div id="hDmgDir"></div><button id="hbD" class="hb shoot" hidden><i id="hbAmmo"></i><i id="hbRes" hidden></i><i id="hbRl" hidden><u></u><b id="hbRlT"></b></i><canvas id="hbDw" class="wic" width="132" height="76"></canvas><small>Zielen</small></button>
     <button id="hbS" class="hb spec" hidden><span id="hbSi">💥</span><small id="hbSt">Spezial</small></button>
     <button id="hbC" class="hb threat" hidden><canvas id="hbCw" class="wic" width="132" height="76"></canvas><small id="hbCt">Bedrohen</small></button>
     <button id="hbB" class="hb sneak"><span id="hbBi">🥷</span><small id="hbBt">Schleichen</small></button>
@@ -1119,7 +1129,7 @@ body.in-coup #toast{top:14%;font-size:clamp(17px,5vw,26px)}body.in-coup #toast s
 <div id="chHud" class="layer" hidden><div class="ch-top"><div class="ch-prog"><span id="chDist"></span><div><i id="chBar"></i></div></div><div id="chHp"></div><button id="chPause" class="icon" aria-label="Pause">II</button></div><div id="chLanes" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="chHint"></div><button id="chFire" hidden><b>FEUER</b><small id="chFireW"></small></button></div>
 <div id="pause" class="veil" hidden><div class="sheet"><h2>Pause</h2><p>Die Polizei macht auch kurz Pause. Angeblich.</p><div class="btns"><button id="btnResume" class="cta">WEITER</button><button id="btnSkipCoup" class="ghost" hidden>Preview: direkt zur Flucht</button><button id="btnQuit" class="ghost">Menü</button></div></div></div>
 <div id="busted" class="veil" hidden><div class="sheet"><h2 id="bTitle">ERWISCHT!</h2><p id="bLine"></p><div class="stats"><span>Strecke</span><b id="bDist">0 m</b><span>Münzen eingesackt</span><b id="bCoins">0</b><span>Punkte</span><b id="bScore">0</b></div><p id="bUnlock" hidden></p><div class="btns"><button id="btnRetry" class="cta">NOCHMAL</button><button id="btnMenu1" class="ghost">Menü</button></div></div></div>
-<div id="pay" class="veil" hidden><div class="sheet"><h2 id="pTitle">ABKASSIERT</h2><p id="pLine"></p><div class="stats"><span>Beute</span><b id="pLoot">0</b><span>Crib-Bonus</span><b id="pBonus">0</b><span>Lage</span><b id="pHeat">Ruhig</b><span>Ansehen</span><b id="pRep">0</b></div><div id="pRank" class="loot"></div><div class="btns"><button id="btnPayAgain" class="cta">NOCH EIN COUP</button><button id="btnPayCrib" class="ghost">Weiter</button></div></div></div>
+<div id="pay" class="veil" hidden><div class="sheet"><h2 id="pTitle">ABKASSIERT</h2><p id="pLine"></p><div class="stats"><span>Beute</span><b id="pLoot">0</b><span>Crib-Bonus</span><b id="pBonus">0</b><span>Alarm</span><b id="pAlarm">Stufe 0</b><span>Lage</span><b id="pHeat">Ruhig</b><span>Ansehen</span><b id="pRep">0</b></div><div id="pRank" class="loot"></div><div class="btns"><button id="btnPayAgain" class="cta">NOCH EIN COUP</button><button id="btnPayCrib" class="ghost">Weiter</button></div></div></div>
 <div id="win" class="veil" hidden><div class="sheet"><h2 id="wTitle">ENTKOMMEN!</h2><p id="wLine"></p><div class="stats"><span>Münzen eingesackt</span><b id="wCoins">0</b><span>Fluchtbonus</span><b id="wBonus">0</b><span>Punkte</span><b id="wScore">0</b></div><div id="wLoot" class="loot"></div><p id="wUnlock" hidden></p><div class="btns"><button id="btnNext" class="cta">NÄCHSTER COUP</button><button id="btnMenu2" class="ghost">Menü</button></div></div></div>
 
 <script>
@@ -1194,15 +1204,15 @@ const ITEMS = {
 // stun: betäubt statt auszuschalten · spread: trifft alle im Streukegel · fear: wer den Knall sieht, nimmt die Hände hoch
 const WEAPONS = {
   // dmg Schaden je Treffer, pel Schrote je Schuss, cool Pause zwischen zwei Schüssen, mag Magazin, rl Nachladezeit, jit Streuung bei Dauerfeuer, two = zweihändig
-  pistol: { name: 'Neuner', tag: 'Die treue 9 mm. Macht, was sie soll, und fragt nicht nach.', price: 0, dmg: 2, noise: 26, cool: .3, range: 10, vol: 1, mag: 9, rl: 1.1, col: '#8d93a6' },
-  taser: { name: 'Zitteraal', tag: 'Leise und ohne Leichen: legt jeden für ein paar Sekunden lahm.', price: 700, dmg: 0, noise: 5, cool: .9, range: 5, vol: .3, stun: 12, mag: 2, rl: 1.6, col: '#f2d21f' },
-  silent: { name: 'Flüsterer', tag: 'Schalldämpfer drauf. Die Nachbarn schlafen einfach weiter.', price: 950, dmg: 2, noise: 6, cool: .34, range: 9, vol: .25, mag: 9, rl: 1.1, col: '#4a4e5c' },
-  revolver: { name: 'Dicke Berta', tag: 'Sechs Argumente. Jedes davon sitzt wie ein Hammer.', price: 1400, dmg: 5, noise: 34, cool: .62, range: 12, vol: 1.3, fear: 9, mag: 6, rl: 1.7, col: '#c9a227' },
-  shotgun: { name: 'Abgesägte', tag: 'Zwei Läufe, sechs Schrote pro Schuss. Aus der Nähe verheerend.', price: 1900, dmg: 1.5, pel: 6, spread: .3, noise: 42, cool: .5, range: 6.5, vol: 1.5, mag: 2, rl: 1.5, col: '#8a5a3a' },
-  uzi: { name: 'Nähmaschine', tag: 'Kleine MP, großes Mundwerk. Leert das Magazin in gut zwei Sekunden.', price: 1700, dmg: .85, noise: 24, cool: .08, range: 8.5, vol: .7, jit: .09, mag: 28, rl: 1.4, auto: true, col: '#565b6b' },
-  pump: { name: 'Pumpe', tag: 'Zweihändige Pumpgun. Acht Schrote, fünf Schuss, null Diskussion.', price: 2400, dmg: 1.7, pel: 8, spread: .25, noise: 42, cool: .78, range: 8, vol: 1.6, mag: 5, rl: 2, two: true, col: '#6a4a2e' },
-  ak: { name: 'Kalle', tag: 'Zweihändiges Sturmgewehr. Hält drauf, bis keiner mehr steht.', price: 3200, dmg: 1.5, noise: 38, cool: .115, range: 13, vol: 1.1, jit: .045, mag: 30, rl: 1.9, two: true, auto: true, col: '#7a5a3a' },
-  rifle: { name: 'Fernglas', tag: 'Zweihändiges Jagdgewehr mit Zielfernrohr. Geht durch alle, die hintereinander stehen.', price: 3600, dmg: 11, noise: 40, cool: 1.1, range: 20, vol: 1.7, pierce: true, mag: 4, rl: 2.1, two: true, col: '#3f5a46' },
+  pistol: { name: 'Neuner', tag: 'Die treue 9 mm. Macht, was sie soll, und fragt nicht nach.', price: 0, dmg: 2, noise: 26, cool: .3, range: 10, vol: 1, mag: 9, res: 3, rl: 1.1, col: '#8d93a6' },
+  taser: { name: 'Zitteraal', tag: 'Leise und ohne Leichen: legt jeden für ein paar Sekunden lahm.', price: 700, dmg: 0, noise: 5, cool: .9, range: 5, vol: .3, stun: 12, mag: 2, res: 3, rl: 1.6, col: '#f2d21f' },
+  silent: { name: 'Flüsterer', tag: 'Schalldämpfer drauf. Die Nachbarn schlafen einfach weiter.', price: 950, dmg: 2, noise: 6, cool: .34, range: 9, vol: .25, mag: 9, res: 3, rl: 1.1, col: '#4a4e5c' },
+  revolver: { name: 'Dicke Berta', tag: 'Sechs Argumente. Jedes davon sitzt wie ein Hammer.', price: 1400, dmg: 5, noise: 34, cool: .62, range: 12, vol: 1.3, fear: 9, mag: 6, res: 3, rl: 1.7, col: '#c9a227' },
+  shotgun: { name: 'Abgesägte', tag: 'Zwei Läufe, sechs Schrote pro Schuss. Aus der Nähe verheerend.', price: 1900, dmg: 1.5, pel: 6, spread: .3, noise: 42, cool: .5, range: 6.5, vol: 1.5, mag: 2, res: 5, rl: 1.5, col: '#8a5a3a' },
+  uzi: { name: 'Nähmaschine', tag: 'Kleine MP, großes Mundwerk. Leert das Magazin in gut zwei Sekunden.', price: 1700, dmg: .85, noise: 24, cool: .08, range: 8.5, vol: .7, jit: .09, mag: 28, res: 2, rl: 1.4, auto: true, col: '#565b6b' },
+  pump: { name: 'Pumpe', tag: 'Zweihändige Pumpgun. Acht Schrote, fünf Schuss, null Diskussion.', price: 2400, dmg: 1.7, pel: 8, spread: .25, noise: 42, cool: .78, range: 8, vol: 1.6, mag: 5, res: 3, rl: 2, two: true, col: '#6a4a2e' },
+  ak: { name: 'Kalle', tag: 'Zweihändiges Sturmgewehr. Hält drauf, bis keiner mehr steht.', price: 3200, dmg: 1.5, noise: 38, cool: .115, range: 13, vol: 1.1, jit: .045, mag: 30, res: 2, rl: 1.9, two: true, auto: true, col: '#7a5a3a' },
+  rifle: { name: 'Fernglas', tag: 'Zweihändiges Jagdgewehr mit Zielfernrohr. Geht durch alle, die hintereinander stehen.', price: 3600, dmg: 11, noise: 40, cool: 1.1, range: 20, vol: 1.7, pierce: true, mag: 4, res: 3, rl: 2.1, two: true, col: '#3f5a46' },
 };
 const wStats = w => [['Schaden', w.stun ? .12 : clamp(w.dmg * (w.pel || 1) / 13, .08, 1)], ['Lautstärke', w.noise / 42], ['Tempo', clamp(1 - (w.cool - .08) / 1.1, .08, 1)], ['Reichweite', w.range / 20], ['Magazin', clamp(w.mag / 30, .07, 1)]];
 const wNote = w => (w.two ? 'Zweihand · ' : '') + (w.stun ? 'Betäubt statt auszuschalten' : w.pierce ? 'Durchschlägt mehrere Gegner' : w.pel ? 'Schrot: viele Treffer aus der Nähe' : w.auto ? 'Dauerfeuer, solange du hältst' : w.fear ? 'Wer den Knall sieht, zuckt zusammen' : w.noise < 12 ? 'Schreckt niemanden auf' : 'Solide in jeder Lage');
@@ -1248,7 +1258,7 @@ const UPG_PRICE = [150, 300, 600, 1200];
 
 /* ================= Spielstand ================= */
 const SAVE_KEY = PREVIEW ? 'abgang.preview.v1' : 'abgang.save.v1';
-const save = { coins: 0, level: 1, best: 0, unlocked: ['rico'], char: 'rico', mute: false, stamp: 0, cleared: {}, perfect: {}, gems: {}, gemBonus: {}, gad: { shield: 1, jet: 1, revive: 1, x2: 1 }, upg: {}, equip: {}, gfx: '', items: ['jet'], item: 'jet', weapons: ['pistol'], weapon: 'pistol', outfits: ['std'], outfit: 'std', dog: { love: 0, fed: 0 }, gift: false, cards: 0, coup: 'bank', radio: 0, snack: 0, chased: 0, gstat: {}, crib: { lvl: 1, furn: {}, pet: 'brosel' }, rep: 0, coups: 0, nick: '', uid: '', code: '', guests: 2, online: 1, av: null, avDone: 0, specials: [], special: '', heat: {}, gave: ['', 0], got: ['', 0], wear: { hat: '', top: '', pants: '' }, own: { hat: [], top: [], pants: [] } };
+const save = { coins: 0, level: 1, best: 0, unlocked: ['rico'], char: 'rico', mute: false, stamp: 0, cleared: {}, perfect: {}, gems: {}, gemBonus: {}, gad: { shield: 1, jet: 1, revive: 1, x2: 1 }, upg: {}, equip: {}, gfx: '', items: ['jet'], item: 'jet', weapons: ['pistol'], weapon: 'pistol', mags: 8, stars: {}, outfits: ['std'], outfit: 'std', dog: { love: 0, fed: 0 }, gift: false, cards: 0, coup: 'bank', radio: 0, snack: 0, chased: 0, gstat: {}, crib: { lvl: 1, furn: {}, pet: 'brosel' }, rep: 0, coups: 0, nick: '', uid: '', code: '', guests: 2, online: 1, av: null, avDone: 0, specials: [], special: '', heat: {}, gave: ['', 0], got: ['', 0], wear: { hat: '', top: '', pants: '' }, own: { hat: [], top: [], pants: [] } };
 function mergeSave(s) {
   if (!s || typeof s !== 'object') return;
   const stamp = +s.stamp || 0, newer = stamp > save.stamp;
@@ -1275,6 +1285,7 @@ function mergeSave(s) {
   { const ok = v => typeof v === 'string' && v !== 'std' && !!OUTFITS[v], so = s.own && typeof s.own === 'object' ? s.own : null, sw = s.wear && typeof s.wear === 'object' ? s.wear : null, cur = save.own || {}, cw = save.wear || {}, own = {}, wear = {};
     for (const k of WEAR_KEYS) { own[k] = (cur[k] || []).filter(ok); for (const id of (so && Array.isArray(so[k]) ? so[k] : []).concat(save.outfits)) if (ok(id) && !own[k].includes(id)) own[k].push(id); const v = sw ? sw[k] : cw[k] || save.outfit; wear[k] = ok(v) && own[k].includes(v) ? v : ''; }
     save.own = own; save.wear = wear; }
+  save.mags = isFinite(s.mags) && s.mags !== null && s.mags !== undefined ? clamp(s.mags | 0, 0, 99) : 8; save.stars = {}; if (s.stars && typeof s.stars === 'object') for (const k of ['bank', 'poker', 'gas', 'meet', 'juwel', 'club', 'hafen']) { const v = s.stars[k] | 0; if (v > 0) save.stars[k] = v & 7; }
   save.heat = {}; if (s.heat && typeof s.heat === 'object') for (const k of ['bank', 'poker', 'gas', 'meet', 'duel', 'juwel', 'club', 'hafen']) { const h = s.heat[k]; if (Array.isArray(h) && isFinite(h[0]) && isFinite(h[1])) save.heat[k] = [clamp(h[0] | 0, 0, 3), +h[1]]; }
   save.qseen = s.qv === 2 && typeof s.qseen === 'string' ? s.qseen.replace(/[^01]/g, '').slice(0, 3000) : ''; save.qv = 2; save.freewin = Array.isArray(s.freewin) && s.freewin.length === 2 ? [String(s.freewin[0]).slice(0, 20), clamp(s.freewin[1] | 0, 0, 100000)] : ['', 0]; save.sid = typeof s.sid === 'string' && /^[A-HJ-NP-Z2-9]{8}$/.test(s.sid) ? s.sid : save.sid || ''; save.emotes = (Array.isArray(s.emotes) ? s.emotes : []).filter((k, i, a) => typeof k === 'string' && k.length < 12 && a.indexOf(k) === i).slice(0, 40); save.twdeck = Array.isArray(s.twdeck) ? s.twdeck.filter(k => typeof k === 'string').slice(0, 8) : null; save.lseen = (Array.isArray(s.lseen) ? s.lseen : []).filter((v, i, a) => Number.isInteger(v) && v >= 0 && v < 2000 && a.indexOf(v) === i).slice(0, 2000); /* neuer Fragentopf: die Merkliste fängt einmal von vorn an */ save.gave = Array.isArray(s.gave) && typeof s.gave[0] === 'string' ? [s.gave[0].slice(0, 20), clamp(s.gave[1] | 0, 0, 1e6)] : ['', 0]; save.got = Array.isArray(s.got) && typeof s.got[0] === 'string' ? [s.got[0].slice(0, 20), clamp(s.got[1] | 0, 0, 1e6)] : ['', 0];
   save.online = s.online === 0 ? 0 : 1; save.av = avClean(s.av); save.avDone = s.avDone !== undefined ? (s.avDone ? 1 : 0) : s.gift ? 1 : 0; /* wer schon vor dem Editor gespielt hat, behält seinen Look und wird nicht gefragt */ save.specials = (Array.isArray(s.specials) ? s.specials : []).filter((k, i, a) => SPECIALS[k] && a.indexOf(k) === i); save.special = save.specials.includes(s.special) ? s.special : save.specials[0] || '';
@@ -1297,7 +1308,7 @@ const RANKS = [[0, 'Niemand'], [15, 'Kleinganove'], [60, 'Hehler'], [150, 'Profi
 const rankOf = r => { let i = 0; while (i < RANKS.length - 1 && r >= RANKS[i + 1][0]) i++; return { i, name: RANKS[i][1], next: RANKS[i + 1] || null }; };
 // jedes Gerät bekommt einmal eine Kennung und einen Crib-Code. Über den Code finden Freunde später deine Crib.
 function idInit() { const mk = (n, abc) => { let o = ''; for (let i = 0; i < n; i++) o += abc[Math.random() * abc.length | 0]; return o; }; let ch = false; if (!save.uid) { save.uid = mk(8, 'abcdefghijklmnopqrstuvwxyz0123456789'); ch = true; } if (!save.code) { save.code = mk(5, 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'); ch = true; } return ch; }
-if (PREVIEW) { save.emotes = ['fart', 'heart', 'cool', 'dance', 'sleep', 'clown', 'cry', 'fire', 'party', 'money', 'salute', 'crown']; save.specials = Object.keys(SPECIALS); save.special = save.special || 'nade'; for (const k of WEAR_KEYS) save.own[k] = Object.keys(OUTFITS).filter(i => i !== 'std'); save.rep = Math.max(save.rep | 0, 2000); save.weapons = Object.keys(WEAPONS); save.outfits = Object.keys(OUTFITS); save.level = MAXLV; save.unlocked = CHARS.map(c => c.id); save.coins = Math.max(save.coins, 99999); for (const k in GADGETS) save.gad[k] = Math.max(save.gad[k] | 0, 9); save.items = Object.keys(ITEMS); }
+if (PREVIEW) { save.mags = 99; save.emotes = ['fart', 'heart', 'cool', 'dance', 'sleep', 'clown', 'cry', 'fire', 'party', 'money', 'salute', 'crown']; save.specials = Object.keys(SPECIALS); save.special = save.special || 'nade'; for (const k of WEAR_KEYS) save.own[k] = Object.keys(OUTFITS).filter(i => i !== 'std'); save.rep = Math.max(save.rep | 0, 2000); save.weapons = Object.keys(WEAPONS); save.outfits = Object.keys(OUTFITS); save.level = MAXLV; save.unlocked = CHARS.map(c => c.id); save.coins = Math.max(save.coins, 99999); for (const k in GADGETS) save.gad[k] = Math.max(save.gad[k] | 0, 9); save.items = Object.keys(ITEMS); }
 const gemBits = lv => { const v = save.gems[lv] | 0; return (v & 1) + (v >> 1 & 1) + (v >> 2 & 1); };
 const gemTotal = () => { let n = 0; for (const lv in save.gems) n += gemBits(lv); return n; };
 const powDur = k => POW[k].dur * (1 + .2 * (save.upg[k] | 0));
@@ -1532,7 +1543,7 @@ function setMute(m) { save.mute = m; if (AU.master) AU.master.gain.value = m ? 0
 
 /* ================= Renderer, Licht, Schatten ================= */
 // Version dieser Datei, wird beim Bauen eingesetzt und steht klein im Menü: So sieht man sofort, welcher Stand gerade läuft.
-const BF_VERSION = 'v44';
+const BF_VERSION = 'v46';
 // Manche Ansichten (Datei-Vorschau, alte Geräte) geben keine 3D-Fläche her. Dann läuft alles Flache weiter (Menü, Crib, alle Spiele dort), nur Coups, Duell und Fluchtfahrt nicht.
 let NO3D = false, renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true, powerPreference: 'high-performance' }); }
@@ -3933,12 +3944,17 @@ function setGhost(on) {
   if (!!rig.ghost === on) return; rig.ghost = on;
   rig.root.traverse(o => { if (!o.isMesh) return; if (on) { o.userData.mat0 = o.material; o.userData.cs0 = o.castShadow; o.material = o.isSkinnedMesh ? GHOST.skin : GHOST.mat; o.castShadow = false; } else if (o.userData.mat0) { o.material = o.userData.mat0; o.castShadow = o.userData.cs0; o.userData.mat0 = null; } });
 }
+// Aussehen einer Figur: Charakter, einzeln gewählte Kleidung und der Avatar (Hautton, Haare). Gilt für die eigene Figur und im Teamduell für die der Mitspieler.
+function charStyle(id, W, av) {
+  W = W || {}; const c = CHARS.find(c => c.id === id) || CHARS[0]; let st = STYLES[c.id]; const ok = av && c.id === CHARS[0].id && AV_SKIN[av.skin] !== undefined && AV_HCOL[av.hc];
+  if (ok && st.face) { const hcol = parseInt(AV_HCOL[av.hc].slice(1), 16), face = Object.assign({}, st.face, { skin: AV_SKIN[av.skin], buzz: hcol, brow: Object.assign({}, st.face.brow, { col: hcol }) }); if (av.hair === 'glatze') delete face.buzz; st = Object.assign({}, st, { face }); } // Hautton des Avatars auch in 3D
+  if ((OUTFITS[W.top] || OUTFITS[W.pants]) && st.outfit) { const ov = {}; if (OUTFITS[W.top]) ov.top = OUTFITS[W.top].top; if (OUTFITS[W.pants]) ov.pants = OUTFITS[W.pants].pants; st = Object.assign({}, st, { outfit: Object.assign({}, st.outfit, ov) }); }
+  return st;
+}
 function setChar(id) {
   const W = save.wear || {}, avS = save.av && id === CHARS[0].id ? save.av.skin : -1, fit = (OUTFITS[W.top] ? W.top : '') + '/' + (OUTFITS[W.pants] ? W.pants : '') + '/' + avS + (avS >= 0 ? '/' + save.av.hc + save.av.hair : ''); // Oberteil und Hose einzeln
   if (rig) { if (rig.id === id && rig.fit === fit) return; setGhost(false); freeChar(rig); }
-  const c = CHARS.find(c => c.id === id) || CHARS[0]; let st = STYLES[c.id];
-  if (avS >= 0 && st.face) { const hcol = parseInt(AV_HCOL[save.av.hc].slice(1), 16), face = Object.assign({}, st.face, { skin: AV_SKIN[avS], buzz: hcol, brow: Object.assign({}, st.face.brow, { col: hcol }) }); if (save.av.hair === 'glatze') delete face.buzz; st = Object.assign({}, st, { face }); } // Hautton des Avatars auch in 3D
-  if ((OUTFITS[W.top] || OUTFITS[W.pants]) && st.outfit) { const ov = {}; if (OUTFITS[W.top]) ov.top = OUTFITS[W.top].top; if (OUTFITS[W.pants]) ov.pants = OUTFITS[W.pants].pants; st = Object.assign({}, st, { outfit: Object.assign({}, st.outfit, ov) }); }
+  const c = CHARS.find(c => c.id === id) || CHARS[0], st = charStyle(id, W, save.av);
   rig = buildChar(st); rig.fit = fit; rig.id = c.id; rig.trick = c.trick; rig.pose = c.pose; scene.add(rig.root);
 }
 function burstNotes(x, y, z, n, spread) {
@@ -4170,7 +4186,7 @@ function showWin() {
   $('btnNext').textContent = APP.on ? 'NÄCHSTER COUP' : lv < MAXLV ? 'NÄCHSTER COUP' : 'NOCHMAL';
   unlockHint('wUnlock'); show('win', true); show('hud', false); sfx.win(); if (loot.length) sfx.chest();
 }
-function setPaused(p) { if (G.state !== 'run' && G.state !== 'heist' && G.state !== 'chase') return; if (G.state === 'heist') { if (H.over) return; hJoyEnd(); H.keys = {}; } G.paused = p; show('pause', p); SONG.on = !p; sirenMix(0, 0); G.mixT = 0; if (AU.jetG) AU.jetG.gain.value = 0; }
+function setPaused(p) { if (G.state !== 'run' && G.state !== 'heist' && G.state !== 'chase') return; if (G.state === 'heist') { if (H.over) return; hJoyEnd(); H.keys = {}; if (TD.on) { show('pause', p); return; } /* online läuft die Partie weiter */ } G.paused = p; show('pause', p); SONG.on = !p; sirenMix(0, 0); G.mixT = 0; if (AU.jetG) AU.jetG.gain.value = 0; }
 
 /* ================= Eingabe ================= */
 function act(a) {
@@ -4252,7 +4268,7 @@ $('crewAct').onclick = () => {
 $('btnGfx').onclick = () => { audioInit(); sfx.click(); qual = qual === 'high' ? 'mid' : qual === 'mid' ? 'low' : 'high'; save.gfx = qual; persist(); applyQuality(); toast('Grafik ' + QUAL[qual].label, qual === 'high' ? 'Schatten in voller Schärfe' : qual === 'mid' ? 'Ausgewogen' : 'Ohne Schatten, schont den Akku'); };
 $('btnSound').onclick = () => { audioInit(); setMute(!save.mute); persist(); sfx.click(); };
 $('btnPause').onclick = () => setPaused(true); $('btnResume').onclick = () => { audioInit(); setPaused(false); };
-$('btnQuit').onclick = goMenu; $('btnMenu1').onclick = goMenu; $('btnMenu2').onclick = goMenu;
+$('btnQuit').onclick = () => TD.on ? tdQuit() : goMenu(); $('btnMenu1').onclick = goMenu; $('btnMenu2').onclick = goMenu;
 $('btnRetry').onclick = () => { sfx.click(); if (JAGD.on && JAGD.fail) chaseStart(); else startEscape(); }; $('chPause').onclick = () => setPaused(true); $('chFire').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); chaseFire(); }); // nach einem Totalschaden geht es direkt wieder ans Steuer $('btnNext').onclick = () => { if (L.level < MAXLV) curLv = L.level + 1; if (APP.on) { sfx.click(); goMenu(); go('COUP', true); } else startCoup(); }; // nach der Flucht zurück an die Coup-Auswahl
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (G.state === 'run' || G.state === 'heist') setPaused(true); else { sirenMix(0, 0); if (AU.jetG) AU.jetG.gain.value = 0; } } });
 
@@ -4927,7 +4943,7 @@ function boot() {
   makeActors(); setChar(save.char); applyQuality(); setMute(save.mute);
   if (PREVIEW) { document.title = 'Big Fart · Preview'; document.querySelector('.brand p').textContent = 'PREVIEW · ALLES FREI'; }
   goMenu(); initCloud(); csInit();
-  window.__game = { BF_VERSION, NO3D, twStart4, twInvite4, twNames, freePay, FREE_CAP, pkInvite, pkView, pkRemote, pkCloseRemote, pkKey, HQ, hubPace, CS, csLoad, csPush, csSid, csInit, csFmt, cribCovered, RQ, rqAsk, rqAnswer, rqCancel, rqHere, rqPick, rqRunning, c4Invite, muInvite, twInvite, piaInvite, qzInvite, knInvite, mmInvite, lgInvite, knStart, netRejoin, roomLast, roomMark, netAway, EMOTES, EMO, EMO_FREE, emoDo, emoBuy, emoOwn, emoPose, TW, TW_CARDS, TW_KEYS, TW_PICK, twNew, twStep, twPlay, twAi, twStart, twQuit, twDeck, twMine, twDraw, twView, twTick, LG, LG_WORDS, LG_RAW, lgStart, lgPass, lgPassNext, lgPause, lgEnd, lgQuit, lgPick, lgOpenCard, lgTick, MU, MU_ADJ, MU_MILLS, muNew, muAct, muBrain, muMoves, muTakes, muCount, muStart, muOpen, muTap, muQuit, muPub, muClean, C4, c4Start, c4Drop, c4Bot, c4Win, c4Row, c4Mine, c4Quit, cribBusy, invJoin, invCheck, JAGD, chaseTick, INV, invLink, PIA_SONGS, drawDude, AV, qzStart, qzPick, qzPool, qzSeen, qzAnswer, qzMine, qzQuit, QZ_CATS, MAU, QZ, mmNew, mmAct, mmBrain, mmPub, mmCan, mmStart, mmQuit, mmClean, mmTake, PIA, piaStart, piaPress, piaChart, piaTick, piaOff, TRD, trOffer, heatOf, heatAdd, heatTip, heatKey, HEAT_STEP, CLIST, gaveToday, gotToday, IMP_PROPS, IMP_MINI, impSee, impMiniOpen, impMiniWin, impMiniClose, AV, avOpen, SPECIALS, duelSpecial, duelStart, duelName, netCloud, cribOf, knSettle, frOpen2: () => frOpen(), IMP, IMP_CFG, IMP_SPOTS, IMP_ROOMS, impStart, impAct, impTick, impOff, impPath, impOk, impP: id => impP(id), wearUI, piecePrice, dudeLook, TBL, KN_CATS, knScore, knAct, knBrain, knNew, knStart, knRender, knTotal, tblTick, tblOff, NET, netOpen, netClose, netEmit, netLocal, RANKS, rankOf, coupPay, frOpen, cribSayOut, CRIB_LV, FURN, PETS, CSLOT, cribVal, cribFree, cribCol, JAGD, chaseFire, chaseStart, chaseAct, chaseOff, INTRO, SET, INTRO_FOR, INTRO_POOL, introPick, renderer, G, P, L: () => L, tick, render: () => renderer.render(scene, camera), act, obstacles: () => obstacles, coins: () => coins, gems: () => gems, pows: () => pows, startCoup, setupLevel, save, laneX, sectionAt, speedAt, inTunnel, elev, airAt, GEN, scene, camera, skipIntro, activate, goMenu, setLv: v => { curLv = v; }, sun, INTRO, SET, C, AU, SONG, rig: () => rig, cop: () => copRig, OB, beginRun, audio: { musicStep, sirenMix, musicMix, sfx }, setChar, useItem, ITEMS, CHARS, AZ, flow, CRE, POW, hook: () => hook, itemInit, H, startHeist: id => { hideAll(); H.pick = id || 'bank'; heistStart(); }, startEscape, APP, go, hubFrame, CRIB, SHOP, SKY, TABLE, CARD_GAMES, cribAct, tableStart, tableMove, shopOpen, bagOpen, WEAPONS, OUTFITS, dudeLook, heistOff, PK, pkOpen, pkAct, pkTick, pkEval, pkDeal, pkClose, pkStrength, COUPS, coupOpen, cribPanel, cribClose, pokerSit, MENU, RADIO, hx: { hDodge, hReload, hReloadTry, hFire, hGangWake, hHurt, hCow, hBail, hAim, hRetry2: hRetry, hReset, hPhase, hTaskDone, hGetGun, hDrillStart, hThreat, hShoot, hPressA, hMiniHit, hDescend, hFinish, hRetry, hSee, hPath, hPush, COUPS } };
+  window.__game = { hAlarm, hReload, hMelee, hSee, copSend, copTick, ammoSettle, ammoPlace, wCarry, perk, perkSet, starsAll, PERKS, COP_DEFS, hFire, hHurt, netEmit, setPaused, G, TD, tdStart, tdInvite, tdEnter, tdAlive, MEET_MAPS, BF_VERSION, NO3D, twStart4, twInvite4, twNames, freePay, FREE_CAP, pkInvite, pkView, pkRemote, pkCloseRemote, pkKey, HQ, hubPace, CS, csLoad, csPush, csSid, csInit, csFmt, cribCovered, RQ, rqAsk, rqAnswer, rqCancel, rqHere, rqPick, rqRunning, c4Invite, muInvite, twInvite, piaInvite, qzInvite, knInvite, mmInvite, lgInvite, knStart, netRejoin, roomLast, roomMark, netAway, EMOTES, EMO, EMO_FREE, emoDo, emoBuy, emoOwn, emoPose, TW, TW_CARDS, TW_KEYS, TW_PICK, twNew, twStep, twPlay, twAi, twStart, twQuit, twDeck, twMine, twDraw, twView, twTick, LG, LG_WORDS, LG_RAW, lgStart, lgPass, lgPassNext, lgPause, lgEnd, lgQuit, lgPick, lgOpenCard, lgTick, MU, MU_ADJ, MU_MILLS, muNew, muAct, muBrain, muMoves, muTakes, muCount, muStart, muOpen, muTap, muQuit, muPub, muClean, C4, c4Start, c4Drop, c4Bot, c4Win, c4Row, c4Mine, c4Quit, cribBusy, invJoin, invCheck, JAGD, chaseTick, INV, invLink, PIA_SONGS, drawDude, AV, qzStart, qzPick, qzPool, qzSeen, qzAnswer, qzMine, qzQuit, QZ_CATS, MAU, QZ, mmNew, mmAct, mmBrain, mmPub, mmCan, mmStart, mmQuit, mmClean, mmTake, PIA, piaStart, piaPress, piaChart, piaTick, piaOff, TRD, trOffer, heatOf, heatAdd, heatTip, heatKey, HEAT_STEP, CLIST, gaveToday, gotToday, IMP_PROPS, IMP_MINI, impSee, impMiniOpen, impMiniWin, impMiniClose, AV, avOpen, SPECIALS, duelSpecial, duelStart, duelName, netCloud, cribOf, knSettle, frOpen2: () => frOpen(), IMP, IMP_CFG, IMP_SPOTS, IMP_ROOMS, impStart, impAct, impTick, impOff, impPath, impOk, impP: id => impP(id), wearUI, piecePrice, dudeLook, TBL, KN_CATS, knScore, knAct, knBrain, knNew, knStart, knRender, knTotal, tblTick, tblOff, NET, netOpen, netClose, netEmit, netLocal, RANKS, rankOf, coupPay, frOpen, cribSayOut, CRIB_LV, FURN, PETS, CSLOT, cribVal, cribFree, cribCol, JAGD, chaseFire, chaseStart, chaseAct, chaseOff, INTRO, SET, INTRO_FOR, INTRO_POOL, introPick, renderer, G, P, L: () => L, tick, render: () => renderer.render(scene, camera), act, obstacles: () => obstacles, coins: () => coins, gems: () => gems, pows: () => pows, startCoup, setupLevel, save, laneX, sectionAt, speedAt, inTunnel, elev, airAt, GEN, scene, camera, skipIntro, activate, goMenu, setLv: v => { curLv = v; }, sun, INTRO, SET, C, AU, SONG, rig: () => rig, cop: () => copRig, OB, beginRun, audio: { musicStep, sirenMix, musicMix, sfx }, setChar, useItem, ITEMS, CHARS, AZ, flow, CRE, POW, hook: () => hook, itemInit, H, startHeist: id => { hideAll(); H.pick = id || 'bank'; heistStart(); }, startEscape, APP, go, hubFrame, CRIB, SHOP, SKY, TABLE, CARD_GAMES, cribAct, tableStart, tableMove, shopOpen, bagOpen, WEAPONS, OUTFITS, dudeLook, heistOff, PK, pkOpen, pkAct, pkTick, pkEval, pkDeal, pkClose, pkStrength, COUPS, coupOpen, cribPanel, cribClose, pokerSit, MENU, RADIO, hx: { hDodge, hReload, hReloadTry, hFire, hGangWake, hHurt, hCow, hBail, hAim, hRetry2: hRetry, hReset, hPhase, hTaskDone, hGetGun, hDrillStart, hThreat, hShoot, hPressA, hMiniHit, hDescend, hFinish, hRetry, hSee, hPath, hPush, COUPS } };
   if (save.refund) { const r = save.refund; delete save.refund; save.stamp = Date.now(); persist(); setTimeout(() => toast('+' + r + ' MÜNZEN', 'Erstattung für alte Items'), 900); }
   if (TEST) { const l = $('loader'); if (l) l.remove(); } else requestAnimationFrame(frame);
 }
@@ -5150,7 +5166,8 @@ function hBuild(V, pl) {
       n.cone = hCone(g); n.icon = new THREE.Sprite(HI.q); n.icon.scale.setScalar(.8); n.icon.renderOrder = 9; g.add(n.icon); n.bar = new THREE.Sprite(HI.bar); n.bar.renderOrder = 9; g.add(n.bar); n.hpB = new THREE.Sprite(HI.hp); n.hpB.renderOrder = 9; n.hpB.visible = false; g.add(n.hpB); if (kind !== 'staff') hGangKit(g, n); B.npcs.push(n); };
     for (const d of V.guards) mkNpc('guard', d, HSTY[d.style] || HSTY.guard, 1.05);
     for (const d of V.staff) mkNpc('staff', d, HSTY[d.style] || (d.role === 'boss' ? HSTY.boss : HSTY.clerk), d.role === 'boss' ? 1.02 : .97);
-    for (const d of V.gang || []) mkNpc('gang', d, HSTY[d.style] || HSTY.goon, d.sc || 1.06);
+    for (const d of (V.gang || []).concat(COP_DEFS)) mkNpc('gang', d, HSTY[d.style] || HSTY.goon, d.sc || 1.06); // dazu fünf Polizisten in Reserve: sie kommen erst mit der Alarmstufe
+    ammoBuild(g, B);
     for (const c of V.cams) { const o = Object.assign({ kind: 'cam', det: 0 }, c); o.cone = hCone(g); const body = new THREE.Group(); add(g, body, c.x, 1.75, c.z); box(body, .22, .2, .42, 0, 0, .12, 0x15161b, { r: .3, m: .6 }); const lens = cyl(body, .07, .1, 0, 0, .36, 0x0a0a0c); lens.rotation.x = Math.PI / 2; o.led = box(body, .06, .06, .06, .08, .12, .3, 0x3dffb0, { basic: true }); o.led.userData.nc = true; o.body = body; B.cams.push(o); }
     // Wegweiser: schwebendes Zeichen über jedem Ziel
     for (let i = 0; i < 4; i++) { const m = new THREE.Group(), s = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false })); s.scale.setScalar(1.05); s.position.y = .75; s.renderOrder = 8; m.add(s); const q = new THREE.Mesh(GEO.gem, M(0xffd21f, { basic: true })); q.scale.set(.2, .3, .2); q.userData.nc = true; m.add(q); halo(m, 0, 0, 0, 1.6, 0xffd21f, .5); m.userData.s = s; m.userData.q = q; g.add(m); B.markers.push(m); }
@@ -5194,7 +5211,7 @@ const hs = {
   step() { tone(110, .04, 'sine', .05, 70); },
   sus(k) { tone(520 + k * 500, .05, 'sine', .05 + k * .05); },
   spot() { tone(880, .1, 'square', .13); tone(1320, .22, 'square', .13, 0, .09); tone(110, .35, 'sawtooth', .2, 55); noise(.08, .12, 3000); },
-  klaxon() { for (let i = 0; i < 3; i++) { tone(740, .16, 'sawtooth', .14, 0, i * .34); tone(560, .16, 'sawtooth', .14, 0, i * .34 + .17); } tone(70, .5, 'sine', .5, 40); },
+  klaxon() { for (let i = 0; i < 2; i++) { tone(587, .2, 'triangle', .09, 0, i * .44); tone(440, .22, 'triangle', .09, 0, i * .44 + .2); } tone(70, .5, 'sine', .32, 40); }, // weicher Zweiklang statt Säge
   camsOff() { tone(1300, .55, 'sawtooth', .13, 70); noise(.35, .18, 2200); [880, 660, 440].forEach((f, i) => tone(f, .09, 'square', .1, 0, .5 + i * .11)); tone(60, .4, 'sine', .4, 35, .5); },
   tick() { tone(1400, .03, 'square', .05); }, ok() { tone(784, .08, 'triangle', .15); tone(1175, .16, 'triangle', .15, 0, .07); }, bad() { tone(160, .22, 'sawtooth', .16, 90); noise(.1, .1, 600); },
   pad(i) { tone([392, 494, 587, 740][i], .22, 'triangle', .2); },
@@ -5223,11 +5240,11 @@ function hReset(cp) {
   const V = H.v, B = H.B, p = H.p;
   Object.assign(H, { over: false, done: false, mini: null, hold: 0, aimT: 0, target: null, drill: -1, vaultT: 0, loot: 0, lootN: 0, seen: 0, hitT: 0, fd: null, gun: false, coolT: 0, chan: 0, sayT: 0, dirty: true, t: 0, klax: 0, camT: 0, endT: 0, out: null });
   H.fireT = 0; H.drawT = 0; H.mz = null; H.lkx = 0; H.lkz = 0; H.hp = H.hpMax = (V.hp || 4) + (save.crib.lvl >= 5 ? 1 : 0) + ((save.coups | 0) < 3 ? 1 : 0); /* die ersten drei Coups: ein Leben geschenkt */ /* Crib-Stufe 5: ein Leben mehr */ H.hpDirty = true; H.ammo = H.weapon ? 0 : 0; H.reloadT = 0; H.lastShot = -1; H.noiseAcc = 0; H.invT = 0; H.rollT = 0; H.rollCd = 0; H.bufRoll = 0; H.bufFire = 0; H.stopT = 0; H.slowT = 0; H.konterT = 0; H.perfect = 0; H.rlTried = false; H.rlMax = 1; H.combo = 0; H.comboT = 0; H.kick[0] = H.kick[1] = 0; H.aimShow = false; H.aimN = null; H.aimA = 0; H.hudW = true; H.fire.held = false; H.fire.ang = null; H.mouse.down = false; H.x = {}; H.calm = false; H.busy = false; H.sit = false; H.gangFire = 0;
-  H.alarm = cp ? cp.alarm : 0; H.stage = stageOf(H.alarm); H.area = cp ? cp.area : 0; H.camsOff = cp ? cp.camsOff : false; H.lightK = cp ? cp.lightK : 1; H.weapon = WEAPONS[save.weapon] || WEAPONS.pistol; H.ammo = H.weapon.mag;
+  H.alarm = cp ? cp.alarm : 0; H.stage = stageOf(H.alarm); H.area = cp ? cp.area : 0; H.camsOff = cp ? cp.camsOff : false; H.lightK = cp ? cp.lightK : 1; H.weapon = WEAPONS[save.weapon] || WEAPONS.pistol; H.ammo = H.weapon.mag; H.pk = perkSet(); copReset(cp); if (H.pk.weste && !DUEL) { H.hp = ++H.hpMax; }
   H.tasks = V.tasks.map((t, i) => Object.assign({}, t, { done: cp ? cp.tasks[i] : false }));
   const sp = cp ? cp.pos : V.spawn; p.x = sp[0]; p.z = sp[1]; p.ang = sp[2]; p.vx = p.vz = 0; p.mv = 0; H.btn = {}; H.keys = {}; hJoyEnd();
   for (const id in H.doors) { const d = H.doors[id]; d.locked = d.d.kind === 'lock' ? !H.tasks.every(t => t.done) : d.d.kind === 'vault'; d.open = 0; d.r.off = false; if (d.d.kind === 'lock') { d.r.pass = !d.locked; d.r.led.material = M(d.locked ? 0xff2a3c : 0x3dffb0, { basic: true }); } if (d.d.kind === 'vault') { d.leaves[0].rotation.y = 0; d.r.pass = false; } }
-  hNavBuild(0); if (V.areas[1]) hNavBuild(1);
+  hNavBuild(0); if (V.areas[1]) hNavBuild(1); ammoReset();
   for (const n of H.npcs) {
     const d = n.def; n.a = d.a; Object.assign(n, { det: 0, wait: 0, cow: 0, cowMax: 1, lost: 0, route: null, rt: 0, mv: 0, ph: rand(6), cd: 0, pressed: false, lx: 0, lz: 0, aim: 0, fl: 0, see: false, hitT: 0, sx: undefined, fearT: 0, stunned: false }); n.hp = n.hpMax = d.hp || (n.kind === 'guard' ? 10 : 3);
     if (n.kind === 'guard') { n.x = d.path[0][0]; n.z = d.path[0][1]; n.pi = 1 % d.path.length; n.state = 'patrol'; n.range = 6.2 + H.df * .8; n.half = .62; n.ang = Math.atan2(d.path[n.pi][0] - n.x, d.path[n.pi][1] - n.z); }
@@ -5250,10 +5267,10 @@ function hGoal() {
 function hAlarm(n, why) {
   if (H.done || H.over) return; const s0 = H.stage; H.alarm = clamp(H.alarm + n, 0, 100); H.stage = stageOf(H.alarm);
   const b = $('hAlarmBox'); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
-  if (H.stage > s0) { G.shake = Math.max(G.shake, .5); flash('#ff2a3c', .28); hs.klaxon(); toast('ALARM-STUFE ' + H.stage, H.stage === 3 ? 'Vollalarm: die Polizei ist unterwegs' : why || ''); }
+  if (H.stage > s0) { G.shake = Math.max(G.shake, .5); flash('#ff2a3c', .28); hs.klaxon(); const lite = DUEL || copLite(); toast(H.stage === 3 ? 'VOLLALARM' : 'ALARM-STUFE ' + H.stage, lite ? (H.stage === 3 ? 'Vollalarm: die Polizei ist unterwegs' : why || '') : (why ? why + '. ' : '') + STAGE_MSG[H.stage]); }
 }
 function hSay(t) { const e = $('hSay'); e.textContent = t; e.classList.remove('show'); void e.offsetWidth; e.classList.add('show'); }
-function hFail(line, title) { if (H.over || H.done) return; H.over = true; H.busy = false; if (PK.on) pkClose('fail'); $('hfT').textContent = title || 'ERWISCHT!'; hs.caught(); G.shake = .5; flash('#ff2a3c', .35); hMiniClose(); hJoyEnd(); $('hfL').textContent = line + (H.v.flow ? ' Neuer Versuch, neues Glück.' : ' Du startest am Anfang von Phase ' + H.cp.phase + '.'); show('hFail', true); }
+function hFail(line, title) { if (H.over || H.done || TD.on) return; H.over = true; H.busy = false; if (PK.on) pkClose('fail'); $('hfT').textContent = title || 'ERWISCHT!'; hs.caught(); G.shake = .5; flash('#ff2a3c', .35); hMiniClose(); hJoyEnd(); $('hfL').textContent = line + (H.v.flow ? ' Neuer Versuch, neues Glück.' : ' Du startest am Anfang von Phase ' + H.cp.phase + '.'); show('hFail', true); }
 function hRetry() { if (H.v.flow) { hReset(null); H.v.flow.start(); return; } const cp = H.cp; hReset(cp); H.phase = cp.phase; H.sub = cp.sub; hGoal(); }
 // Waffe in die Hand: hängt am Unterarm-Knochen der Figur, egal welcher Charakter gewählt ist
 function hGun(on) {
@@ -5419,9 +5436,9 @@ function hAssist(raw, cone) {
 // pro Bild: Ziel fürs Bedrohen, Nachladen, Zielrichtung mit Zielhilfe, Dauerfeuer
 function hAim(dt) {
   const p = H.p, W = H.weapon, F = H.fire, Mo = H.mouse; let best = null, bs = 1e9; H.coolT = Math.max(0, H.coolT - dt); if (H.invT > 0) H.invT -= dt;
-  if (H.gun) for (const n of H.npcs) { if (n.a !== H.area || n.state === 'down' || n.state === 'hide') continue; const dx = n.x - p.x, dz = n.z - p.z, d = Math.hypot(dx, dz); if (d > Math.min(W.range, 11) || !hSee(H.area, p.x, p.z, n.x, n.z)) continue; const sc = d + Math.abs(wrapA(Math.atan2(dx, dz) - p.ang)) * 2 + (n.state === 'cowed' ? 2.5 + n.cow * .5 : 0) - (hHostile(n) ? 3 : 0); if (sc < bs) { bs = sc; best = n; } }
+  if (H.gun) for (const n of H.npcs) { if (n.a !== H.area || n.state === 'down' || n.state === 'hide' || n.ally) continue; const dx = n.x - p.x, dz = n.z - p.z, d = Math.hypot(dx, dz); if (d > Math.min(W.range, 11) || !hSee(H.area, p.x, p.z, n.x, n.z)) continue; const sc = d + Math.abs(wrapA(Math.atan2(dx, dz) - p.ang)) * 2 + (n.state === 'cowed' ? 2.5 + n.cow * .5 : 0) - (hHostile(n) ? 3 : 0); if (sc < bs) { bs = sc; best = n; } }
   H.target = best; if (!H.gun || H.over || H.done || H.busy || H.fd) { H.aimShow = false; H.aimN = null; return; }
-  if (H.reloadT > 0) { H.reloadT -= dt; if (H.reloadT <= 0) { H.reloadT = 0; H.ammo = W.mag; H.hudW = true; hs.loaded(); $('hbRl').hidden = true; } }
+  if (H.reloadT > 0) { H.reloadT -= dt; if (H.reloadT <= 0) { H.reloadT = 0; H.ammo = W.mag; H.res--; H.hudW = true; hs.loaded(); $('hbRl').hidden = true; if (H.res === 0) hSay('Letztes Magazin. Danach bleibt nur der Kolben'); } }
   if (H.bufFire > 0) H.bufFire -= dt; if (H.konterT > 0) H.konterT -= dt; if (H.comboT > 0) { H.comboT -= dt; if (H.comboT <= 0) H.combo = 0; }
   const manual = F.held && F.ang !== null, mouse = !F.held && Mo.on, firing = (F.held || Mo.down || !!H.keys.fire || H.bufFire > 0) && H.rollT <= 0; // ein Tipp kurz vor Ende der Schusspause geht nicht verloren
   const as = manual ? hAssist(F.ang, .3) : mouse ? hAssist(Mo.ang, .12) : hAuto(); /* gezogen: eigene Richtung mit kleiner Zielhilfe. Nur getippt: das markierte Ziel. */
@@ -5440,7 +5457,7 @@ function hThreat() {
   for (const n of H.npcs) if (n.a === H.area && (n === t || Math.hypot(n.x - t.x, n.z - t.z) < 3.4 && hSee(H.area, p.x, p.z, n.x, n.z))) hCow(n, (n.kind === 'guard' ? 9 : 11) * k);
   if (H.v.flow && H.v.flow.threat) H.v.flow.threat(t);
 }
-function hReload() { const W = H.weapon; if (!H.gun || H.ammo >= W.mag) return; if (H.reloadT > 0) { hReloadTry(); return; } H.reloadT = H.rlMax = W.rl; H.rlTried = false; H.rlQ = -1; H.hudW = true; hs.reload(); $('hbRl').hidden = false; $('hbRl').classList.remove('miss'); }
+function hReload() { const W = H.weapon; if (!H.gun || H.ammo >= W.mag) return; if (H.res <= 0) { if (H.reloadT <= 0) { sfx.deny(); hSay('Keine Reserve mehr. Such eine Munitionskiste'); } return; } if (H.reloadT > 0) { hReloadTry(); return; } H.reloadT = H.rlMax = W.rl; H.rlTried = false; H.rlQ = -1; H.hudW = true; hs.reload(); $('hbRl').hidden = false; $('hbRl').classList.remove('miss'); }
 // aktives Nachladen: Wer im grünen Fenster noch einmal drückt, ist sofort fertig und die nächsten drei Schüsse sitzen härter. Daneben gedrückt: es hakt kurz.
 function hReloadTry() {
   if (H.reloadT <= 0 || H.rlTried) return; const u = 1 - H.reloadT / H.rlMax; H.rlTried = true;
@@ -5450,7 +5467,7 @@ function hReloadTry() {
 // eine Kugel (oder ein Schrotkorn): fliegt geradeaus bis zur Wand und trifft den ersten Gegner, der nah genug an der Bahn steht
 function hBullet(a, W, dmg, mx, mz) {
   const p = H.p, ux = Math.sin(a), uz = Math.cos(a), wall = hRay(H.area, p.x, p.z, ux, uz, W.range, false), list = []; let end = wall;
-  for (const n of H.npcs) { if (n.a !== H.area || n.state === 'down' || n.state === 'hide') continue; const dx = n.x - p.x, dz = n.z - p.z, t = dx * ux + dz * uz; if (t < .1 || t > wall) continue; if (Math.abs(dx * uz - dz * ux) < .44) list.push([t, n]); }
+  for (const n of H.npcs) { if (n.a !== H.area || n.state === 'down' || n.state === 'hide' || n.ally) continue; const dx = n.x - p.x, dz = n.z - p.z, t = dx * ux + dz * uz; if (t < .1 || t > wall) continue; if (Math.abs(dx * uz - dz * ux) < .44) list.push([t, n]); }
   list.sort((q, r) => q[0] - r[0]); for (const [t, n] of list) { dmg.set(n, (dmg.get(n) || 0) + W.dmg * (W.pel && t > W.range * .6 ? .6 : 1)); if (!W.pierce) { end = t; break; } } // Schrot verliert auf Distanz
   const col = W.stun ? [.5, .9, 1] : [1, .9, .5], ex = p.x + ux * end, ez = p.z + uz * end, m = clamp(end * .9 | 0, 3, 9); for (let i = 1; i <= m; i++) emit(lerp(mx, ex, i / m), 1.3, HZ + lerp(mz, ez, i / m), { v: [0, 0, 0], sp: .2, life: .1 + i * .012, s: [.12, .02], c: col, a: 1 });
   if (!list.length || W.pierce) FX.spark(ex, 1.2, HZ + ez, 3);
@@ -5464,12 +5481,14 @@ function hHitFx(n, d, crit, kill) {
   const e = H.dn[H.dnI = ((H.dnI | 0) + 1) % 6]; e.textContent = kill ? 'K.O.' : (crit ? '✦ ' : '') + (Math.round(d * 10) / 10); e.style.left = (sx + rand(-14, 14)).toFixed(0) + 'px'; e.style.top = (sy - 18).toFixed(0) + 'px'; e.className = 'hdn' + (kill ? ' k' : crit ? ' c' : ''); void e.offsetWidth; e.classList.add('go');
 }
 function hDamage(n, d, W, ux, uz, crit) {
+  if (n.pup) { tdShot(n, d, crit); return; } // Teamduell: Figur eines Mitspielers, der Treffer geht über die Leitung
   if (n.def.block && ux !== undefined && n.def.block(n, ux, uz, W, d)) return; // Schild hält Treffer von vorn ab
   const p = H.p, auto = W.cool < .2; FX.spark(n.x, 1.2, HZ + n.z, crit ? 16 : 8); n.hitT = .18;
   if (ux !== undefined && !W.stun) { const kb = Math.min(4.2, 1.2 + d * .55) * (n.kind === 'staff' ? 1.3 : 1); n.kx = ux * kb; n.kz = uz * kb; } // Wucht: der Getroffene wird zurückgestoßen
   if (W.stun) { n.state = 'cowed'; n.stunned = true; n.cow = n.cowMax = n.kind === 'gang' ? Math.min(W.stun, n.def.stun || 6) : W.stun; n.route = null; n.det = 0; n.aim = 0; return; }
   n.hp -= d; const kill = n.hp <= 0; hHitFx(n, d, crit, kill); H.stopT = Math.max(H.stopT, kill ? (auto ? .05 : .1) : crit ? .07 : auto ? .018 : .045); // Treffer-Stopp: das Bild hält einen Wimpernschlag an
   if (kill) { n.hp = 0; n.state = 'down'; n.hold = false; n.det = 0; n.route = null; hs.thud(); hs.killm(); H.slowT = auto ? .1 : .22; G.shake = Math.max(G.shake, .42); FX.spark(n.x, 1.1, HZ + n.z, 22); FX.dust(n.x, .2, HZ + n.z, 8);
+    ammoDrop(n);
     if (n.kind !== 'staff') { H.combo = H.comboT > 0 ? H.combo + 1 : 1; H.comboT = 4; if (H.combo > 1) { const b = Math.min(25, H.combo * 5); H.loot += b; H.dirty = true; hSay('Serie ×' + H.combo + ' · +' + b); } } return; }
   if (crit) hs.critm(); else hs.hitm();
   n.fl = .12; n.aim = Math.max(0, n.aim || 0) * .7; // ein Treffer wirft das Zielen zurück, hebt es aber nicht auf
@@ -5481,7 +5500,7 @@ function hWake(n) { if (n.kind === 'gang') hGangWake(n); else if (n.kind === 'gu
 // ein Schuss in Richtung ang. Lärm: Der erste Schuss zählt voll, Dauerfeuer danach nur noch nach verstrichener Zeit.
 function hFire(ang, raw) {
   const p = H.p, W = H.weapon; if (!H.gun || H.over || H.done || H.coolT > 0 || H.reloadT > 0) return false;
-  if (H.ammo <= 0) { hReload(); return false; }
+  if (H.ammo <= 0) { if (H.res > 0) { hReload(); return false; } return hMelee(ang); }
   const auto = W.cool < .2; H.ammo--; H.coolT = W.cool; H.aimT = Math.max(H.aimT, W.cool + .3); /* Blick bleibt bis zum nächsten Schuss auf dem Ziel, auch beim Seitwärtslaufen */ p.ang = ang; H.fireT = .22; H.hudW = true;
   hs.shot(W.vol * (auto ? .7 : 1)); hMuzzle(W.stun ? 1.1 : (.8 + W.vol * .6) * (auto ? .75 : 1), auto ? .07 : .13, W.stun ? 0x9fe8ff : 0xffffff); G.shake = Math.max(G.shake, auto ? .1 : .18 + W.vol * .28); if (!auto) flash(W.stun ? '#9fe8ff' : '#fff2c0', .12);
   const mx = p.x + Math.sin(ang) * .7, mz = p.z + Math.cos(ang) * .7, dmg = new Map(), pel = W.pel || 1; FX.spark(mx, 1.35, HZ + mz, auto ? 4 : 9);
@@ -5490,7 +5509,7 @@ function hFire(ang, raw) {
   for (const [n, d] of dmg) { const fine = raw !== null && raw !== undefined && Math.abs(wrapA(Math.atan2(n.x - p.x, n.z - p.z) - raw)) < .07, crit = !W.stun && (konter || fine); // kritisch: selbst sauber gezielt oder Konter nach einer Rolle
     hDamage(n, d * (crit ? 1.5 : 1) * (H.perfect > 0 ? 1.3 : 1), W, ux, uz, crit); if (n.state === 'down') downs++; }
   if (hits.length) H.konterT = 0; if (H.perfect > 0) H.perfect--; { const kk = auto ? .1 : .2 + W.vol * .3; H.kick[0] -= ux * kk; H.kick[1] -= uz * kk; } // Kamera-Rückstoß gegen die Schussrichtung
-  const k = H.lastShot < 0 ? 1 : Math.min(1, (H.t - H.lastShot) / 3.3); H.lastShot = H.t; H.noiseAcc += W.noise * k * (hits.length ? 1 : .55);
+  const k = H.lastShot < 0 ? 1 : Math.min(1, (H.t - H.lastShot) / 3.3); H.lastShot = H.t; H.noiseAcc += W.noise * k * (hits.length ? 1 : .55) * (H.pk.daempf ? .75 : 1);
   if (H.noiseAcc >= 1) { const add = Math.floor(H.noiseAcc); H.noiseAcc -= add; hAlarm(add, W.stun ? 'Es knistert' : H.v.shotWhy || 'Schüsse im Bunker'); }
   if (downs > 1 || downs && H.combo < 2) hSay(downs > 1 ? downs + ' ausgeschaltet' : 'Ausgeschaltet'); else if (W.stun && hits.length) hSay('Betäubt. Hält nicht ewig.');
   if (H.v.flow && H.v.flow.shot) H.v.flow.shot(hits);
@@ -5515,7 +5534,8 @@ function hGangKit(g, n) {
 }
 function hGangWake(n, delay) { if (n.kind !== 'gang' || n.state === 'down' || n.state === 'fight' || n.state === 'draw' || n.armed === false || n.stunned && n.state === 'cowed') return; H.gangFire = Math.max(H.gangFire || 0, H.t + .6); n.state = 'draw'; n.rtm = delay === undefined ? (n.def.react || .5) + rand(.12) : delay; n.aim = 0; n.route = null; n.lost = 0; n.lx = H.p.x; n.lz = H.p.z; }
 function hHurt(dmg, line, sx, sz) {
-  if (H.over || H.done || H.invT > 0) return; const p = H.p; H.hp -= dmg; H.invT = .55; H.stopT = Math.max(H.stopT, .06); H.combo = 0;
+  if (TD.on) { tdHurt(dmg * 5); return; } // Teamduell: eigener Schaden (etwa ein Fass) geht auf die Duell-Leben
+  if (H.over || H.done || H.invT > 0) return; const p = H.p; H.hp -= dmg; H.hits = (H.hits | 0) + 1; H.invT = .55; H.stopT = Math.max(H.stopT, .06); H.combo = 0;
   if (sx !== undefined) { const a = hv.set(sx, 1, HZ + sz).project(camera), ax = a.x, ay = a.y, b = hv.set(p.x, 1, HZ + p.z).project(camera), e = $('hDmgDir'); e.style.transform = 'translate(-50%,-50%) rotate(' + Math.atan2(-(ay - b.y) * innerHeight, (ax - b.x) * innerWidth).toFixed(2) + 'rad)'; e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); } // roter Bogen zeigt, woher der Treffer kam H.hpDirty = true; hs.hurt(); flash('#ff2a3c', .45); G.shake = Math.max(G.shake, .5); FX.spark(p.x, 1.2, HZ + p.z, 14); // kurz unverwundbar: zwei Schützen treffen nie im selben Augenblick
   if (H.hp <= 0) hFail(line, 'ERLEDIGT!'); else hSay(H.hp === 1 ? 'Getroffen! Noch ein Treffer und es ist vorbei' : 'Getroffen! Bleib in Bewegung');
 }
@@ -5533,6 +5553,7 @@ function hShooter(n, dt, dist, d) {
 }
 function hGang(n, dt) {
   const p = H.p, d = n.def; n.mv = 0; n.see = false; if (n.hitT > 0) n.hitT -= dt;
+  if (n.pup) { n.mv = n.state === 'down' ? 0 : n.pmv || 0; return; } // ferngesteuert: kein eigenes Verhalten
   if (n.state === 'down' || n.state === 'sit' || n.state === 'calm') return;
   if (n.state === 'cowed') { if (n.hold) return; n.cow -= dt; if (n.cow <= 0) { n.stunned = false; if (n.armed === false) n.state = 'calm'; else { n.state = 'draw'; n.rtm = .3; n.aim = 0; } } return; }
   if (n.fl > 0) { n.fl -= dt; return; }
@@ -5560,7 +5581,7 @@ function hGangDraw(n, dt) {
   applyPose(r, tp, 1 - Math.exp(-dt * (s === 'down' ? 7 : 12)), 0); applyLife(r, dt, H.t, false, n.mv > 0);
   r.root.position.set(n.x + (s === 'cowed' ? Math.sin(H.t * 34) * .008 : n.hitT > 0 ? Math.sin(H.t * 70) * .05 : 0), 0, n.z); r.root.rotation.y = n.ang + Math.PI;
   n.gunM.visible = (s === 'fight' || s === 'draw') && !n.def.nogun;
-  const ic = s === 'fight' || s === 'draw' ? HI.x : s === 'cowed' ? HI.h : null; n.icon.visible = !!ic; if (ic) { n.icon.material = ic; n.icon.position.set(n.x, 2.5 + Math.sin(H.t * 6) * .05, n.z); n.icon.scale.setScalar(.85); }
+  const ic = n.pup ? null : s === 'fight' || s === 'draw' ? HI.x : s === 'cowed' ? HI.h : null; n.icon.visible = !!ic; if (ic) { n.icon.material = ic; n.icon.position.set(n.x, 2.5 + Math.sin(H.t * 6) * .05, n.z); n.icon.scale.setScalar(.85); }
   n.bar.visible = s === 'cowed' && !n.hold; if (n.bar.visible) { const k = clamp(n.cow / n.cowMax, 0, 1); n.bar.position.set(n.x, 3.05, n.z); n.bar.scale.set(.95 * k + .02, .1, 1); n.bar.material = HI.bar; }
   if (n.def.ownLine) { if (s !== 'fight') n.line.visible = false; } else hAimLine(n, s === 'fight' && n.see ? clamp(n.aim / (n.def.aim || .7), 0, 1) : 0); hHpBar(n);
 }
@@ -5653,9 +5674,9 @@ function hVault(dt) {
 // Coup ohne Beute beendet: keine Flucht, zurück ins Menü
 function hBail(big, small) { if (H.done || H.over) return; H.done = true; H.out = null; H.endT = TEST ? .1 : 1.3; toast(big, small); }
 function hFinish(secured) {
-  if (H.done) return; H.done = true; hMiniClose(); const bonus = !H.v.flow && H.stage === 0 ? Math.round(H.loot * .25) : 0, total = H.loot + bonus; // den Lautlos-Bonus gibt es nur für den Schleich-Coup in der Bank
-  H.out = { loot: total, stage: secured ? H.stage : Math.min(3, H.stage + 1), secured }; H.endT = TEST ? .2 : 1.7; hs.done(); for (const l of H.B.lasers) l.piv.visible = false;
-  toast(secured ? 'BEUTE GESICHERT' : 'ZEIT UM!', '💰 ' + total + (bonus ? ' inklusive Lautlos-Bonus' : '') + ' · jetzt nichts wie weg');
+  if (H.done) return; H.done = true; hMiniClose(); const am = DUEL ? 1 : STAGE_PAY[H.stage], pk = DUEL ? 1 : 1 + (H.pk.hehler ? .1 : 0) + (H.pk.legende ? .15 : 0), total = Math.round(H.loot * am * pk), bonus = am > 1; // wenig Alarm zahlt mehr, Vollalarm drückt den Preis
+  H.out = { loot: total, raw: H.loot, am, pk, st0: H.stage, hits: H.hits | 0, stage: secured ? H.stage : Math.min(3, H.stage + 1), secured }; H.endT = TEST ? .2 : 1.7; hs.done(); for (const l of H.B.lasers) l.piv.visible = false;
+  toast(secured ? 'BEUTE GESICHERT' : 'ZEIT UM!', '💰 ' + total + (bonus ? ' inklusive Bonus für wenig Alarm' : am < 1 ? ' · heiße Ware, 15 % Abzug' : '') + ' · jetzt nichts wie weg');
 }
 
 /* ---------- Anzeige ---------- */
@@ -5663,7 +5684,7 @@ const hTex = {}; const hIcon = ch => ch === 'W' ? hIconW() : hTex[ch] || (hTex[c
 // Waffe als gezeichnetes Zeichen (kein Emoji): für die schwebende Zielmarke und die Knöpfe
 function hIconW() { const id = save.weapon in WEAPONS ? save.weapon : 'pistol', k = 'W:' + id; if (!hTex[k]) { const cv = mkCanvas(128, 128), x = cv.getContext('2d'); x.translate(0, 28); weaponPaint(x, id, 128, 72, 0, 2, false); const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; hTex[k] = t; } return hTex[k]; }
 function hWeaponHud() {
-  const txt = H.reloadT > 0 ? 'lädt …' : H.ammo + ' / ' + H.weapon.mag; if (txt !== H.hudTxt) { H.hudTxt = txt; $('hbAmmo').textContent = txt; $('hbD').classList.toggle('rl', H.reloadT > 0); }
+  const txt = H.reloadT > 0 ? 'lädt …' : H.ammo + ' / ' + H.weapon.mag; if (txt !== H.hudTxt) { H.hudTxt = txt; $('hbAmmo').textContent = txt; $('hbD').classList.toggle('rl', H.reloadT > 0); } ammoHud();
   const id = save.weapon in WEAPONS ? save.weapon : 'pistol', sh = H.drawT > 0 ? 1 - H.drawT / .3 : 2, fl = H.fireT > 0 ? 1 - H.fireT / .22 : .55, shQ = Math.round(Math.min(sh, 2) * 5), flQ = Math.round(fl * 4);
   const paint = (cid, f, key) => { if (H.hudIcon[cid] === key) return; H.hudIcon[cid] = key; const cv = $(cid), x = cv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); weaponPaint(x, id, cv.width, cv.height, 0, sh, false, f); };
   paint('hbCw', 0, id + shQ); paint('hbAw', 0, id + shQ); paint('hbDw', fl, id + shQ + '/' + flQ); // die Bilder der Knöpfe werden nur neu gemalt, wenn sich das Mündungsfeuer oder die Waffe ändert
@@ -5689,7 +5710,7 @@ function hHud(dt) {
   const ar = $('hArrow'); let showA = false;
   if (near) { hv.set(near[0], 1, HZ + near[1]).project(camera); if (Math.abs(hv.x) > .9 || hv.y > .8 || hv.y < -.62) { showA = true; const cx = clamp(hv.x, -.84, .84), cy = clamp(hv.y, -.5, .72); ar.style.transform = 'translate(' + ((cx * .5 + .5) * W) + 'px,' + ((-cy * .5 + .5) * Hh) + 'px) translate(-50%,-50%) rotate(' + Math.atan2(-(hv.y - cy), hv.x - cx) + 'rad)'; } }
   ar.hidden = !showA;
-  { const TH = $('hThreats').children; let ti = 0; for (const n of H.npcs) { if (ti >= TH.length) break; if (n.a !== H.area || n.state === 'down' || n.state === 'cowed' || !(n.kind === 'guard' || n.kind === 'gang' && (n.state === 'fight' || n.state === 'draw'))) continue; const d = Math.hypot(n.x - p.x, n.z - p.z); if (d > 13) continue; hv.set(n.x, 1, HZ + n.z).project(camera); if (Math.abs(hv.x) < .98 && hv.y < .98 && hv.y > -.98) continue;
+  { const TH = $('hThreats').children; let ti = 0; for (const n of H.npcs) { if (ti >= TH.length) break; if (n.a !== H.area || n.state === 'down' || n.state === 'cowed' || n.ally || !(n.kind === 'guard' || n.kind === 'gang' && (n.state === 'fight' || n.state === 'draw'))) continue; const d = Math.hypot(n.x - p.x, n.z - p.z); if (d > 13) continue; hv.set(n.x, 1, HZ + n.z).project(camera); if (Math.abs(hv.x) < .98 && hv.y < .98 && hv.y > -.98) continue;
       const cx = clamp(hv.x, -.9, .9), cy = clamp(hv.y, -.56, .78), e = TH[ti++]; e.hidden = false; e.className = n.state === 'alert' || n.kind === 'gang' ? 'al' : n.det > .2 ? 'su' : ''; e.style.transform = 'translate(' + ((cx * .5 + .5) * W) + 'px,' + ((-cy * .5 + .5) * Hh) + 'px) translate(-50%,-50%) rotate(' + Math.atan2(-(hv.y - cy), hv.x - cx) + 'rad)'; e.style.opacity = clamp(1.3 - d / 13, .35, 1); }
     for (; ti < TH.length; ti++) TH[ti].hidden = true; }
   // Knöpfe
@@ -5717,10 +5738,11 @@ function hMapDraw() {
   const cone = (x, z, ang, half, range, col) => { const th = Math.PI / 2 - ang; c.fillStyle = col; c.beginPath(); c.moveTo(x * k, z * k); c.arc(x * k, z * k, range * k, th - half, th + half); c.closePath(); c.fill(); }, dot = (x, z, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x * k, z * k, r, 0, TAU); c.fill(); };
   if (!H.camsOff) for (const q of H.cams) if (q.a === H.area) { cone(q.x, q.z, q.cur || q.ang, .42, q.range, q.lock > 0 ? 'rgba(255,59,78,.4)' : 'rgba(53,208,255,.26)'); dot(q.x, q.z, 3.5, '#35d0ff'); }
   for (const n of H.npcs) { if (n.a !== H.area || n.state === 'hide') continue; if (n.state === 'down') { dot(n.x, n.z, 3, 'rgba(150,150,170,.6)'); continue; }
-    const hot = hHostile(n) || n.state === 'panic', watch = !H.calm && (n.kind === 'guard' || n.kind === 'staff') && n.state !== 'cowed' && n.state !== 'scared';
+    const hot = !n.ally && (hHostile(n) || n.state === 'panic'), watch = !H.calm && (n.kind === 'guard' || n.kind === 'staff') && n.state !== 'cowed' && n.state !== 'scared';
     if (watch) cone(n.x, n.z, n.ang, n.half, n.range * H.lightK, hot ? 'rgba(255,59,78,.34)' : n.kind === 'guard' ? 'rgba(255,210,31,.26)' : 'rgba(255,255,255,.13)'); // Sichtfeld: so weit und so breit sieht er
     if (n.kind === 'gang' && hot) { c.strokeStyle = 'rgba(255,59,78,.4)'; c.lineWidth = 2; c.beginPath(); c.arc(n.x * k, n.z * k, 5 * k, 0, TAU); c.stroke(); }
     dot(n.x, n.z, n.kind === 'staff' ? 3.2 : 5, n.state === 'cowed' ? '#3dffb0' : hot ? '#ff3b4e' : n.kind === 'staff' ? '#d8d8e6' : '#ffd21f'); }
+  ammoMap(c, k);
   const goals = hGoals();
   if (goals.length && !H.over && !H.done) { let bg = goals[0], bd = 1e9; for (const g of goals) { const d = Math.hypot(g[0] - p.x, g[1] - p.z); if (d < bd) { bd = d; bg = g; } } const key = bg[0] + ',' + bg[1] + ',' + H.area; H.rtT = (H.rtT || 0) - 1;
     if (H.rtT <= 0 || H.rtK !== key) { H.rtT = 12; H.rtK = key; let r = null; try { r = hPath(H.area, p.x, p.z, bg[0], bg[1]); } catch (e) { r = null; } H.rt = r; } /* der Weg wird nur ein paar Mal pro Sekunde neu gesucht */
@@ -5773,7 +5795,8 @@ function tickHeist(dt) {
     }
     if (H.done) { H.endT -= dt; if (H.endT <= 0) { const o = H.out; if (o) o.from = H.pick; heistOff(); if (o && chaseWanted(o)) { JAGD.pay = o; chaseStart(); } else if (o) coupPay(o); else goCrib(); return; } } /* mit Beute direkt zur Abrechnung, ohne zurück ins Menü */
     // Vollalarm: Sirene im Takt
-    if (H.stage >= 3) { H.klax -= dt; if (H.klax <= 0) { H.klax = 1.1; tone(740, .3, 'sawtooth', .07); tone(560, .3, 'sawtooth', .07, 0, .32); } }
+    if (H.stage >= 3) { H.klax -= dt; if (H.klax <= 0) { H.klax = 2.6; tone(392, .55, 'sine', .045, 330); tone(330, .6, 'sine', .035, 294, .62); } } // ruhiger, tiefer Zweiklang, seltener
+    copTick(dt); ammoTick(dt);
     G.mixT -= dt; if (AU.ctx && G.mixT <= 0) { G.mixT = .1; SONG.heat = H.alarm / 100; SONG.boost = H.stage >= 2; musicMix(900 + H.alarm * 70 + (H.phase === 4 || H.x.st === 'out' || H.x.st === 'rob' ? 9000 : 0), 1, 0); sirenMix(0, 0); }
   }
   for (const n of H.npcs) hNpcDraw(n, dt);
@@ -5847,7 +5870,7 @@ function heistStart() {
   const touch = matchMedia('(pointer:coarse)').matches; if (!V.flow) hSay(touch ? 'Links ziehen: laufen · rechts: Aktionen' : 'WASD laufen · Shift schleichen · E Aktion · F bedrohen · G schießen');
 }
 function heistOff() {
-  if (!H.on) return; H.on = false; document.body.classList.remove('in-coup'); if (H.B && H.B.aimL) H.B.aimL.visible = false; H.busy = false; H.sit = false; if (PK.on) pkClose('off'); hMiniClose(); hJoyEnd(); $('joy').hidden = true; hGun(false); if (H.g) H.g.visible = false; for (const id of ['heist', 'hFail', 'hMini']) show(id, false); for (const n of H.npcs) { if (n.line) n.line.visible = false; if (n.hpB) n.hpB.visible = false; } $('btnSkipCoup').hidden = true; $('hFade').style.opacity = 0; $('hSee').style.opacity = 0;
+  if (!H.on) return; H.on = false; ammoSettle(); $('hNote').hidden = true; document.body.classList.remove('in-coup'); if (H.B && H.B.aimL) H.B.aimL.visible = false; H.busy = false; H.sit = false; if (PK.on) pkClose('off'); hMiniClose(); hJoyEnd(); $('joy').hidden = true; hGun(false); if (H.g) H.g.visible = false; for (const id of ['heist', 'hFail', 'hMini']) show(id, false); for (const n of H.npcs) { if (n.line) n.line.visible = false; if (n.hpB) n.hpB.visible = false; } $('btnSkipCoup').hidden = true; $('hFade').style.opacity = 0; $('hSee').style.opacity = 0;
   orb.visible = true; plight2.intensity = 0; G.indoor = null; if (H.lit) { hemi.color.copy(H.lit[0]); hemi.groundColor.copy(H.lit[1]); sun.color.copy(H.lit[2]); H.lit = null; } G.shake = 0; H.keys = {}; H.btn = {};
 }
 /* =====================================================================================================
@@ -6139,7 +6162,7 @@ COUPS.poker.decor = function (g, B) {
 };
 COUPS.poker.flow = {
   hostile() { return H.npcs.some(n => n.kind === 'gang' && n.a === 0 && (n.state === 'fight' || n.state === 'draw')); },
-  alive() { return H.npcs.some(n => n.kind === 'gang' && n.state !== 'down'); },
+  alive() { return H.npcs.some(n => n.kind === 'gang' && !n.def.cop && n.state !== 'down'); },
   reset() { const x = H.x, B = H.B; Object.assign(x, { st: 'walk', in: false, buy: 0, pot: 0, left: 0, safe: false, key: '' }); H.calm = true; B.potM.visible = false; B.safeD.rotation.y = 0; },
   start() { hGoal(); hSay(matchMedia('(pointer:coarse)').matches ? 'Links ziehen: laufen · rechts: Aktion' : 'WASD laufen · E Aktion · F bedrohen · G schießen'); },
   goal() {
@@ -6182,7 +6205,7 @@ COUPS.poker.flow = {
   // ab jetzt wird geschossen. Beim eigenen Zug ist der Tisch kurz überrumpelt: Wer Nerven zeigt, zieht trotzdem sofort.
   fight(scare) {
     const x = H.x; x.st = 'rob'; H.calm = false; hGun(true); hs.gun(); H.B.potM.visible = x.pot > 0; G.shake = Math.max(G.shake, .3);
-    for (const n of H.npcs) { if (n.kind !== 'gang' || n.state === 'down') continue; if (n.state === 'sit') { n.state = 'calm'; if (scare && (n.def.nerve || 0) < 1) { hCow(n, 1.4 + Math.min(6, H.weapon.dmg * (H.weapon.pel || 1)) * .3); n.nerve = undefined; } else hGangWake(n); } /* der Schreck hält nur kurz und zählt nicht als Einschüchtern */ else hGangWake(n, n.def.react); }
+    for (const n of H.npcs) { if (n.kind !== 'gang' || n.def.cop || n.state === 'down') continue; if (n.state === 'sit') { n.state = 'calm'; if (scare && (n.def.nerve || 0) < 1) { hCow(n, 1.4 + Math.min(6, H.weapon.dmg * (H.weapon.pel || 1)) * .3); n.nerve = undefined; } else hGangWake(n); } /* der Schreck hält nur kurz und zählt nicht als Einschüchtern */ else hGangWake(n, n.def.react); }
     hGoal();
   },
   grab() { const x = H.x; H.loot += x.pot; toast('POTT EINGESACKT', '+' + x.pot + ' im Sack'); x.pot = 0; H.B.potM.visible = false; hs.cash(); hs.gold(); FX.sparkle(H.v.table[0], 1.2, HZ + H.v.table[1], [.4, 1, .5], 18); hGoal(); },
@@ -6320,6 +6343,7 @@ function duelStart(name) { startCoup(pick(MEET_MAPS), { name: netName(name) || '
 const duelName = () => DUEL ? DUEL.name : 'Rivale';
 // eigene Spezialattacke: ein Knopf, eine Abklingzeit
 function duelSpecial() {
+  if (DUEL && DUEL.team) return;
   const x = H.x, sp = SPECIALS[save.special]; if (!DUEL || !x || x.mode !== 'duel' || H.over || H.done) return false; if (!sp) { sfx.deny(); hSay('Keine Spezialattacke ausgerüstet. Freischalten im Bunker'); return false; } if (x.st !== 'fight' || x.scd > 0) { sfx.deny(); return false; }
   const b = x.boss, p = H.p; x.scd = sp.cd; hs.perfect(); toast(sp.ic + ' ' + sp.name.toUpperCase(), sp.tag.split('.')[0]);
   if (save.special === 'nade') x.booms.push({ x: b.x, z: b.z, t: 0, fx: p.x, fz: p.z, r: 2.5, dmg: 1, mine: true, i: x.boomI = (x.boomI + 1) % 4 });
@@ -6461,7 +6485,7 @@ function meetDecor(g, B) {
 }
 const MEET_MODES = { clear: ['AUFRÄUMEN', 'Schalte alle aus. Drei Wellen.', 62], case: ['DER KOFFER', 'Schnapp dir den Koffer und komm lebend raus', 30], hold: ['STELLUNG HALTEN', 'Bleib im grünen Kreis, bis die Übergabe durch ist', 46], duel: ['DUELL', 'Nur ihr zwei. Wer zuerst liegt, verliert', 40], boss: ['DER ANFÜHRER', 'Er hat den Schlüssel zum Geld. Hol ihn dir', 72] };
 const MEET_FLOW = {
-  gang(w) { return H.npcs.filter(n => n.kind === 'gang' && (!w || n.def.wave === w)); },
+  gang(w) { return H.npcs.filter(n => n.kind === 'gang' && !n.def.cop && (!w || n.def.wave === w)); },
   alive() { let k = 0; for (const n of H.npcs) if (n.a === 0 && n.state !== 'down') k++; return k; }, // läuft bei jedem Bild: zählt ohne neue Listen anzulegen
   // einmal je Figur: Schläger bekommt Knüppel und Warnkreis, Schildträger sein Schild
   kit(n) { n.kit2 = true; const ty = n.def.type, B = H.B;
@@ -6475,6 +6499,7 @@ const MEET_FLOW = {
     for (const n of this.gang()) { if (!n.kit2) this.kit(n); if (n.def.wave > 1) n.a = 9; Object.assign(n, { shp: 16, sa: 0, beep: 0, bs: 0, bt: 0, gt: 1.4 + Math.random() * 1.2, rage: false, tp: null, paid: false, lost: 0 }); if (n.mk) n.mk.visible = false; if (n.sh) n.sh.visible = true; }
     x.boss.hp = x.boss.hpMax = x.mode === 'boss' ? 34 : x.mode === 'duel' ? 26 : 24;
     if (x.mode === 'duel') { x.wave = 3; const c = this.gang(1)[0], b = x.boss; for (const n of this.gang()) n.a = n === b ? 0 : 9; b.x = c.def.x; b.z = c.def.z; b.state = 'calm'; Object.assign(x, { scd: 0, slab: '', blind: 0, rush: 0, strike: [], fires: [], rt: 7 + Math.random() * 4, rHeal: false, rGuard: 0, rLock: 0, rN: 0 }); $('hbS').hidden = false; $('hbCt').textContent = 'Nachladen'; const sp = SPECIALS[save.special]; $('hbSi').textContent = sp ? sp.ic : '🔒'; $('hbSt').textContent = sp ? sp.name : 'Bunker'; }
+    if (DUEL && DUEL.team) tdSetup(x);
     H.calm = true; hGun(true); hNavBuild(0);
     B.mCase.visible = x.mode === 'case'; B.mBag.visible = false; B.mKey.visible = false; B.mMed.visible = false; B.mZone.visible = B.mRing.visible = x.mode === 'hold'; for (const q of B.mBoom) q.g.visible = false;
     for (const b of B.mBar) { b.alive = true; b.fuse = -1; b.g.visible = true; b.rect.pass = false; }
@@ -6482,6 +6507,7 @@ const MEET_FLOW = {
   start() { hGoal(); hSay(matchMedia('(pointer:coarse)').matches ? 'Feuer-Knopf: tippen schießt, ziehen zielt selbst · Rolle weicht aus' : 'WASD laufen · Maus zielt und schießt · Umschalt oder Rechtsklick: Rolle · R nachladen'); },
   goal() {
     const x = H.x, M2 = MEET_MODES[x.mode], left = this.alive();
+    if (DUEL && DUEL.team) return ['TEAMDUELL', TD.dead ? 'Du bist raus. Schau zu' : 'Schalt das andere Team aus'];
     if (x.mode === 'duel' && x.st !== 'in' && x.st !== 'talk') return ['DUELL', duelName() + ' gegen dich. Wer zuerst liegt, verliert'];
     if (x.st === 'in') return ['TREFFPUNKT · ' + H.v.arena.toUpperCase(), 'Geh rein. Sie warten schon'];
     if (x.st === 'talk') return ['ÜBERGABE', '„Du bist spät. Wo ist das Geld?“'];
@@ -6526,6 +6552,7 @@ const MEET_FLOW = {
     const p = H.p, ux = Math.sin(p.ang), uz = Math.cos(p.ang), R = H.weapon.range; for (const b of H.B.mBar) { if (!b.alive || b.fuse >= 0) continue; const dx = b.x - p.x, dz = b.z - p.z, t = dx * ux + dz * uz; if (t > .3 && t < R && Math.abs(dx * uz - dz * ux) < .5 && hSee(0, p.x, p.z, b.x - ux * .6, b.z - uz * .6)) { b.fuse = .06; break; } } },
   tick(dt) {
     const x = H.x, V = H.v, B = H.B, p = H.p;
+    if (DUEL && DUEL.team) { tdTick(dt, x); return; } /* Teamduell: keine Wellen, kein Anführer, nur die Mitspieler */
     if (x.mode === 'duel') duelTick(dt, x);
     if (x.st === 'in' && p.z < -1.6) { x.st = 'talk'; x.t = 0; hGoal(); hs.ok(); const c = this.gang(1)[0]; c.ang = Math.atan2(p.x - c.x, p.z - c.z); }
     else if (x.st === 'talk') { x.t += dt; if (x.t > 1.9) { hSay(x.mode === 'duel' ? '„Nur du und ich. Zieh.“' : '„Kein Geld? Dann eben anders.“'); this.open('Die Übergabe ist geplatzt'); } }
@@ -6819,6 +6846,100 @@ COUPS.hafen.flow = {
     if (x.st === 'in' && vNear(V.exit)) { if (H.loot > 0) hFinish(true); else if (x.hot || H.stage > 0) hBail('ABGEBROCHEN', 'Ohne Beute kein Abgang'); }
   },
 };
+/* =====================================================================================================
+   COUP-EXTRAS (coupx.js)
+   1. Alarmstufen mit Folgen: Stufe 1 schickt eine Streife, Stufe 2 Verstärkung und der Alarm steigt von allein,
+      Vollalarm bringt das SEK mit Nachschub. Wenig Alarm zahlt mehr, Vollalarm drückt den Preis der Beute.
+   2. Munition: geladene Waffe plus Reservemagazine aus dem eigenen Vorrat. Kisten im Schauplatz füllen auf,
+      ausgeschaltete Gegner lassen manchmal ein Magazin fallen. Ist alles leer, bleibt der Schlag mit dem Kolben.
+   3. Sterne: drei Ziele je Coup. Die Summe aller Sterne schaltet dauerhafte Ausrüstung frei.
+   ===================================================================================================== */
+const COP_DEFS = [1, 2, 3].map(i => ({ id: 'cop' + i, a: 9, x: 0, z: 0, hp: 5, style: 'cop', name: 'Der Polizist', cop: 1, aim: .85, acc: .58, react: .45, cool: .7, stun: 8, kill: 'Die Streife war schneller als du.' }))
+  .concat([1, 2].map(i => ({ id: 'sek' + i, a: 9, x: 0, z: 0, hp: 10, style: 'cop', sc: 1.16, name: 'Das SEK', cop: 2, gun: 'shotgun', aim: .8, acc: .7, react: .35, cool: .85, stun: 5, speed: 2.9, kill: 'Das SEK hat den Laden gestürmt.' })));
+// wait Sekunden nach Erreichen der Stufe, n Streifen, h Schwere
+const COP_WAVES = [{ s: 1, wait: 9, n: 1, h: 0, pre: 'Streife', big: 'STREIFE IST DA', say: 'Ein Polizist kommt nachsehen' }, { s: 2, wait: 7, n: 2, h: 0, pre: 'Verstärkung', big: 'VERSTÄRKUNG', say: 'Zwei weitere Polizisten sind drin' }, { s: 3, wait: 6, n: 0, h: 2, pre: 'SEK', big: 'DAS SEK STÜRMT', say: 'Schwer bewaffnet und es kommen immer mehr. Raus hier' }];
+const COP_LITE = [{ s: 2, wait: 9, n: 1, h: 0, pre: 'Streife', big: 'POLIZEI', say: 'Die Schüsse haben eine Streife angelockt' }, { s: 3, wait: 7, n: 2, h: 0, pre: 'Verstärkung', big: 'NOCH MEHR POLIZEI', say: 'Zwei weitere Polizisten mischen mit' }]; // Treffpunkt: dort wird ohnehin geschossen, die Polizei kommt später und ohne SEK
+const STAGE_MSG = ['', 'Eine Streife ist unterwegs', 'Verstärkung rollt an. Ab jetzt steigt der Alarm von allein', 'Vollalarm: das SEK kommt und die Beute wird 15 % weniger wert'], STAGE_PAY = [1.25, 1.1, 1, .85];
+const copLite = () => /^meet/.test(H.v.id || '');
+function copReset(cp) { H.cop = { w: [], sent: [], re: 0, creep: 0, in: 0, note: null }; H.hits = cp ? (H.hits | 0) + 1 : 0; /* wer vom Checkpoint neu startet, wurde schon erwischt */ H.dry = false; H.fullT = 0;
+  if (!cp && !DUEL && !TEST) { let seen = true; try { seen = localStorage.getItem('bigfart.hint46') === '1'; localStorage.setItem('bigfart.hint46', '1'); } catch (e) {} if (!seen) setTimeout(() => { if (H.on && !H.over && !H.done) toast('NEU: MUNITION IST KNAPP', 'Gelbe Kisten füllen deine Reserve auf. Je höher der Alarm, desto mehr Polizei kommt'); }, 3500); } }
+// Eingang für die Polizei: der Wegpunkt direkt hinter Tür, Start oder Ausgang, und zwar der, der am weitesten vom Spieler weg ist. Nie direkt neben dem Spieler.
+function copEntry() { const V = H.v, p = H.p, I = V.inside, N0 = V.areas[0].nav || [], N1 = I ? N0.filter(m => m[0] > I[0] && m[0] < I[2] && m[1] > I[1] && m[1] < I[3]) : N0, N = N1.length ? N1 : N0; /* nur Wegpunkte im Gebäude: von draußen findet niemand durch die Tür */ let best = null, bd = -1; for (const q of [V.door, V.spawn, V.exit]) { if (!q) continue; let e = q, ed = 1e9; for (const m of N) { const d = Math.hypot(m[0] - q[0], m[1] - q[1]); if (d < ed) { ed = d; e = m; } } const d = H.area === 0 ? Math.hypot(e[0] - p.x, e[1] - p.z) : 99; if (d > bd) { bd = d; best = e; } } return bd >= 4.5 ? best : null; }
+function copSend(heavy) {
+  const n = H.npcs.find(n => n.def.cop === (heavy ? 2 : 1) && (n.a === 9 || n.state === 'down')), q = copEntry(); if (!n || !q) return false; const p = H.p, k = H.cop.in++;
+  Object.assign(n, { a: 0, x: q[0] + (k % 3 - 1) * .7, z: q[1] + (k % 2 ? .5 : -.3), state: 'draw', rtm: .9, aim: 0, route: null, lost: 0, lx: p.x, lz: p.z, fl: 0, stunned: false, hold: false, armed: undefined, det: 0, kx: 0, kz: 0, hitT: 0, paid: false }); n.hp = n.hpMax = n.def.hp; n.ang = Math.atan2(p.x - n.x, p.z - n.z); hPush(n, .3, 0); return true;
+}
+const copSound = () => { tone(520, .28, 'sine', .07, 700); tone(700, .28, 'sine', .07, 520, .3); tone(520, .28, 'sine', .06, 700, .6); };
+function copTick(dt) {
+  const c = H.cop; if (!c || DUEL || H.done || H.over) return; const s = H.stage, slow = H.pk.funk ? 1.7 : 1, lite = copLite(), W = lite ? COP_LITE : COP_WAVES; let note = '';
+  for (let i = 0; i < W.length; i++) { const w = W[i]; if (s < w.s || c.w[i] === 'ok') continue; if (c.w[i] === undefined) c.w[i] = w.wait * slow; c.w[i] -= dt; if (c.w[i] > 0) { if (!note) note = w.pre + ' in ' + Math.ceil(c.w[i]) + ' s'; continue; }
+    let ok = true; for (let k = c.sent[i] | 0; k < w.n + w.h; k++) { if (copSend(k >= w.n)) c.sent[i] = k + 1; else { ok = false; break; } }
+    if (ok) { c.w[i] = 'ok'; toast(w.big, w.say); copSound(); G.shake = Math.max(G.shake, .3); } else c.w[i] = 1.2; } // Eingang gerade belegt: gleich noch einmal
+  if (s === 2) { c.creep += dt; if (c.creep >= 2.2 * slow) { c.creep = 0; hAlarm(1); } if (!note) note = 'steigt von allein'; } // die Zentrale stuft weiter hoch
+  if (s >= 3 && !lite && c.w[W.length - 1] === 'ok') { c.re += dt; const every = 15 * slow; if (c.re >= every) { c.re = 0; if (H.npcs.filter(n => n.def.cop && n.a === 0 && n.state !== 'down').length < 4) { const heavy = Math.random() < .4; if (copSend(heavy) || copSend(!heavy)) { hSay('Nachschub: noch ein Polizist ist drin'); copSound(); } } } if (!note) note = 'Nachschub in ' + Math.ceil(every - c.re) + ' s'; }
+  { const L = H.npcs.filter(n => n.def.cop && n.a === 0 && n.state !== 'down'); if (L.length && H.area === 0) { if (!note) note = 'Polizei im Haus'; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j], dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz); if (d < .75) { const k = (.75 - d) * .5, ux = d > .01 ? dx / d : Math.cos(i * 2.4 + j), uz = d > .01 ? dz / d : Math.sin(i * 2.4 + j); a.x -= ux * k; a.z -= uz * k; b.x += ux * k; b.z += uz * k; hPush(a, .3, 0); hPush(b, .3, 0); } } } else if (L.length && !note) note = 'Polizei wartet oben'; } // Polizisten treten sich nicht auf die Füße
+  if (note !== c.note) { c.note = note; const e = $('hNote'); e.textContent = note; e.hidden = !note; }
+}
+
+/* ---------- Munition ---------- */
+const MELEE = { name: 'Kolben', dmg: 2, cool: .55, vol: .3, noise: 0, range: 1.6 }, MAG_PRICE = 30, MAG_PACK = [5, 130], MAG_MAX = 99;
+const wCarry = W => (W.res || 3) + (perk('gurt') ? 1 : 0) + (perk('gurt2') ? 1 : 0);
+// Abrechnung des Vorrats: Was von den mitgebrachten Magazinen übrig ist, kommt zurück. Gefundene Munition schont den Vorrat.
+function ammoSettle() { if (!(H.stockIn > 0)) { H.stockIn = 0; return; } const back = Math.min(isFinite(H.res) ? H.res : 0, H.stockIn), used = H.stockIn - back; H.stockIn = 0; if (used > 0) { save.mags = Math.max(0, (save.mags | 0) - used); persist(); } }
+function ammoReset() { ammoSettle(); const W = H.weapon; H.cap = wCarry(W); if (DUEL) { H.res = Infinity; H.stockIn = 0; } else { H.res = Math.min(H.cap, save.mags | 0); H.stockIn = H.res; } H.resTxt = null; H.fullT = 0; ammoPlace(); }
+// Kisten und fallen gelassene Magazine: einmal je Schauplatz gebaut, bei jedem Start neu verteilt
+function ammoBuild(g, B) {
+  B.crates = []; B.drops = []; const green = 0x4a5a34, dark = 0x2c3620;
+  for (let i = 0; i < 3; i++) { const m = new THREE.Group(); box(m, .62, .34, .42, 0, .17, 0, green, { r: .8 }); box(m, .66, .07, .46, 0, .36, 0, dark, { r: .7 }); box(m, .2, .12, .44, 0, .2, 0, 0xffd21f, { r: .6 }); box(m, .1, .05, .04, 0, .3, .22, 0x15161b); halo(m, 0, .5, 0, 1.3, 0xffd21f, .45); m.visible = false; g.add(m); B.crates.push({ m, a: 0, x: 0, z: 0, on: false }); }
+  for (let i = 0; i < 6; i++) { const m = new THREE.Group(); box(m, .12, .24, .08, 0, .14, 0, 0x1b1c22, { r: .4, m: .7 }); box(m, .13, .05, .09, 0, .27, 0, 0xc9a227, { r: .4, m: .8 }); halo(m, 0, .25, 0, .8, 0xffd21f, .5); m.visible = false; g.add(m); B.drops.push({ m, a: 0, x: 0, z: 0, on: false }); }
+}
+function ammoPlace() {
+  const B = H.B, V = H.v; if (!B || !B.crates) return; for (const c of B.crates) { c.on = false; c.m.visible = false; } for (const d of B.drops) { d.on = false; d.m.visible = false; } if (DUEL) return;
+  const far = (x, z) => { for (const q of [V.spawn, V.exit, V.door]) if (q && Math.hypot(q[0] - x, q[1] - z) < 3) return false; for (const it of B.items || []) if (Math.hypot(it.x - x, it.z - z) < 1.2) return false; return true; };
+  let ci = 0; const put = (a, want) => { const N = (V.areas[a].nav || []).filter(p => far(p[0], p[1])).map(p => [p[0], p[1], Math.hypot(p[0] - V.spawn[0], p[1] - V.spawn[1])]).sort((q, r) => q[2] - r[2]); if (!N.length) return;
+    for (const f of want) { const p = N[Math.min(N.length - 1, Math.floor(N.length * f))], c = B.crates[ci]; if (!c || B.crates.some(o => o.on && o.a === a && Math.hypot(o.x - p[0], o.z - p[1]) < 2.5)) continue; ci++; const o = { x: p[0] + .55, z: p[1] + .35 }; hPush(o, .34, a); Object.assign(c, { a, x: o.x, z: o.z, on: true }); c.m.position.set(o.x, 0, o.z); c.m.rotation.y = (p[0] * 7 + p[1] * 3) % 3; c.m.visible = true; } };
+  if (V.areas[1]) { put(0, [.6]); put(1, [.35, .85]); } else put(0, [.45, .9]);
+}
+function ammoDrop(n) { if (DUEL || !isFinite(H.res) || n.kind === 'staff' || n.armed === false || n.def.civil) return; const need = H.res <= 0 && H.ammo <= H.weapon.mag * .5; if (!need && Math.random() > .35) return; const d = H.B.drops.find(d => !d.on); if (!d) return; Object.assign(d, { a: n.a, x: n.x + rand(-.4, .4), z: n.z + rand(-.4, .4), on: true }); d.m.position.set(d.x, 0, d.z); d.m.visible = true; }
+function ammoGive(k, line) { H.res = Math.min(H.cap, H.res + k); H.hudW = true; hs.loaded(); tone(880, .08, 'triangle', .07, 1320); hSay(line); if (H.ammo <= 0 && H.reloadT <= 0) hReload(); }
+function ammoTick(dt) {
+  const B = H.B, p = H.p; if (!B.crates || DUEL) return; if (H.fullT > 0) H.fullT -= dt;
+  for (const c of B.crates) { if (!c.on) continue; c.m.visible = c.a === H.area; if (c.a !== H.area || Math.hypot(c.x - p.x, c.z - p.z) > 1.05) continue; if (H.res >= H.cap) { if (H.fullT <= 0) { H.fullT = 4; hSay('Munitionskiste: deine Reserve ist voll. Merk dir die Stelle'); } continue; } c.on = false; c.m.visible = false; FX.spark(c.x, .5, HZ + c.z, 10); ammoGive(2, 'Munitionskiste: Reserve aufgefüllt'); }
+  for (const d of B.drops) { if (!d.on) continue; d.m.visible = d.a === H.area; d.m.rotation.y += dt * 2.4; if (d.a !== H.area || H.res >= H.cap || Math.hypot(d.x - p.x, d.z - p.z) > .85) continue; d.on = false; d.m.visible = false; ammoGive(1, 'Magazin aufgehoben'); }
+}
+function ammoMap(c, k) { const B = H.B; if (!B.crates) return; c.fillStyle = '#ffd21f'; for (const q of B.crates) if (q.on && q.a === H.area) c.fillRect(q.x * k - 3.5, q.z * k - 3.5, 7, 7); for (const q of B.drops) if (q.on && q.a === H.area) c.fillRect(q.x * k - 2, q.z * k - 2, 4, 4); }
+// Magazin leer und keine Reserve: Schlag mit dem Kolben, leise und nur aus nächster Nähe
+function hMelee(ang) {
+  const p = H.p; if (H.coolT > 0) return false; H.coolT = MELEE.cool; H.fireT = .22; H.aimT = Math.max(H.aimT, .5); p.ang = ang; const ux = Math.sin(ang), uz = Math.cos(ang); let best = null, bd = MELEE.range;
+  for (const n of H.npcs) { if (n.a !== H.area || n.state === 'down' || n.state === 'hide' || n.ally) continue; const dx = n.x - p.x, dz = n.z - p.z, d = Math.hypot(dx, dz); if (d < bd && (d < .5 || (dx * ux + dz * uz) / d > .45)) { bd = d; best = n; } }
+  tone(190, .09, 'triangle', .12, 90); if (!H.dry) { H.dry = true; hSay('Leer! Schlag mit dem Kolben zu oder such Munition'); }
+  if (best) { best.kx = ux * 4.5; best.kz = uz * 4.5; hDamage(best, MELEE.dmg, MELEE, ux, uz, false); G.shake = Math.max(G.shake, .3); } return true;
+}
+function ammoHud() { const t = !isFinite(H.res) ? '' : H.res > 0 ? '+' + H.res + ' MAG' : H.ammo > 0 ? 'LETZTES MAG' : 'LEER · KOLBEN'; if (t === H.resTxt) return; H.resTxt = t; const e = $('hbRes'); e.textContent = t; e.hidden = !t; e.classList.toggle('out', isFinite(H.res) && H.res <= 0); }
+// Kaufen: im Bunker und vor dem Coup
+function ammoBox(P, redo) {
+  const W = WEAPONS[save.weapon] || WEAPONS.pistol, box = el('div', 'ammobox'), n = save.mags | 0, cap = wCarry(W), row = el('div', 'gbtns');
+  box.append(el('b', '', 'MUNITION'), el('p', '', 'Vorrat: ' + n + (n === 1 ? ' Magazin' : ' Magazine') + ' · in den Coup nimmst du die geladene Waffe und ' + Math.min(cap, n) + ' von ' + cap + ' Reservemagazinen mit (' + W.name + ').'));
+  const buy = (k, price) => { const b = el('button', 'cbtn'); b.append(k + (k === 1 ? ' Magazin · ' : ' Magazine · '), coinBit(price)); b.disabled = save.coins < price || n + k > MAG_MAX; b.onclick = () => { audioInit(); pay(price); save.mags = Math.min(MAG_MAX, (save.mags | 0) + k); persist(); hs.loaded(); redo(); }; return b; };
+  row.append(buy(1, MAG_PRICE), buy(MAG_PACK[0], MAG_PACK[1])); box.append(row, el('small', '', n ? 'Unbenutzte Magazine bringst du wieder mit. Kisten im Schauplatz füllen auf, ohne deinen Vorrat anzutasten.' : 'Ohne Vorrat startest du nur mit dem Magazin in der Waffe.')); P.append(box);
+}
+
+/* ---------- Sterne und Ausrüstung ---------- */
+const STAR_GOALS = [['Kasse', 'Beute sichern'], ['Leise', 'höchstens Alarmstufe 1'], ['Unberührt', 'ohne einen Treffer']];
+const PERKS = [[3, 'gurt', 'Munitionsgurt', 'Ein Reservemagazin mehr'], [6, 'daempf', 'Mündungsbremse', 'Schüsse lösen 25 % weniger Alarm aus'], [9, 'weste', 'Schutzweste', 'Ein Leben mehr'], [12, 'hehler', 'Hehler-Kontakt', '10 % mehr Beute'], [15, 'funk', 'Polizeifunk', 'Die Polizei braucht deutlich länger'], [18, 'gurt2', 'Zweiter Gurt', 'Noch ein Reservemagazin'], [21, 'legende', 'Legende', 'Weitere 15 % mehr Beute']];
+const starN = b => (b & 1) + (b >> 1 & 1) + (b >> 2 & 1), starsAll = () => CLIST.reduce((s, k) => s + starN(save.stars[k] | 0), 0), starMax = () => CLIST.length * 3;
+const perk = id => { const p = PERKS.find(p => p[1] === id); return !!p && starsAll() >= p[0]; }, perkSet = () => { const o = {}, n = starsAll(); for (const p of PERKS) o[p[1]] = n >= p[0]; return o; };
+function starRow(bits, fresh) { const r = el('span', 'stars'); for (let i = 0; i < 3; i++) r.append(el('i', (bits >> i & 1 ? 'on' : '') + (fresh >> i & 1 ? ' new' : ''), '★')); return r; }
+function starBox(P) {
+  const n = starsAll(), mx = starMax(), next = PERKS.find(p => p[0] > n), box = el('div', 'starbox'), bar = el('div', 'sbar'), fill = el('i', ''); fill.style.width = (n / mx * 100).toFixed(0) + '%'; bar.append(fill);
+  box.append(el('b', '', 'STERNE ' + n + ' / ' + mx), bar, el('p', '', next ? 'Noch ' + (next[0] - n) + (next[0] - n === 1 ? ' Stern' : ' Sterne') + ' bis: ' + next[2] + ' (' + next[3] + ')' : 'Alles freigeschaltet. Legende.'));
+  const L = el('div', 'perks'); for (const p of PERKS) { const on = n >= p[0], e = el('span', on ? 'on' : ''); e.append(el('i', '', on ? '✔' : p[0] + '★'), p[2]); e.title = p[3]; L.append(e); } box.append(L, el('small', '', 'Jeder Coup hat drei Sterne: ' + STAR_GOALS.map(g => g[1]).join(', ') + '. Sie zählen einzeln und bleiben für immer.')); P.append(box);
+}
+// nach dem Coup: Sterne gutschreiben, neue Ausrüstung melden
+function starPay(o, key) {
+  if (DUEL || !CLIST.includes(key)) return null; const b0 = save.stars[key] | 0, got = 1 | (o.st0 <= 1 ? 2 : 0) | (o.hits === 0 ? 4 : 0), n0 = starsAll(); save.stars[key] = b0 | got; const n1 = starsAll();
+  return { bits: got, fresh: got & ~b0, all: b0 | got, perks: PERKS.filter(p => p[0] > n0 && p[0] <= n1) };
+}
 /* =====================================================================================================
    TEXAS HOLD'EM: ein Tisch, bis zu vier Plätze, No Limit.
    Derselbe Baustein läuft am Kartentisch in der Crib (gegen die Crew) und im Underground-Poker-Coup (gegen die Gangster).
@@ -8846,6 +8967,81 @@ function rqPickPanel(P) {
   go.onclick = () => { audioInit(); menuTap(); rqAsk(Object.assign({}, s, { who: K.who.filter(q => K.sel.has(q.id)) })); }; P.append(L, go); if ((s.min || 1) > 1) P.append(el('p', 'cp-note', 'Für ' + s.label + ' müssen mindestens ' + s.min + ' annehmen.')); upd();
 }
 /* =====================================================================================================
+   TEAMDUELL (team.js): das Schießduell aus der Arena gegen echte Mitspieler, 1 gegen 1 bis 2 gegen 2.
+   Jedes Gerät rechnet nur seine eigene Figur. Die anderen stehen als ferngesteuerte Figuren in derselben Arena.
+   Themen:
+     x:start  Einladender → Mitspieler   { g, map, players: [{ id, name, team }] }
+     x:pos    jeder → alle               siebenmal pro Sekunde: Ort, Blickrichtung, läuft, Schusszähler, Leben, am Boden
+     x:hit    Schütze → Getroffener      { g, to, d }  ich habe dich getroffen. Wer getroffen wird, zieht sich das Leben selbst ab.
+   Wer gerade rollt, weicht aus. Wer sechs Sekunden nichts mehr sendet, gilt als ausgeschieden. Ein Team gewinnt, wenn vom anderen keiner mehr steht.
+   ===================================================================================================== */
+const TD = { on: false, g: '', cfg: null, me: null, hp: 30, dead: false, sendT: 0, idle: 0, sn: 0, ammo: 0, over: -1, endT: 0, pups: [], last: '', res: null, clock: 0 };
+const TD_HP = 30;
+const tdReal = () => rqHere().filter(q => !q.bot);
+const tdInvite = () => rqPick({ game: 'team', label: 'Teamduell', who: tdReal().slice(0, 3), start: L => tdStart(L) });
+function tdStart(L) {
+  if (NO3D) { sfx.deny(); toast('KEIN 3D HIER', 'Das Teamduell braucht 3D'); return; } L = (L || []).filter(q => !q.bot).slice(0, 3); if (!L.length) { sfx.deny(); cribSay('Für das Teamduell braucht es mindestens einen echten Gegner'); return; }
+  const P = [{ id: save.uid, name: netName(save.nick) || 'Gastgeber', team: 0 }]; if (L.length === 1) P.push({ id: L[0].id, name: L[0].name, team: 1 }); else { P.push({ id: L[0].id, name: L[0].name, team: 0 }); for (const q of L.slice(1)) P.push({ id: q.id, name: q.name, team: 1 }); } /* der Erste, der angenommen hat, spielt mit mir */
+  const cfg = { g: Math.random().toString(36).slice(2, 8), map: pick(MEET_MAPS), players: P }; for (const p of P.slice(1)) netEmit('x:start', cfg, p.id); tdEnter(cfg);
+}
+function tdEnter(cfg) { Object.assign(TD, { on: true, cfg, g: cfg.g, over: -1, dead: false, hp: TD_HP, sn: 0, sendT: 0, idle: 0, pups: [], endT: 0, last: '', res: null, clock: 0, me: cfg.players.find(p => p.id === save.uid) }); startCoup(cfg.map, { name: 'das andere Team', team: cfg }); }
+netOn('x:start', (d, q) => {
+  if (!d || !q || !Array.isArray(d.players) || d.players.length < 2 || d.players.length > 4 || APP.state !== 'CRIB' || !rqExpect('team', q.id) || cribBusy()) return; if (NO3D) { toast('KEIN 3D HIER', 'Das Teamduell braucht 3D'); return; }
+  const cfg = { g: String(d.g).slice(0, 8), map: MEET_MAPS.includes(d.map) ? d.map : MEET_MAPS[0], players: d.players.map(p => ({ id: String(p && p.id).slice(0, 24), name: netName(p && p.name) || 'Gast', team: p && p.team ? 1 : 0 })) }; if (cfg.players[0].id !== q.id || !cfg.players.some(p => p.id === save.uid)) return; tdEnter(cfg);
+});
+// beim Aufbau der Arena: Anführer raus, die Mitspieler als ferngesteuerte Figuren rein, alle auf ihre Startplätze
+function tdSetup(x) {
+  const cfg = DUEL.team, F = H.v.flow, V = H.v, b = x.boss, plain = n => n.def.type === 'brute' || n.def.type === 'shield' || n.def.type === 'gren' ? 1 : 0, pool = F.gang().filter(n => n !== b).sort((q, r) => plain(q) - plain(r)), posts = F.gang(1), me = TD.me, side = t => cfg.players.filter(p => p.team === t);
+  const spot = p => { const L = side(p.team), k = L.indexOf(p); if (p.team) { const q = posts[k % posts.length].def; return [q.x, q.z, 0]; } return [V.door[0] + (L.length > 1 ? (k ? 1.2 : -1.2) : 0), -2.8, Math.PI]; };
+  b.a = 9; x.st = 'fight'; x.t = 0; x.obj = false; $('hbS').hidden = true; H.hp = H.hpMax = 6; H.hpDirty = true; TD.ammo = H.ammo; TD.pups = []; const s = spot(me); H.p.x = s[0]; H.p.z = s[1]; H.p.ang = s[2];
+  let i = 0; for (const p of cfg.players) { if (p === me) continue; const n = pool[i++]; if (!n) break; const q = spot(p), ally = p.team === me.team;
+    Object.assign(n, { a: 0, pup: p, ally, x: q[0], z: q[1], tx: q[0], tz: q[1], ang: q[2], ta: q[2], pmv: 0, tm: 0, state: 'fight', hp: TD_HP, hpMax: TD_HP, seen: 0, psn: 0, down: false, kx: 0, kz: 0 });
+    if (n.sh) n.sh.visible = false; if (n.mk) n.mk.visible = false;
+    { const q = NET.peers.get(p.id); let r = null; try { if (q) r = buildChar(charStyle(typeof q.char === 'string' ? q.char : '', q.fit && typeof q.fit === 'object' ? q.fit : {}, q.av && typeof q.av === 'object' ? q.av : null)); } catch (e) { r = null; } /* der Mitspieler sieht aus wie in der Crib */
+      if (r) { n.rig0 = n.rig; r.root.scale.copy(n.rig0.root.scale); n.rig0.root.parent.add(r.root); n.rig0.root.visible = false; r.faR.add(n.gunM); n.rig = r; } }
+    { const e = n.tag || (n.tag = document.createElement('b')); e.className = 'td-tag ' + (ally ? 'ally' : 'foe'); e.textContent = p.name; e.hidden = false; $('heist').append(e); }
+    if (!n.tdMk) { const mk = n.tdMk = new THREE.Mesh(GEO.ring, M(0xffffff, { basic: 1 })); mk.rotation.x = -Math.PI / 2; mk.userData.nc = true; H.B.mG.add(mk); } n.tdMk.material = M(ally ? 0x3dffb0 : 0xff3b4e, { basic: 1 }); n.tdMk.visible = true; n.tdMk.scale.setScalar(1.25); TD.pups.push(n); }
+  const mates = side(me.team).filter(p => p !== me).map(p => p.name), foes = side(1 - me.team).map(p => p.name); setTimeout(() => hSay((mates.length ? 'Mit dir: ' + mates.join(', ') + ' (grün). ' : '') + 'Gegen dich: ' + foes.join(' und ') + ' (rot)'), 400);
+}
+function tdAlive(t) { let n = TD.me.team === t && !TD.dead ? 1 : 0; for (const q of TD.pups) if (q.pup.team === t && !q.down) n++; return n; }
+function tdTick(dt, x) {
+  const p = H.p, me = TD.me, now = performance.now(); x.t += dt; if (H.ammo < TD.ammo) TD.sn++; TD.ammo = H.ammo;
+  if (!TEST && TD.clock && now - TD.clock > 5000 && !TD.dead && TD.over < 0) { TD.hp = 0; tdOut('Du warst zu lange weg und bist raus'); } TD.clock = now; /* App im Hintergrund: wer nicht mitspielt, scheidet aus */
+  if ((TD.sendT -= dt) <= 0) { TD.sendT = .14; const m = { g: TD.g, x: +p.x.toFixed(2), z: +p.z.toFixed(2), a: +p.ang.toFixed(2), m: p.mv > .5 ? 1 : 0, s: TD.sn, h: Math.max(0, Math.round(TD.hp)), d: TD.dead ? 1 : 0 }, key = JSON.stringify(m); if (key !== TD.last || (TD.idle += .14) >= 1) { TD.last = key; TD.idle = 0; netEmit('x:pos', m); } }
+  const k = 1 - Math.exp(-dt * 11); for (const n of TD.pups) { n.seen += dt; if (!n.down) { n.x += (n.tx - n.x) * k; n.z += (n.tz - n.z) * k; n.ang = turnTo(n.ang, n.ta, k); n.pmv = n.tm ? 2.6 : 0; if (n.seen > 6) tdDown(n, n.pup.name + ' ist weg'); } n.tdMk.position.set(n.x, .05, HZ + n.z); n.tdMk.visible = !n.down;
+    if (n.tag) { hv.set(n.x, 3.0, HZ + n.z).project(camera); const off = n.down || hv.z > 1 || Math.abs(hv.x) > 1.05 || Math.abs(hv.y) > 1.05; n.tag.hidden = off; if (!off) n.tag.style.transform = 'translate(' + ((hv.x * .5 + .5) * innerWidth).toFixed(0) + 'px,' + ((-hv.y * .5 + .5) * innerHeight).toFixed(0) + 'px) translate(-50%,-100%)'; } }
+  if (TD.dead) { H.coolT = 9; H.invT = 9; }
+  if (TD.over < 0) { const a0 = tdAlive(0), a1 = tdAlive(1); if (!a0 || !a1) tdEnd(a0 ? 0 : 1); }
+  else if ((TD.endT -= dt) <= 0) tdLeave();
+}
+function tdDown(n, line) { if (n.down) return; n.down = true; n.state = 'down'; n.hp = 0; n.pmv = 0; hs.thud(); FX.dust(n.x, .2, HZ + n.z, 8); if (line) hSay(line); }
+function tdEnd(win) {
+  TD.over = win; TD.endT = TEST ? .4 : 3.2; const won = win === TD.me.team, coins = freePay(won ? 120 : 20), rep = won ? 4 : 0; save.coins += coins; save.rep = (save.rep | 0) + rep; gstat('team', 1, coins); persist(); TD.res = { won, coins, rep }; H.x.obj = won;
+  (won ? sfx.win : sfx.deny)(); flash(won ? '#3dffb0' : '#ff2a3c', .3); hSay(won ? 'Gewonnen! Das andere Team liegt am Boden' : 'Verloren. Dein Team liegt am Boden');
+}
+function tdLeave() { const R = TD.res; TD.on = false; for (const n of TD.pups) { if (n.tdMk) n.tdMk.visible = false; if (n.tag) { n.tag.hidden = true; n.tag.remove(); } if (n.rig0) { const r = n.rig; n.rig0.faR.add(n.gunM); n.rig = n.rig0; n.rig0 = null; n.rig.root.visible = true; r.root.parent && r.root.parent.remove(r.root); try { freeChar(r); } catch (e) {} } n.pup = null; n.ally = false; } TD.pups = []; heistOff(); DUEL = null; go('CRIB', true); if (R) setTimeout(() => toast(R.won ? 'TEAMDUELL GEWONNEN' : 'TEAMDUELL VERLOREN', '+' + R.coins + ' Geld' + (R.rep ? ' · +' + R.rep + ' Ansehen' : '')), 500); }
+// mein Schuss trifft eine ferngesteuerte Figur: Mitspieler bleiben unverletzt, dem Gegner wird der Treffer gemeldet
+function tdShot(n, d, crit) { if (n.ally || n.down || TD.dead || TD.over >= 0) return; netEmit('x:hit', { g: TD.g, to: n.pup.id, d: +Math.min(20, d).toFixed(1) }, n.pup.id); FX.spark(n.x, 1.2, HZ + n.z, crit ? 16 : 8); n.hitT = .18; hHitFx(n, d, crit, false); (crit ? hs.critm : hs.hitm)(); }
+netOn('x:pos', (d, q) => {
+  if (!TD.on || !d || !q || d.g !== TD.g) return; const n = TD.pups.find(n => n.pup && n.pup.id === q.id); if (!n) return; n.seen = 0; if (n.down) return;
+  n.tx = clamp(+d.x || 0, -60, 60); n.tz = clamp(+d.z || 0, -60, 60); n.ta = +d.a || 0; n.tm = d.m ? 1 : 0; n.hp = clamp(+d.h || 0, 0, TD_HP);
+  const s = d.s | 0; if (s > n.psn) { n.psn = s; const mx = n.x + Math.sin(n.ta) * .7, mz = n.z + Math.cos(n.ta) * .7; hs.shot(.6); FX.spark(mx, 1.35, HZ + mz, 6); for (let i = 1; i < 9; i++) emit(mx + Math.sin(n.ta) * i, 1.3, HZ + mz + Math.cos(n.ta) * i, { v: [0, 0, 0], sp: .25, life: .16 + i * .012, s: [.14, .02], c: n.ally ? [.5, 1, .8] : [1, .5, .4], a: 1 }); }
+  if (d.d) tdDown(n, n.pup.name + ' liegt am Boden');
+});
+netOn('x:hit', (d, q) => {
+  if (!TD.on || !d || !q || d.g !== TD.g || d.to !== save.uid || TD.dead || TD.over >= 0) return; const from = TD.cfg.players.find(p => p.id === q.id); if (!from || from.team === TD.me.team) return; /* nur Gegner aus dieser Partie können mich treffen */
+  if (H.rollT > 0) { hSay('Ausgewichen!'); flash('#fff2c0', .08); return; } tdHurt(clamp(+d.d || 0, 0, 20));
+});
+function tdHurt(d) { if (TD.dead || TD.over >= 0 || !(d > 0)) return; TD.hp -= d; H.hp = Math.max(1, Math.ceil(TD.hp / 5)); H.hpDirty = true; hs.hurt(); flash('#ff2a3c', .4); G.shake = Math.max(G.shake, .45); FX.spark(H.p.x, 1.2, HZ + H.p.z, 10); if (TD.hp <= 0) tdOut(); }
+function tdOut(line) { TD.dead = true; TD.hp = 0; H.hp = 0; H.hpDirty = true; TD.last = ''; TD.sendT = 0; hGoal(); hSay(line || (tdAlive(TD.me.team) ? 'Du bist raus. Dein Team kämpft weiter' : 'Du bist raus')); }
+function tdQuit() { show('pause', false); if (TD.over < 0) { TD.dead = true; netEmit('x:pos', { g: TD.g, x: 0, z: 0, a: 0, m: 0, s: TD.sn, h: 0, d: 1 }); TD.res = null; } tdLeave(); if (TD.over < 0) cribSay('Du hast das Teamduell verlassen'); }
+netOn('leave', q => { if (!TD.on) return; const n = TD.pups.find(n => n.pup && n.pup.id === q.id); if (n) tdDown(n, q.name + ' ist weg'); });
+function tdPanel(P) {
+  P.append(el('p', 'cp-note first', 'Das Schießduell aus der Arena, aber gegen echte Gegner. Lädst du einen ein, heißt es 1 gegen 1. Bei zweien spielt der Erste mit dir gegen den Zweiten, bei dreien ist es 2 gegen 2. Mitspieler haben einen grünen Ring, Gegner einen roten.'));
+  const n = tdReal().length, b = el('button', 'cbtn wide start', n ? 'MITSPIELER EINLADEN' : 'NIEMAND DA'); b.disabled = !n || NO3D; b.onclick = () => { audioInit(); menuTap(); tdInvite(); }; P.append(b);
+  P.append(el('p', 'cp-note', NO3D ? 'In dieser Ansicht gibt es kein 3D. Über deinen Spiel-Link geht es.' : n ? 'Wer gewinnt, bekommt 120 Geld und 4 Ansehen. Rollen weicht Treffern aus.' : 'Dafür müssen echte Freunde in der Crib sein. Gegen den Computer gibt es das Duell im Bunker-Menü „1 gegen 1“.'));
+}
+/* =====================================================================================================
    HUB: Titelbild, Hauptmenü, Crib, Shop und Tasche im Comic-Stil (2D-Canvas und HTML).
    Eine Zustandsmaschine führt durch alles: TITLE → MENU → CRIB / SHOP / BAG / CREW / COUP → HEIST → ESCAPE.
    Hauptspiel sind Menü, Crib und die Coups. „Coup“ im Menü und der Coup-Tisch in der Crib öffnen dieselbe Auswahl (Bank, Underground-Poker,
@@ -9336,7 +9532,7 @@ function cribDraw(dt, c) {
   hubVignette(c, .5);
 }
 // Schrank, Bunker, Kartentisch und Coup-Tisch öffnen ein Blatt über der Bude. Solange es offen ist, steht die Figur still.
-const PANEL_NAME = { ward: 'KLEIDERSCHRANK', table: 'KARTENTISCH', bunker: 'BUNKER', coup: 'COUPS', plan: 'COUP-TISCH', games: 'GAMES', trade: 'TAUSCHEN', invite: 'FREUNDE EINLADEN', c4: 'VIER GEWINNT', luegner: 'LÜGNER', emo: 'EMOTES', rqpick: 'WEN EINLADEN?', turm: 'BLOCKKRIEG', muehle: 'MÜHLE', piano: 'PIANO DUO', quiz: 'QUIZ-BATTLE', build: 'CRIB-AUSBAU', kniffel: 'KNIFFEL', imp: 'IMPOSTER', duel: 'DUELL' };
+const PANEL_NAME = { ward: 'KLEIDERSCHRANK', table: 'KARTENTISCH', bunker: 'BUNKER', coup: 'COUPS', plan: 'COUP-TISCH', games: 'GAMES', trade: 'TAUSCHEN', invite: 'FREUNDE EINLADEN', c4: 'VIER GEWINNT', luegner: 'LÜGNER', emo: 'EMOTES', team: 'TEAMDUELL', rqpick: 'WEN EINLADEN?', turm: 'BLOCKKRIEG', muehle: 'MÜHLE', piano: 'PIANO DUO', quiz: 'QUIZ-BATTLE', build: 'CRIB-AUSBAU', kniffel: 'KNIFFEL', imp: 'IMPOSTER', duel: 'DUELL' };
 /* =====================================================================================================
    CRIB-AUSBAU: Stufen, Möbel, Haustier
    Kreislauf: Coups bringen Geld → Möbel bringen Wohnwert → genug Wohnwert plus Geld hebt die Crib eine Stufe →
@@ -9554,12 +9750,14 @@ function heatBox(P) { const box = el('div', 'heatbox'), tip = heatTip(); box.app
   box.append(el('small', '', 'Wer gerade zugeschlagen hat, findet beim nächsten Mal weniger. Abwechseln lohnt sich.')); P.append(box); }
 function coupPay(o) {
   const base = o.loot | 0, hk = heatKey(o.from), ht = heatOf(hk), tip = !DUEL && heatTip() === hk, hm = HEAT_MULT[ht.n] * (tip ? 1.5 : 1), total = Math.round(base * cribBonus() * hm), quiet = o.stage === 0 && !DUEL, gain = Math.max(2, Math.round(total / 25)) + (quiet ? 3 : 0), r0 = rankOf(save.rep | 0);
-  save.coins += total; save.rep = (save.rep | 0) + gain; save.coups = (save.coups | 0) + 1; persist(); const r1 = rankOf(save.rep);
+  const ST = starPay(o, hk); save.coins += total; save.rep = (save.rep | 0) + gain; save.coups = (save.coups | 0) + 1; persist(); const r1 = rankOf(save.rep);
   goCrib(); // die Abrechnung liegt über der Crib
   $('pTitle').textContent = DUEL ? 'DUELL GEWONNEN' : o.secured ? 'ABKASSIERT' : 'KNAPP RAUS'; $('pLine').textContent = DUEL ? duelName() + ' liegt am Boden. Das spricht sich rum.' : pick(quiet ? ['Keiner hat was gemerkt. So macht man das.', 'Leise rein, leise raus. Die Kasse stimmt.'] : ['Laut war es, aber das Geld ist da.', 'Die Nachbarn reden noch morgen davon.', 'Beute im Kofferraum, Puls bei 180.']);
   $('pLoot').textContent = '+' + base; { const cb = Math.round(base * cribBonus()) - base; $('pBonus').textContent = cb > 0 ? '+' + cb : '0'; $('pHeat').textContent = (tip ? 'Tipp · ' : '') + HEAT_NAME[ht.n] + ' · ' + Math.round(hm * 100) + ' %'; $('pLoot').textContent = '+' + base; } heatAdd(hk); persist(); $('pRep').textContent = '+' + gain + (quiet ? ' (leise)' : '');
   const pr = $('pRank'); pr.textContent = ''; pr.append(el('span', '', r1.i > r0.i ? '⭐ Neuer Rang: ' + r1.name : '⭐ ' + r1.name + (r1.next ? ' · noch ' + (r1.next[0] - save.rep) + ' bis ' + r1.next[1] : '')));
-  show('pay', true); sfx.win(); if (r1.i > r0.i) sfx.chest();
+  { const am = o.am || 1, pa = $('pAlarm'); pa.textContent = DUEL ? '–' : (o.st0 === 3 ? 'Vollalarm' : 'Stufe ' + (o.st0 | 0)) + (am > 1 ? ' · +' + Math.round((am - 1) * 100) + ' %' : am < 1 ? ' · −' + Math.round((1 - am) * 100) + ' %' : ''); pa.style.color = am > 1 ? 'var(--mint)' : am < 1 ? 'var(--red)' : '';
+    if (ST) { const row = el('div', 'pstars'); STAR_GOALS.forEach((g2, i) => { const e = el('span', (ST.bits >> i & 1 ? 'on' : '') + (ST.fresh >> i & 1 ? ' new' : '')); e.append(el('i', '', '★'), g2[0]); row.append(e); }); pr.append(row); for (const p of ST.perks) pr.append(el('span', 'pperk', '🎁 Neu freigeschaltet: ' + p[2] + ' · ' + p[3])); if (!ST.perks.length) { const n = starsAll(), nx = PERKS.find(p => p[0] > n); if (nx) pr.append(el('span', 'pnext', n + ' von ' + starMax() + ' Sternen · noch ' + (nx[0] - n) + ' bis ' + nx[2])); } } }
+  show('pay', true); sfx.win(); if (r1.i > r0.i || ST && ST.perks.length) sfx.chest();
 }
 { const ch = $('cribChips'); for (const t of SAY_CHIPS) { const b = el('button', 'cbtn mini', t); b.onclick = () => { ch.hidden = true; cribSayOut(t); }; ch.append(b); }
   { const row = el('div', 'sayrow'), inp = document.createElement('input'), go3 = el('button', 'cbtn mini', '➤'); inp.id = 'cribIn'; inp.type = 'text'; inp.maxLength = 60; inp.placeholder = 'Schreib was …'; inp.autocomplete = 'off'; inp.enterKeyHint = 'send'; inp.setAttribute('aria-label', 'Nachricht'); go3.setAttribute('aria-label', 'Senden');
@@ -9610,14 +9808,16 @@ function cribPanel(kind) {
   else if (kind === 'luegner') lgPanel(P);
   else if (kind === 'turm') twPanel(P);
   else if (kind === 'emo') emoPanel(P);
+  else if (kind === 'team') tdPanel(P);
   else if (kind === 'rqpick') rqPickPanel(P);
   else if (kind === 'muehle') muPanel(P);
   else if (kind === 'trade') tradeBody(P);
-  else if (kind === 'plan' || kind === 'games') { const list = kind === 'plan' ? [['coup', '💰', 'COUPS', 'Allein losziehen: Geld und Ansehen für deine Crib'], ['games', '🎮', 'GAMES', 'Imposter, 1 gegen 1, Piano Duo und Quiz-Battle']] : [['imp', '🎭', 'IMPOSTER', 'Einer spielt falsch. Aufgaben, Sitzungen, Abstimmung'], ['duel', '⚔️', '1 GEGEN 1', 'Duell in der Arena, mit Spezialattacke'], ['piano', '🎹', 'PIANO DUO', 'Zu zweit ein Stück spielen. Derselbe Ton von beiden kostet ein Leben'], ['quiz', '🧠', 'QUIZ-BATTLE', 'Zehn Fragen, alle tippen gleichzeitig. Tempo gibt Punkte, am Ende steht das Siegertreppchen'], ['c4', '🔴', 'VIER GEWINNT', 'Vier in eine Reihe, auf zwei Gewinnsätze. Gegen einen Freund oder den Computer'], ['luegner', '🤥', 'LÜGNER', 'Alle kennen den geheimen Begriff, nur einer blufft sich mit einem Hinweis durch. Zehn Minuten, 3 bis 7 Spieler'], ['turm', '🏪', 'BLOCKKRIEG', 'Echtzeit-Duell um zwei Gassen: Karten ausspielen, Läden zerlegen. Acht Karten wählst du selbst']];
+  else if (kind === 'plan' || kind === 'games') { const list = kind === 'plan' ? [['coup', '💰', 'COUPS', 'Allein losziehen: Geld und Ansehen für deine Crib'], ['games', '🎮', 'GAMES', 'Imposter, 1 gegen 1, Piano Duo und Quiz-Battle']] : [['imp', '🎭', 'IMPOSTER', 'Einer spielt falsch. Aufgaben, Sitzungen, Abstimmung'], ['duel', '⚔️', '1 GEGEN 1', 'Duell in der Arena, mit Spezialattacke'], ['piano', '🎹', 'PIANO DUO', 'Zu zweit ein Stück spielen. Derselbe Ton von beiden kostet ein Leben'], ['quiz', '🧠', 'QUIZ-BATTLE', 'Zehn Fragen, alle tippen gleichzeitig. Tempo gibt Punkte, am Ende steht das Siegertreppchen'], ['c4', '🔴', 'VIER GEWINNT', 'Vier in eine Reihe, auf zwei Gewinnsätze. Gegen einen Freund oder den Computer'], ['luegner', '🤥', 'LÜGNER', 'Alle kennen den geheimen Begriff, nur einer blufft sich mit einem Hinweis durch. Zehn Minuten, 3 bis 7 Spieler'], ['team', '🔫', 'TEAMDUELL', 'Das 3D-Schießduell gegen echte Gegner, 1 gegen 1 bis 2 gegen 2'], ['turm', '🏪', 'BLOCKKRIEG', 'Echtzeit-Duell um zwei Gassen: Karten ausspielen, Läden zerlegen. Acht Karten wählst du selbst']];
     for (const [k, ic, t, d] of list) { const b = el('button', 'ptile'); b.append(el('i', '', ic), el('b', '', t), el('small', '', d)); b.onclick = () => { audioInit(); sfx.click(); cribPanel(k); }; P.append(b); }
     if (kind === 'games') { const bk = el('button', 'cbtn mini', '◀ Coup-Tisch'); bk.style.marginTop = '10px'; bk.onclick = () => { sfx.click(); cribPanel('plan'); }; P.append(bk); } }
-  else if (kind === 'duel') { P.append(el('p', 'cp-note first', 'Eins gegen eins in der Arena: nur du und dein Gegner, wer zuerst am Boden liegt, verliert. Gewinnst du, gibt es Beute und Ansehen. Im Moment steuert der Computer deinen Gegner.'));
-    const names = [...NET.peers.values()].map(q => q.name).slice(0, 4); names.push('Trainingspartner'); for (const nm of names) { const b = el('button', 'cbtn wide' + (nm === 'Trainingspartner' ? ' ghost2' : ''), 'GEGEN ' + nm.toUpperCase()); b.style.marginTop = '8px'; b.onclick = () => { audioInit(); menuTap(); duelStart(nm); }; P.append(b); } }
+  else if (kind === 'duel') { P.append(el('p', 'cp-note first', 'Eins gegen eins in der Arena: nur du und dein Gegner, wer zuerst am Boden liegt, verliert. Gewinnst du, gibt es Beute und Ansehen. Freunde in deiner Crib forderst du echt heraus, den Trainingspartner steuert der Computer.'));
+    const names = [...NET.peers.values()].filter(q => !q.away).slice(0, 4); names.push({ name: 'Trainingspartner', bot: true, cpu: true }); for (const q of names) { const nm = q.name, b = el('button', 'cbtn wide' + (q.cpu ? ' ghost2' : ''), 'GEGEN ' + nm.toUpperCase()); b.style.marginTop = '8px'; b.onclick = () => { audioInit(); menuTap(); if (q.bot || NO3D) duelStart(nm); else rqAsk({ game: 'team', label: '1 gegen 1', who: [q], start: L => tdStart(L) }); }; P.append(b); }
+    if (tdReal().length > 1) { const b = el('button', 'cbtn wide start', 'TEAMDUELL · BIS 2 GEGEN 2'); b.style.marginTop = '8px'; b.onclick = () => { audioInit(); menuTap(); cribPanel('team'); }; P.append(b); } }
   else if (kind === 'imp') { const L = tblPlayers(7, true), n = Math.max(5, L.length); P.append(el('p', 'cp-note first', 'Einer aus der Runde ist der Imposter. Die Crew erledigt Aufgaben im Versteck und versucht, ihn per Abstimmung rauszuwerfen. Der Imposter schaltet Leute aus, ohne gesehen zu werden.'));
     const who = el('div', 'im-who'); for (const p of L) who.append(el('span', '', p.name)); for (let i = L.length; i < n; i++) who.append(el('span', 'bot', 'Computer')); P.append(who, el('p', 'cp-note', n + ' Spieler, ein Imposter. Wer du bist, erfährst du beim Start. Gewinn: 100 als Crew, 180 als Imposter, dazu Ansehen.'));
     const b = el('button', 'cbtn wide start', 'RUNDE STARTEN'); b.onclick = () => { audioInit(); menuTap(); impStart({ n }); }; P.append(b); }
@@ -9672,7 +9872,7 @@ function bunkerBody0(P) {
   cv.onclick = () => { audioInit(); SHOP.shine = 0; SHOP.pop = 0; tone(1400, .12, 'triangle', .08, 2400); };
   const info = el('div', 'winfo'); info.append(el('b', '', W.name), el('span', '', W.tag));
   const b = eq ? buyBtn('IN DER HAND', 0, false, () => {}, true) : own ? buyBtn('AUSRÜSTEN', 0, true, () => { save.weapon = id; persist(); sfx.buy(); hs.gun(); SHOP.shine = 0; SHOP.pop = 0; cribPanel('bunker'); cribSay(W.name + ' liegt jetzt in der Hand'); }) : buyBtn('GIBT ES IM SHOP · ' + W.price, 0, false, () => {});
-  b.classList.add('wide'); box.append(cv, info, wStatsEl(W), b); P.append(box);
+  b.classList.add('wide'); box.append(cv, info, wStatsEl(W), b); P.append(box); ammoBox(P, () => cribPanel('bunker'));
   const list = el('div', 'wlist'); for (const k in WEAPONS) { const q = WEAPONS[k], o = save.weapons.includes(k), c2 = el('button', 'wcard' + (k === id ? ' on' : '') + (o ? '' : ' lock')), mc = document.createElement('canvas'); mc.width = 176; mc.height = 96; weaponPaint(mc.getContext('2d'), k, 176, 96, 0, 2, false); c2.append(mc, el('b', '', q.name), el('small', '', save.weapon === k ? '✔ in der Hand' : o ? 'im Regal' : 'fehlt noch')); c2.onclick = () => { audioInit(); sfx.click(); tone(1400, .12, 'triangle', .08, 2400); SHOP.sel = k; SHOP.shine = 0; SHOP.pop = 0; cribPanel('bunker'); }; list.append(c2); } P.append(list);
   P.append(el('p', 'cp-note', 'Tipp die Waffe oben an, um sie zu inspizieren. Was du ausrüstest, hast du im nächsten Coup in der Hand.'));
 }
@@ -9926,19 +10126,19 @@ function coupMap(sel, pick) {
   return cv;
 }
 function coupList(P, inCrib) {
-  heatBox(P);
+  starBox(P); heatBox(P);
   const sel = COUPS[save.coup] ? save.coup : 'bank', redo = () => { if (inCrib) cribPanel('coup'); else coupOpen(); }, wrap = el('div', 'coups');
   const choose = id => { audioInit(); if (save.coup === id) return; sfx.click(); tone(1400, .1, 'triangle', .07, 2200); save.coup = id; persist(); redo(); };
   P.append(coupMap(sel, choose));
   for (const id of CLIST) {
     const V = COUPS[id], I = V.info, on = id === sel, b = el('button', 'coup' + (on ? ' on' : '')), tx = el('div', 'coup-t'), risk = el('span', 'risk'); b.style.setProperty('--c', I.col);
     risk.append('Risiko'); for (let i = 0; i < 3; i++) risk.append(el('i', i < I.risk ? 'on' : ''));
-    const meta = el('div', 'coup-m'); meta.append(risk, el('span', '', 'Beute ' + I.pay), el('span', '', I.time)); tx.append(el('b', '', V.name), el('p', '', I.tag), meta); if (on) tx.append(el('small', '', I.steps.join(' → ')));
+    const meta = el('div', 'coup-m'); meta.append(risk, el('span', '', 'Beute ' + I.pay), el('span', '', I.time)); { const hd = el('b', '', V.name), sb = save.stars[id] | 0; hd.append(starRow(sb, 0)); tx.append(hd, el('p', '', I.tag), meta); if (on) { tx.append(el('small', '', I.steps.join(' → '))); const gl = el('small', 'goals'); STAR_GOALS.forEach((g2, i) => { const e = el('span', sb >> i & 1 ? 'on' : ''); e.append(el('i', '', '★'), g2[1]); gl.append(e); }); tx.append(gl); } }
     b.append(coupIcon(id), tx); b.onclick = () => choose(id); wrap.append(b);
   }
-  P.append(wrap);
+  P.append(wrap); ammoBox(P, redo);
   const go2 = el('button', 'cbtn wide start', 'LOS: ' + COUPS[sel].name.toUpperCase()); go2.onclick = () => { audioInit(); menuTap(); startCoup(sel); }; P.append(go2);
-  P.append(el('p', 'cp-note', 'Coups bringen Geld und Ansehen für deine Crib. Abgerechnet wird, sobald du mit der Beute draußen bist.'));
+  P.append(el('p', 'cp-note', 'Je höher der Alarm, desto mehr Polizei: Stufe 1 schickt eine Streife, Stufe 2 Verstärkung, bei Vollalarm stürmt das SEK. Ohne Alarm gibt es 25 % mehr Beute, bei Vollalarm 15 % weniger.'));
 }
 function coupOpen() { show('coupUi', true); const b = $('coupBody'); b.textContent = ''; coupList(b, false); }
 
