@@ -556,6 +556,12 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 #bfErr{position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#3a0d12;color:#ffd9dc;border:2px solid #ff5a6a;border-radius:10px;padding:8px 10px;font:12px/1.35 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;max-height:45vh;overflow:auto;-webkit-user-select:text;user-select:text}#bfErr[hidden]{display:none}
 #bfUpd{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));z-index:99998;background:#123a2a;color:#d9ffe9;border:2px solid #3dffb0;border-radius:12px;padding:10px 12px;font:700 15px/1.25 'Barlow Condensed',system-ui,sans-serif;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 .spbox{background:#17121f;color:#f4e9cd;border-radius:14px;padding:9px 12px 10px;margin:8px 0 4px}.spbox b{display:block;font:400 15px/1 var(--display);color:#ffd98a;margin-bottom:5px}.spbox p{margin:0 0 8px;font:600 13px/1.25 var(--body)}.spchips{display:flex;flex-wrap:wrap;gap:5px}.spchips .cbtn.mini{padding:6px 8px;font-size:12px}.spchips .cbtn.mini.on{background:#ffd21f;color:#17121f;box-shadow:0 0 0 2px #fff inset}
+.job-hud{position:absolute;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);z-index:3;padding:5px 11px;border-radius:999px;background:rgba(16,14,34,.72);border:1px solid rgba(255,216,138,.55);color:#ffd98a;font:700 13px/1.1 var(--body);white-space:nowrap;pointer-events:none}.job-hud.bad{color:#ff8a94;border-color:rgba(255,90,106,.5)}.job-hud[hidden]{display:none}
+.lg-box{background:#17121f;color:#f4e9cd;border-radius:14px;padding:12px 14px;margin:8px 0 6px;display:grid;grid-template-columns:54px 1fr;gap:2px 10px;align-items:center}.lg-box>i{grid-row:1/3;font:400 40px/1 sans-serif;font-style:normal;text-align:center}.lg-box>b{font:400 22px/1 var(--display);color:#ffd98a}.lg-box>small{font:500 13px/1.25 var(--body);opacity:.9}.lg-box>small:last-child{grid-column:1/3;margin-top:4px;opacity:.75}
+.lg-bar{grid-column:1/3;height:10px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:6px}.lg-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd21f,#3dffb0);border-radius:6px}
+.lg-ranks{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}.lg-ranks span{font:700 12px/1 var(--body);padding:6px 8px;border-radius:999px;background:#efe6d2;color:#17121f;opacity:.55}.lg-ranks span.done{opacity:.85;background:#d9f5e4}.lg-ranks span.on{opacity:1;background:#ffd21f;box-shadow:0 0 0 2px #17121f inset}
+.rv-row{display:grid;grid-template-columns:44px 1fr;gap:2px 10px;align-items:center;background:#fffaf0;color:#17121f;border:3px solid #17121f;border-radius:14px;padding:10px 12px;margin-top:9px;box-shadow:3px 3px 0 #17121f}.rv-row>i{grid-row:1/3;font:400 28px/1 sans-serif;font-style:normal;text-align:center}.rv-row>b{font:400 17px/1.1 var(--display)}.rv-row>small{font:500 13px/1.25 var(--body);opacity:.85}.rv-row>p{grid-column:1/3;margin:6px 0 2px;font:500 14px/1.3 var(--body);font-style:italic}.rv-row>.rv-pay{grid-column:1/3;margin-top:3px}.rv-row>.cbtn{grid-column:1/3;margin-top:8px}.rv-row.done{background:#d9f5e4}.rv-row.lock{opacity:.62;box-shadow:none}.rv-row.on{background:#fff3c4}
+.mchips{align-items:center;margin:8px 0 2px}.mchips small{font:700 13px/1 var(--body);min-width:46px;opacity:.8}.mchips .cbtn.mini{padding:8px 11px;font-size:13px}
 #tdBlind{position:absolute;inset:0;z-index:4;background:#fff;pointer-events:none}
 .ctf-hud{width:104px;padding:5px 8px 6px;border-radius:12px;background:rgba(16,14,34,.72);border:1px solid rgba(255,255,255,.12);text-align:center;box-sizing:border-box}.ctf-hud div{display:flex;justify-content:center;align-items:baseline;gap:7px;font:700 28px/1 'Barlow Condensed',sans-serif}.ctf-hud b:first-child{color:#3dffb0}.ctf-hud b:last-child{color:#ff6b78}.ctf-hud i{font-style:normal;color:#cfd3e6;opacity:.7}.ctf-hud small{display:block;margin-top:3px;font:700 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;color:#cfd3e6}
 .td-tag{position:absolute;left:0;top:0;z-index:3;pointer-events:none;font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em;padding:3px 7px 2px;border-radius:9px;background:rgba(10,12,20,.78);white-space:nowrap}.td-tag.ally{color:#3dffb0;box-shadow:inset 0 0 0 1.5px #3dffb0}.td-tag.foe{color:#ff6b78;box-shadow:inset 0 0 0 1.5px #ff3b4e}
@@ -1153,7 +1159,7 @@ body.in-coup #toast{top:14%;font-size:clamp(17px,5vw,26px)}body.in-coup #toast s
   <div class="h-top">
     <div class="h-card"><small id="hPhase"></small><b id="hGoal"></b><ul id="hTasks"></ul></div>
     <div class="h-side"><button id="hPause" class="icon" aria-label="Pause">II</button>
-      <div class="ctf-hud" id="ctfHud" hidden><div><b id="ctfA">0</b><i>:</i><b id="ctfB">0</b></div><small><span id="ctfL">🚩 bis 3</span> · <span id="ctfT">8:00</span></small></div><div class="h-alarm" id="hAlarmBox" data-s="0"><span>ALARM</span><div class="h-bar"><i id="hAlarm"></i></div><em id="hStage">Stufe 0</em><small id="hNote" hidden></small><small id="hCams" data-s="on">Kameras aktiv</small></div><div id="hHp" hidden></div><canvas id="hMap" width="192" height="192" aria-label="Minimap"></canvas></div>
+      <div class="job-hud" id="jobHud" hidden></div><div class="ctf-hud" id="ctfHud" hidden><div><b id="ctfA">0</b><i>:</i><b id="ctfB">0</b></div><small><span id="ctfL">🚩 bis 3</span> · <span id="ctfT">8:00</span></small></div><div class="h-alarm" id="hAlarmBox" data-s="0"><span>ALARM</span><div class="h-bar"><i id="hAlarm"></i></div><em id="hStage">Stufe 0</em><small id="hNote" hidden></small><small id="hCams" data-s="on">Kameras aktiv</small></div><div id="hHp" hidden></div><canvas id="hMap" width="192" height="192" aria-label="Minimap"></canvas></div>
   </div>
   <div id="hVault" hidden><b id="hTime">20,0</b><span><i class="coin"></i><em id="hLoot">0</em></span></div>
   <div id="hDrill" hidden><span>BOHRER</span><div><i id="hDrillBar"></i></div></div>
@@ -1357,6 +1363,8 @@ function mergeSave(s) {
   save.rep = clamp(s.rep | 0, 0, 999999); save.coups = clamp(s.coups | 0, 0, 999999); save.nick = typeof s.nick === 'string' ? s.nick.slice(0, 12) : ''; save.guests = s.guests === undefined ? 2 : clamp(s.guests | 0, 0, 4);
   save.uid = typeof s.uid === 'string' && /^[a-z0-9]{8}$/.test(s.uid) ? s.uid : ''; save.code = typeof s.code === 'string' && /^[A-Z2-9]{5}$/.test(s.code) ? s.code : '';
   save.gstat = {}; if (s.gstat && typeof s.gstat === 'object') for (const k of ['poker', 'blackjack', 'dice', 'hilo']) { const q = s.gstat[k]; if (q && isFinite(q.n) && isFinite(q.net)) save.gstat[k] = { n: Math.max(0, q.n | 0), net: Math.round(q.net) }; }
+  // Solo: Bot-Einstellungen, Liga, Rivalen, Aufträge. Die Einzelwerte säubern die Lesefunktionen in bots.js und solo.js
+  for (const k of ['botui', 'liga', 'rival', 'job']) { let v = null; try { v = s[k] && typeof s[k] === 'object' ? JSON.parse(JSON.stringify(s[k])) : null; } catch (e) { v = null; } if (v && JSON.stringify(v).length < 600) save[k] = v; else delete save[k]; }
   }
 }
 try {
@@ -1609,7 +1617,7 @@ function setMute(m) { save.mute = m; if (AU.master) AU.master.gain.value = m ? 0
 
 /* ================= Renderer, Licht, Schatten ================= */
 // Version dieser Datei, wird beim Bauen eingesetzt und steht klein im Menü: So sieht man sofort, welcher Stand gerade läuft.
-const BF_VERSION = 'v60'; window.BFV = 'Version ' + BF_VERSION.replace(/^v/, '');
+const BF_VERSION = 'v61'; window.BFV = 'Version ' + BF_VERSION.replace(/^v/, '');
 // Manche Ansichten (Datei-Vorschau, alte Geräte) geben keine 3D-Fläche her. Dann läuft alles Flache weiter (Menü, Crib, alle Spiele dort), nur Coups, Duell und Fluchtfahrt nicht.
 let NO3D = false, renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true, powerPreference: 'high-performance' }); }
@@ -4198,7 +4206,7 @@ function curtain() {
   c.classList.remove('out'); c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { c.classList.add('out'); setTimeout(() => { c.hidden = true; }, 420); }, 160)));
 }
 // „Coup starten“ führt zuerst in den spielbaren Raub (heist.js). Der endet mit startEscape() und übergibt Beute und Alarmstufe.
-function startCoup(id, duel) { if (!duel && typeof id === 'string' && COUPS[id] && !coupOpenFor(id) && !TEST) { sfx.deny(); return; } DUEL = duel || null; $('hbS').hidden = true; $('hbCt').textContent = 'Bedrohen'; chaseOff(); audioInit(); sfx.click(); hideAll(); H.pick = typeof id === 'string' && COUPS[id] ? id : COUPS[save.coup] ? save.coup : 'bank'; if (COUPS[H.pick].pick) H.pick = TEST && window.__MEETMAP || COUPS[H.pick].pick(); /* der Treffpunkt würfelt eine seiner drei Karten */ if (TEST && window.__NOHEIST) startEscape({ loot: 0, stage: 0 }); else heistStart(); }
+function startCoup(id, duel) { SOLO.jobRun = SOLO.jobNext; SOLO.jobNext = null; if (!duel && typeof id === 'string' && COUPS[id] && !coupOpenFor(id) && !TEST) { sfx.deny(); return; } DUEL = duel || null; $('hbS').hidden = true; $('hbCt').textContent = 'Bedrohen'; chaseOff(); audioInit(); sfx.click(); hideAll(); H.pick = typeof id === 'string' && COUPS[id] ? id : COUPS[save.coup] ? save.coup : 'bank'; if (COUPS[H.pick].pick) H.pick = TEST && window.__MEETMAP || COUPS[H.pick].pick(); /* der Treffpunkt würfelt eine seiner drei Karten */ if (TEST && window.__NOHEIST) startEscape({ loot: 0, stage: 0 }); else heistStart(); }
 // Die Flucht: das bisherige Spiel, unverändert. res kommt aus dem Coup; ohne res (Nochmal) bleibt die Beute des letzten Coups im Sack.
 function startEscape(res) {
   chaseOff(); if (H.on) heistOff(); // nie zwei Spielteile gleichzeitig
@@ -5009,7 +5017,7 @@ function boot() {
   makeActors(); setChar(save.char); applyQuality(); setMute(save.mute);
   if (PREVIEW) { document.title = 'Big Fart · Preview'; document.querySelector('.brand p').textContent = 'PREVIEW · ALLES FREI'; }
   goMenu(); initCloud(); csInit(); plyInit();
-  window.__game = { BAL, ballKick, ballShoot, ballStep, ballMine, ballRule, WB, wbStart, wbAct, wbQuit, wbEnd, specN, specAdd, specUse, specGain, specPrice, specPack, SPEC_MAX, coupPay, shopOpen, ROOMS, STN, CSPOTS, CCOL, CROOM, cribRoomSet, furnOk, roomReach, roomThumb, cribPlaceStart, furnPlaced, furnAt, cribFree, cribCol, SHOP, tdShot, tdHurt, CTF, ctfStart, ctfAuth, ctfWho, PLY, plyLoad, plyBeat, plyJoin, IMP_SPOTS, IMP_ROOMS, impAct, impMiniWin, FURN, impStart, impInvite, impPub, IMP, hAlarm, hReload, hMelee, hSee, copSend, copTick, ammoSettle, ammoPlace, wCarry, perk, perkSet, starsAll, PERKS, COP_DEFS, hFire, hHurt, netEmit, setPaused, G, TD, tdStart, tdInvite, tdEnter, tdAlive, MEET_MAPS, BF_VERSION, NO3D, twStart4, twInvite4, twNames, freePay, FREE_CAP, pkInvite, pkView, pkRemote, pkCloseRemote, pkKey, HQ, hubPace, CS, csLoad, csPush, csSid, csInit, csFmt, cribCovered, RQ, rqAsk, rqAnswer, rqCancel, rqHere, rqPick, rqRunning, c4Invite, muInvite, twInvite, piaInvite, qzInvite, knInvite, mmInvite, lgInvite, knStart, netRejoin, roomLast, roomMark, netAway, EMOTES, EMO, EMO_FREE, emoDo, emoBuy, emoOwn, emoPose, TW, TW_CARDS, TW_KEYS, TW_PICK, twNew, twStep, twPlay, twAi, twStart, twQuit, twDeck, twMine, twDraw, twView, twTick, LG, LG_WORDS, LG_RAW, lgStart, lgPass, lgPassNext, lgPause, lgEnd, lgQuit, lgPick, lgOpenCard, lgTick, MU, MU_ADJ, MU_MILLS, muNew, muAct, muBrain, muMoves, muTakes, muCount, muStart, muOpen, muTap, muQuit, muPub, muClean, C4, c4Start, c4Drop, c4Bot, c4Win, c4Row, c4Mine, c4Quit, cribBusy, invJoin, invCheck, JAGD, chaseTick, INV, invLink, PIA_SONGS, drawDude, AV, qzStart, qzPick, qzPool, qzSeen, qzAnswer, qzMine, qzQuit, QZ_CATS, MAU, QZ, mmNew, mmAct, mmBrain, mmPub, mmCan, mmStart, mmQuit, mmClean, mmTake, PIA, piaStart, piaPress, piaChart, piaTick, piaOff, TRD, trOffer, heatOf, heatAdd, heatTip, heatKey, HEAT_STEP, CLIST, gaveToday, gotToday, IMP_PROPS, IMP_MINI, impSee, impMiniOpen, impMiniWin, impMiniClose, AV, avOpen, SPECIALS, duelSpecial, duelStart, duelName, netCloud, cribOf, knSettle, frOpen2: () => frOpen(), IMP, IMP_CFG, IMP_SPOTS, IMP_ROOMS, impStart, impAct, impTick, impOff, impPath, impOk, impP: id => impP(id), wearUI, piecePrice, dudeLook, TBL, KN_CATS, knScore, knAct, knBrain, knNew, knStart, knRender, knTotal, tblTick, tblOff, NET, netOpen, netClose, netEmit, netLocal, RANKS, rankOf, coupPay, frOpen, cribSayOut, CRIB_LV, FURN, PETS, cribVal, cribFree, cribCol, JAGD, chaseFire, chaseStart, chaseAct, chaseOff, INTRO, SET, INTRO_FOR, INTRO_POOL, introPick, renderer, G, P, L: () => L, tick, render: () => renderer.render(scene, camera), act, obstacles: () => obstacles, coins: () => coins, gems: () => gems, pows: () => pows, startCoup, setupLevel, save, laneX, sectionAt, speedAt, inTunnel, elev, airAt, GEN, scene, camera, skipIntro, activate, goMenu, setLv: v => { curLv = v; }, sun, INTRO, SET, C, AU, SONG, rig: () => rig, cop: () => copRig, OB, beginRun, audio: { musicStep, sirenMix, musicMix, sfx }, setChar, useItem, ITEMS, CHARS, AZ, flow, CRE, POW, hook: () => hook, itemInit, H, startHeist: id => { hideAll(); H.pick = id || 'bank'; heistStart(); }, startEscape, APP, go, hubFrame, CRIB, SHOP, SKY, TABLE, CARD_GAMES, cribAct, tableStart, tableMove, shopOpen, bagOpen, WEAPONS, OUTFITS, dudeLook, heistOff, PK, pkOpen, pkAct, pkTick, pkEval, pkDeal, pkClose, pkStrength, COUPS, coupOpen, cribPanel, cribClose, pokerSit, MENU, RADIO, hx: { hDodge, hReload, hReloadTry, hFire, hGangWake, hHurt, hCow, hBail, hAim, hRetry2: hRetry, hReset, hPhase, hTaskDone, hGetGun, hDrillStart, hThreat, hShoot, hPressA, hMiniHit, hDescend, hFinish, hRetry, hSee, hPath, hPush, COUPS } };
+  window.__game = { SOLO, LIGA, RIVALS, JOB_RULES, ligaS, rivalS, jobS, ligaStart, rivalStart, jobRoll, jobAccept, soloTick, soloPanel, FURN, BOT, BOT_LV, botHost, botPath, botClear, botGrid, matchPanel, botUi, persist, toast, BAL, ballKick, ballShoot, ballStep, ballMine, ballRule, WB, wbStart, wbAct, wbQuit, wbEnd, specN, specAdd, specUse, specGain, specPrice, specPack, SPEC_MAX, coupPay, shopOpen, ROOMS, STN, CSPOTS, CCOL, CROOM, cribRoomSet, furnOk, roomReach, roomThumb, cribPlaceStart, furnPlaced, furnAt, cribFree, cribCol, SHOP, tdShot, tdHurt, CTF, ctfStart, ctfAuth, ctfWho, PLY, plyLoad, plyBeat, plyJoin, IMP_SPOTS, IMP_ROOMS, impAct, impMiniWin, FURN, impStart, impInvite, impPub, IMP, hAlarm, hReload, hMelee, hSee, copSend, copTick, ammoSettle, ammoPlace, wCarry, perk, perkSet, starsAll, PERKS, COP_DEFS, hFire, hHurt, netEmit, setPaused, G, TD, tdStart, tdInvite, tdEnter, tdAlive, MEET_MAPS, BF_VERSION, NO3D, twStart4, twInvite4, twNames, freePay, FREE_CAP, pkInvite, pkView, pkRemote, pkCloseRemote, pkKey, HQ, hubPace, CS, csLoad, csPush, csSid, csInit, csFmt, cribCovered, RQ, rqAsk, rqAnswer, rqCancel, rqHere, rqPick, rqRunning, c4Invite, muInvite, twInvite, piaInvite, qzInvite, knInvite, mmInvite, lgInvite, knStart, netRejoin, roomLast, roomMark, netAway, EMOTES, EMO, EMO_FREE, emoDo, emoBuy, emoOwn, emoPose, TW, TW_CARDS, TW_KEYS, TW_PICK, twNew, twStep, twPlay, twAi, twStart, twQuit, twDeck, twMine, twDraw, twView, twTick, LG, LG_WORDS, LG_RAW, lgStart, lgPass, lgPassNext, lgPause, lgEnd, lgQuit, lgPick, lgOpenCard, lgTick, MU, MU_ADJ, MU_MILLS, muNew, muAct, muBrain, muMoves, muTakes, muCount, muStart, muOpen, muTap, muQuit, muPub, muClean, C4, c4Start, c4Drop, c4Bot, c4Win, c4Row, c4Mine, c4Quit, cribBusy, invJoin, invCheck, JAGD, chaseTick, INV, invLink, PIA_SONGS, drawDude, AV, qzStart, qzPick, qzPool, qzSeen, qzAnswer, qzMine, qzQuit, QZ_CATS, MAU, QZ, mmNew, mmAct, mmBrain, mmPub, mmCan, mmStart, mmQuit, mmClean, mmTake, PIA, piaStart, piaPress, piaChart, piaTick, piaOff, TRD, trOffer, heatOf, heatAdd, heatTip, heatKey, HEAT_STEP, CLIST, gaveToday, gotToday, IMP_PROPS, IMP_MINI, impSee, impMiniOpen, impMiniWin, impMiniClose, AV, avOpen, SPECIALS, duelSpecial, duelStart, duelName, netCloud, cribOf, knSettle, frOpen2: () => frOpen(), IMP, IMP_CFG, IMP_SPOTS, IMP_ROOMS, impStart, impAct, impTick, impOff, impPath, impOk, impP: id => impP(id), wearUI, piecePrice, dudeLook, TBL, KN_CATS, knScore, knAct, knBrain, knNew, knStart, knRender, knTotal, tblTick, tblOff, NET, netOpen, netClose, netEmit, netLocal, RANKS, rankOf, coupPay, frOpen, cribSayOut, CRIB_LV, FURN, PETS, cribVal, cribFree, cribCol, JAGD, chaseFire, chaseStart, chaseAct, chaseOff, INTRO, SET, INTRO_FOR, INTRO_POOL, introPick, renderer, G, P, L: () => L, tick, render: () => renderer.render(scene, camera), act, obstacles: () => obstacles, coins: () => coins, gems: () => gems, pows: () => pows, startCoup, setupLevel, save, laneX, sectionAt, speedAt, inTunnel, elev, airAt, GEN, scene, camera, skipIntro, activate, goMenu, setLv: v => { curLv = v; }, sun, INTRO, SET, C, AU, SONG, rig: () => rig, cop: () => copRig, OB, beginRun, audio: { musicStep, sirenMix, musicMix, sfx }, setChar, useItem, ITEMS, CHARS, AZ, flow, CRE, POW, hook: () => hook, itemInit, H, startHeist: id => { hideAll(); H.pick = id || 'bank'; heistStart(); }, startEscape, APP, go, hubFrame, CRIB, SHOP, SKY, TABLE, CARD_GAMES, cribAct, tableStart, tableMove, shopOpen, bagOpen, WEAPONS, OUTFITS, dudeLook, heistOff, PK, pkOpen, pkAct, pkTick, pkEval, pkDeal, pkClose, pkStrength, COUPS, coupOpen, cribPanel, cribClose, pokerSit, MENU, RADIO, hx: { hDodge, hReload, hReloadTry, hFire, hGangWake, hHurt, hCow, hBail, hAim, hRetry2: hRetry, hReset, hPhase, hTaskDone, hGetGun, hDrillStart, hThreat, hShoot, hPressA, hMiniHit, hDescend, hFinish, hRetry, hSee, hPath, hPush, COUPS } };
   if (save.refund) { const r = save.refund; delete save.refund; save.stamp = Date.now(); persist(); setTimeout(() => toast('+' + r + ' MÜNZEN', 'Erstattung für alte Items'), 900); }
   if (TEST) { const l = $('loader'); if (l) l.remove(); } else requestAnimationFrame(frame);
 }
@@ -5570,7 +5578,7 @@ function hFire(ang, raw) {
   if (H.ammo <= 0) { if (H.res > 0) { hReload(); return false; } return hMelee(ang); }
   const auto = W.cool < .2; H.ammo--; H.coolT = W.cool; H.aimT = Math.max(H.aimT, W.cool + .3); /* Blick bleibt bis zum nächsten Schuss auf dem Ziel, auch beim Seitwärtslaufen */ p.ang = ang; H.fireT = .22; H.hudW = true;
   hs.shot(W.vol * (auto ? .7 : 1)); hMuzzle(W.stun ? 1.1 : (.8 + W.vol * .6) * (auto ? .75 : 1), auto ? .07 : .13, W.stun ? 0x9fe8ff : 0xffffff); G.shake = Math.max(G.shake, auto ? .1 : .18 + W.vol * .28); if (!auto) flash(W.stun ? '#9fe8ff' : '#fff2c0', .12);
-  const mx = p.x + Math.sin(ang) * .7, mz = p.z + Math.cos(ang) * .7, dmg = new Map(), pel = W.pel || 1; FX.spark(mx, 1.35, HZ + mz, auto ? 4 : 9);
+  const mx = p.x + Math.sin(ang) * .7, mz = p.z + Math.cos(ang) * .7, dmg = new Map(), pel = W.pel || 1; H.shots = (H.shots | 0) + 1; FX.spark(mx, 1.35, HZ + mz, auto ? 4 : 9);
   for (let k = 0; k < pel; k++) hBullet(ang + (pel > 1 ? ((k + .5) / pel - .5) * 2 * W.spread : 0) + (W.jit ? rand(-W.jit, W.jit) : 0), W, dmg, mx, mz);
   const hits = [...dmg.keys()], konter = H.konterT > 0, ux = Math.sin(ang), uz = Math.cos(ang); let downs = 0;
   for (const [n, d] of dmg) { const fine = raw !== null && raw !== undefined && Math.abs(wrapA(Math.atan2(n.x - p.x, n.z - p.z) - raw)) < .07, crit = !W.stun && (konter || fine); // kritisch: selbst sauber gezielt oder Konter nach einer Rolle
@@ -5846,7 +5854,7 @@ function hCamera(dt) {
 /* ---------- Hauptschleife des Coups ---------- */
 function tickHeist(dt) {
   if (H.stopT > 0) { H.stopT -= dt; dt *= .06; } else if (H.slowT > 0) { H.slowT -= dt; dt *= .4; } // Treffer-Stopp und kurze Zeitlupe nach einem K.O.
-  H.t += dt; const p = H.p;
+  H.t += dt; const p = H.p; jobTick();
   if (!H.over) {
     hPlayer(dt); hDoors(dt);
     if (!H.done) { for (const n of H.npcs) if (n.a === H.area) { if (n.kx || n.kz) { n.x += n.kx * dt; n.z += n.kz * dt; hPush(n, .3, n.a); const f = Math.exp(-dt * 9); n.kx *= f; n.kz *= f; if (Math.abs(n.kx) + Math.abs(n.kz) < .05) n.kx = n.kz = 0; } if (n.kind === 'guard') hGuard(n, dt); else if (n.kind === 'gang') hGang(n, dt); else { if (n.hitT > 0) n.hitT -= dt; hStaff(n, dt); } if (H.over) break; } for (const c of H.cams) hCam(c, dt); }
@@ -5934,9 +5942,10 @@ function heistStart() {
   SONG.mode = 'intro'; SONG.step = 0; SONG.heat = 0; SONG.boost = false; SONG.on = true; sirenMix(0, 0);
   if (!TEST) { const c = $('curtain'); $('cuLv').textContent = 'Der Coup · ' + V.name; $('cuHeist').textContent = V.flow ? V.title : pl.heist.name; $('cuMap').textContent = V.flow ? V.sub : 'Phase 1 · Infiltration'; c.classList.remove('out'); c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { c.classList.add('out'); setTimeout(() => { c.hidden = true; }, 420); }, 500)));
     tick(1 / 60); renderer.render(scene, camera); last = performance.now(); }
+  jobSetup();
   const touch = matchMedia('(pointer:coarse)').matches; if (!V.flow) hSay(touch ? 'Links ziehen: laufen · rechts: Aktionen' : 'WASD laufen · Shift schleichen · E Aktion · F bedrohen · G schießen');
 }
-function heistOff() {
+function heistOff() { { const e = $('jobHud'); if (e) e.hidden = true; }
   if (!H.on) return; H.on = false; ammoSettle(); $('hNote').hidden = true; document.body.classList.remove('in-coup'); if (H.B && H.B.aimL) H.B.aimL.visible = false; H.busy = false; H.sit = false; if (PK.on) pkClose('off'); hMiniClose(); hJoyEnd(); $('joy').hidden = true; hGun(false); if (H.g) H.g.visible = false; for (const id of ['heist', 'hFail', 'hMini']) show(id, false); for (const n of H.npcs) { if (n.line) n.line.visible = false; if (n.hpB) n.hpB.visible = false; } $('btnSkipCoup').hidden = true; $('hFade').style.opacity = 0; $('hSee').style.opacity = 0;
   orb.visible = true; plight2.intensity = 0; G.indoor = null; if (H.lit) { hemi.color.copy(H.lit[0]); hemi.groundColor.copy(H.lit[1]); sun.color.copy(H.lit[2]); H.lit = null; } G.shake = 0; H.keys = {}; H.btn = {};
 }
@@ -6523,7 +6532,7 @@ function brBoss(n, dt, dist, see) {
 // Explosion: Granate oder rotes Fass. Trifft alle im Kreis, auch die eigenen Leute und andere Fässer.
 function meetBooms(dt, x) {
   const B = H.B; if (!x.booms.length) return; let gone = false; for (const b of x.booms) { b.t += dt; const Mk = B.mBoom[b.i], k = Math.min(1, b.t / 1.3), u = Math.min(1, b.t / .85); Mk.g.visible = true; Mk.g.position.set(b.x, 0, b.z); Mk.disc.scale.set(b.r, 1, b.r); Mk.disc.material.opacity = (.16 + k * .3) * (Math.sin(H.t * (10 + k * 34)) > 0 ? 1 : .55); Mk.ring.scale.setScalar(Math.max(.05, b.r * k)); Mk.ball.position.set((b.fx - b.x) * (1 - u), .2 + Math.sin(u * Math.PI) * 3.2 + (1 - u) * 1.2, (b.fz - b.z) * (1 - u));
-    if (b.t >= 1.3) { Mk.g.visible = false; b.dead = gone = true; meetBoom(b.x, b.z, b.r, b.dmg, b.mine ? b.pd || 9 : 0, b.safe); } } if (gone) x.booms = x.booms.filter(b => !b.dead);
+    if (b.t >= 1.3) { Mk.g.visible = false; b.dead = gone = true; meetBoom(b.x, b.z, b.r, b.dmg, b.mine ? b.pd || 9 : 0, b.safe); botBoom(b); } } if (gone) x.booms = x.booms.filter(b => !b.dead);
 }
 // Feuer am Boden. b: der Computer-Gegner im Duell (sonst null). f.mine: von mir oder meinem Team, tut mir nichts.
 function meetFires(dt, x, b) {
@@ -9533,15 +9542,24 @@ const TD = { on: false, g: '', cfg: null, me: null, hp: 30, dead: false, sendT: 
 const TD_HP = 30;
 const tdReal = () => rqHere().filter(q => !q.bot);
 const tdInvite = () => rqPick({ game: 'team', label: 'Teamduell', who: tdReal().slice(0, 3), start: L => tdStart(L) });
-function tdStart(L) {
-  if (NO3D) { sfx.deny(); toast('KEIN 3D HIER', 'Das Teamduell braucht 3D'); return; } L = (L || []).filter(q => !q.bot).slice(0, 3); if (!L.length) { sfx.deny(); cribSay('Für das Teamduell braucht es mindestens einen echten Gegner'); return; }
-  const P = [{ id: save.uid, name: netName(save.nick) || 'Gastgeber', team: 0 }]; if (L.length === 1) P.push({ id: L[0].id, name: L[0].name, team: 1 }); else { P.push({ id: L[0].id, name: L[0].name, team: 0 }); for (const q of L.slice(1)) P.push({ id: q.id, name: q.name, team: 1 }); } /* der Erste, der angenommen hat, spielt mit mir */
-  const cfg = { g: Math.random().toString(36).slice(2, 8), map: pick(MEET_MAPS), players: P }; for (const p of P.slice(1)) netEmit('x:start', cfg, p.id); tdEnter(cfg);
+function tdStart(L, teams, opt) {
+  opt = opt || {}; if (NO3D) { sfx.deny(); toast('KEIN 3D HIER', 'Das Teamduell braucht 3D'); return; } L = (L || []).filter(q => !q.bot).slice(0, 3); if (!L.length && !opt.bots) { sfx.deny(); cribSay('Für das Teamduell braucht es mindestens einen echten Gegner'); return; }
+  const P = [{ id: save.uid, name: netName(save.nick) || 'Gastgeber', team: 0 }];
+  if (teams) for (const q of L) P.push({ id: q.id, name: q.name, team: teams[q.id] === 0 ? 0 : 1 });
+  else if (L.length === 1) P.push({ id: L[0].id, name: L[0].name, team: 1 }); else if (L.length) { P.push({ id: L[0].id, name: L[0].name, team: 0 }); for (const q of L.slice(1)) P.push({ id: q.id, name: q.name, team: 1 }); } /* der Erste, der angenommen hat, spielt mit mir */
+  tdTeams(P, opt, 2); if (!P.some(p => p.team === 1)) { sfx.deny(); cribSay('Es fehlt ein Gegner'); return; }
+  const cfg = Object.assign({ g: Math.random().toString(36).slice(2, 8), map: pick(MEET_MAPS), players: P, bl: clamp(opt.lv | 0, 0, 2) }, opt.x || null); for (const p of P.slice(1)) if (!p.bot) netEmit('x:start', cfg, p.id); tdEnter(cfg);
 }
-function tdEnter(cfg) { TD.ctf = !!cfg.ctf; TD.ball = !!cfg.ball; if (TD.ctf) ctfReset(); if (TD.ball) ballReset(); Object.assign(TD, { on: true, cfg, g: cfg.g, over: -1, dead: false, hp: TD_HP, sn: 0, sendT: 0, idle: 0, pups: [], endT: 0, last: '', res: null, clock: 0, me: cfg.players.find(p => p.id === save.uid) }); startCoup(cfg.map, { name: 'das andere Team', team: cfg }); }
+// Teams fertig machen: mit Bots auf die gewünschte Größe auffüllen, sonst ausgleichen, wenn jemand abgesagt hat
+function tdTeams(P, opt, max) {
+  const cnt = t => P.filter(p => p.team === t).length;
+  if (opt.bots) { for (let i = 0; i < 6 && (cnt(0) > max || cnt(1) > max); i++) { const big = cnt(0) > max ? 0 : 1, m = P.filter((p, k) => k && p.team === big).pop(); if (!m) break; m.team = 1 - big; } const S = clamp(Math.max(opt.size | 0, cnt(0), cnt(1), 1), 1, max); botFill(P, S, S); if (opt.foes) P.filter(p => p.bot && p.team === 1).forEach((p, i) => { const f = opt.foes[i]; if (f) { p.name = f.name; if (STYLES[f.ch]) p.ch = f.ch; } }); }
+  else if (max > 2 || opt.even) for (let i = 0; i < 6 && Math.abs(cnt(0) - cnt(1)) > 1; i++) { const big = cnt(0) > cnt(1) ? 0 : 1, m = P.filter((p, k) => k && p.team === big).pop(); if (!m) break; m.team = 1 - big; }
+}
+function tdEnter(cfg) { { const me0 = cfg.players.find(p => p.id === save.uid); TD.bots = cfg.players.some(p => p.bot); TD.bl = clamp(cfg.bl | 0, 0, 2); TD.vsBots = TD.bots && !cfg.players.some(p => !p.bot && me0 && p.team !== me0.team); BOT.grid = null; } TD.ctf = !!cfg.ctf; TD.ball = !!cfg.ball; if (TD.ctf) ctfReset(); if (TD.ball) ballReset(); Object.assign(TD, { on: true, cfg, g: cfg.g, over: -1, dead: false, hp: TD_HP, sn: 0, sendT: 0, idle: 0, pups: [], endT: 0, last: '', res: null, clock: 0, me: cfg.players.find(p => p.id === save.uid) }); startCoup(cfg.map, { name: 'das andere Team', team: cfg }); }
 netOn('x:start', (d, q) => {
   if (!d || !q || !Array.isArray(d.players) || d.players.length < 2 || d.players.length > 4 || APP.state !== 'CRIB' || !rqExpect('team', q.id) || cribBusy()) return; if (NO3D) { toast('KEIN 3D HIER', 'Das Teamduell braucht 3D'); return; }
-  const cfg = { g: String(d.g).slice(0, 8), map: MEET_MAPS.includes(d.map) ? d.map : MEET_MAPS[0], players: d.players.map(p => ({ id: String(p && p.id).slice(0, 24), name: netName(p && p.name) || 'Gast', team: p && p.team ? 1 : 0 })) }; if (cfg.players[0].id !== q.id || !cfg.players.some(p => p.id === save.uid)) return; tdEnter(cfg);
+  const cfg = { g: String(d.g).slice(0, 8), map: MEET_MAPS.includes(d.map) ? d.map : MEET_MAPS[0], players: d.players.map(botClean), bl: clamp(d.bl | 0, 0, 2) }; if (cfg.players[0].id !== q.id || !cfg.players.some(p => p.id === save.uid)) return; tdEnter(cfg);
 });
 // beim Aufbau der Arena: Anführer raus, die Mitspieler als ferngesteuerte Figuren rein, alle auf ihre Startplätze
 function tdSetup(x) {
@@ -9549,9 +9567,9 @@ function tdSetup(x) {
   const spot = p => { if (TD.ctf) return ctfSpot(p); const L = side(p.team), k = L.indexOf(p); if (p.team) { const q = posts[k % posts.length].def; return [q.x, q.z, 0]; } return [V.door[0] + (L.length > 1 ? (k ? 1.2 : -1.2) : 0), -2.8, Math.PI]; };
   b.a = 9; x.st = 'fight'; x.t = 0; x.obj = false; x.scd = TEST ? 0 : 6; x.slab = ''; Object.assign(TD, { guardT: 0, leechT: 0, stunT: 0, slowT: 0, blindT: 0, px: undefined, tgt: null, mineN: 0 }); H.hp = H.hpMax = 6; H.hpDirty = true; TD.ammo = H.ammo; TD.pups = []; const s = spot(me); H.p.x = s[0]; H.p.z = s[1]; H.p.ang = s[2];
   let i = 0; for (const p of cfg.players) { if (p === me) continue; const n = pool[i++]; if (!n) break; const q = spot(p), ally = p.team === me.team;
-    Object.assign(n, { a: 0, pup: p, ally, x: q[0], z: q[1], tx: q[0], tz: q[1], ang: q[2], ta: q[2], pmv: 0, tm: 0, state: 'fight', hp: TD_HP, hpMax: TD_HP, seen: 0, psn: 0, down: false, kx: 0, kz: 0 });
+    Object.assign(n, { a: 0, pup: p, ally, x: q[0], z: q[1], tx: q[0], tz: q[1], ang: q[2], ta: q[2], pmv: 0, tm: 0, state: 'fight', hp: TD_HP, hpMax: TD_HP, seen: 0, psn: 0, down: false, kx: 0, kz: 0, bt: null, quit: false, gone: false });
     if (n.sh) n.sh.visible = false; if (n.mk) n.mk.visible = false;
-    { const q = NET.peers.get(p.id); let r = null; try { if (q) r = buildChar(charStyle(typeof q.char === 'string' ? q.char : '', q.fit && typeof q.fit === 'object' ? q.fit : {}, q.av && typeof q.av === 'object' ? q.av : null)); } catch (e) { r = null; } /* der Mitspieler sieht aus wie in der Crib */
+    { const q = NET.peers.get(p.id); let r = null; try { if (q) r = buildChar(charStyle(typeof q.char === 'string' ? q.char : '', q.fit && typeof q.fit === 'object' ? q.fit : {}, q.av && typeof q.av === 'object' ? q.av : null)); else if (p.bot) r = buildChar(charStyle(p.ch || 'rico', {}, null)); } catch (e) { r = null; } /* der Mitspieler sieht aus wie in der Crib */
       if (r) { n.rig0 = n.rig; r.root.scale.copy(n.rig0.root.scale); n.rig0.root.parent.add(r.root); n.rig0.root.visible = false; r.faR.add(n.gunM); n.rig = r; } }
     { const e = n.tag || (n.tag = document.createElement('b')); e.className = 'td-tag ' + (ally ? 'ally' : 'foe'); e.textContent = p.name; e.hidden = false; $('heist').append(e); }
     if (!n.tdMk) { const mk = n.tdMk = new THREE.Mesh(GEO.ring, M(0xffffff, { basic: 1 })); mk.rotation.x = -Math.PI / 2; mk.userData.nc = true; H.B.mG.add(mk); } n.tdMk.material = M(ally ? 0x3dffb0 : 0xff3b4e, { basic: 1 }); n.mkCol = 0; n.grdT = n.frT = n.zapT = 0; n.tdMk.visible = true; n.tdMk.scale.setScalar(1.25); TD.pups.push(n); }
@@ -9560,10 +9578,10 @@ function tdSetup(x) {
 }
 function tdAlive(t) { let n = TD.me.team === t && !TD.dead ? 1 : 0; for (const q of TD.pups) if (q.pup.team === t && !q.down) n++; return n; }
 function tdTick(dt, x) {
-  const p = H.p, me = TD.me, now = performance.now(); x.t += dt; if (H.ammo < TD.ammo) TD.sn++; TD.ammo = H.ammo; tdSpTick(dt, x, p);
+  const p = H.p, me = TD.me, now = performance.now(); x.t += dt; if (H.ammo < TD.ammo) TD.sn++; TD.ammo = H.ammo; tdSpTick(dt, x, p); botTick(dt, x);
   if (!TEST && TD.clock && now - TD.clock > 5000 && !TD.dead && TD.over < 0) { TD.hp = 0; tdOut(TD.ctf ? 'Du warst kurz weg. Gleich stehst du wieder' : 'Du warst zu lange weg und bist raus'); } TD.clock = now; /* App im Hintergrund: wer nicht mitspielt, scheidet aus */
   if ((TD.sendT -= dt) <= 0) { TD.sendT = .14; const m = { g: TD.g, x: +p.x.toFixed(2), z: +p.z.toFixed(2), a: +p.ang.toFixed(2), m: p.mv > .5 ? 1 : 0, s: TD.sn, h: Math.max(0, Math.round(TD.hp)), d: TD.dead ? 1 : 0 }, key = JSON.stringify(m); if (key !== TD.last || (TD.idle += .14) >= 1) { TD.last = key; TD.idle = 0; netEmit('x:pos', m); } }
-  const k = 1 - Math.exp(-dt * 11); for (const n of TD.pups) { n.seen += dt; if (!n.down) { n.x += (n.tx - n.x) * k; n.z += (n.tz - n.z) * k; n.ang = turnTo(n.ang, n.ta, k); n.pmv = n.tm ? 2.6 : 0; if (n.seen > 6 && !TD.ctf) tdDown(n, n.pup.name + ' ist weg'); } n.tdMk.position.set(n.x, .05, n.z); n.tdMk.visible = !n.down; if (n.grdT > 0) n.grdT -= dt; if (n.frT > 0) n.frT -= dt; if (n.zapT > 0) { n.zapT -= dt; if (Math.random() < dt * 14) FX.spark(n.x, 1.1, HZ + n.z, 4); } { const col = n.grdT > 0 ? 0x5ec8ff : n.frT > 0 ? 0xd8f1ff : n.ally ? 0x3dffb0 : 0xff3b4e; if (n.mkCol !== col) { n.mkCol = col; n.tdMk.material = M(col, { basic: 1 }); } }
+  const k = 1 - Math.exp(-dt * 11); for (const n of TD.pups) { n.seen += dt; if (!n.down) { n.x += (n.tx - n.x) * k; n.z += (n.tz - n.z) * k; n.ang = turnTo(n.ang, n.ta, k); n.pmv = n.tm ? 2.6 : 0; if (n.seen > (n.pup.bot ? 11 : 6) && !TD.ctf) { n.quit = true; tdDown(n, n.pup.name + ' ist weg'); } } n.tdMk.position.set(n.x, .05, n.z); n.tdMk.visible = !n.down; if (n.grdT > 0) n.grdT -= dt; if (n.frT > 0) n.frT -= dt; if (n.zapT > 0) { n.zapT -= dt; if (Math.random() < dt * 14) FX.spark(n.x, 1.1, HZ + n.z, 4); } { const col = n.grdT > 0 ? 0x5ec8ff : n.frT > 0 ? 0xd8f1ff : n.ally ? 0x3dffb0 : 0xff3b4e; if (n.mkCol !== col) { n.mkCol = col; n.tdMk.material = M(col, { basic: 1 }); } }
     if (n.tag) { hv.set(n.x, 3.0, HZ + n.z).project(camera); const off = n.down || hv.z > 1 || Math.abs(hv.x) > 1.05 || Math.abs(hv.y) > 1.05; n.tag.hidden = off; if (!off) n.tag.style.transform = 'translate(' + ((hv.x * .5 + .5) * innerWidth).toFixed(0) + 'px,' + ((-hv.y * .5 + .5) * innerHeight).toFixed(0) + 'px) translate(-50%,-100%)'; } }
   if (TD.dead) { H.coolT = 9; H.invT = 9; }
   if (TD.ctf) { ctfTick(dt, x); if (TD.over >= 0 && (TD.endT -= dt) <= 0) tdLeave(); return; } /* Capture the Flag: niemand scheidet aus, es zählen die Flaggen */
@@ -9572,26 +9590,34 @@ function tdTick(dt, x) {
 }
 function tdDown(n, line) { if (n.down) return; n.down = true; n.state = 'down'; n.hp = 0; n.pmv = 0; hs.thud(); FX.dust(n.x, .2, HZ + n.z, 8); if (line) hSay(line); }
 function tdEnd(win) {
-  TD.over = win; TD.endT = TEST ? .4 : 3.2; const won = win === TD.me.team, coins = freePay(won ? 120 : 20), rep = won ? 4 : 0; save.coins += coins; save.rep = (save.rep | 0) + rep; const sp = won ? specGain(1) : ''; gstat('team', 1, coins); persist(); TD.res = { won, coins, rep, sp }; H.x.obj = won;
+  TD.over = win; TD.endT = TEST ? .4 : 3.2; const won = win === TD.me.team, vb = TD.vsBots, coins = freePay(vb ? botPay(won ? 55 : 10) : won ? 120 : 20), rep = won ? (vb ? 1 : 4) : 0; save.coins += coins; save.rep = (save.rep | 0) + rep; const sp = won ? (vb ? botSpec() : specGain(1)) : ''; gstat('team', 1, coins); TD.res = { won, coins, rep, sp }; soloEnd(won ? 1 : 0); persist(); H.x.obj = won;
   (won ? sfx.win : sfx.deny)(); flash(won ? '#3dffb0' : '#ff2a3c', .3); hSay(won ? 'Gewonnen! Das andere Team liegt am Boden' : 'Verloren. Dein Team liegt am Boden');
 }
-function tdLeave() { const R = TD.res; if (TD.ctf) ctfOff(); TD.on = false; TD.ctf = false; TD.ball = false; { const o = $('tdBlind'); if (o) o.remove(); } for (const n of TD.pups) { if (n.tdMk) n.tdMk.visible = false; if (n.tag) { n.tag.hidden = true; n.tag.remove(); } if (n.rig0) { const r = n.rig; n.rig0.faR.add(n.gunM); n.rig = n.rig0; n.rig0 = null; n.rig.root.visible = true; r.root.parent && r.root.parent.remove(r.root); try { freeChar(r); } catch (e) {} } n.pup = null; n.ally = false; } TD.pups = []; heistOff(); DUEL = null; go('CRIB', true); if (R) setTimeout(() => toast(R.title || (R.won ? 'TEAMDUELL GEWONNEN' : 'TEAMDUELL VERLOREN'), '+' + R.coins + ' Geld' + (R.rep ? ' · +' + R.rep + ' Ansehen' : '') + (R.sp ? ' · ' + R.sp : '')), 500); }
+function tdLeave() { const R = TD.res; if (TD.ctf) ctfOff(); TD.on = false; TD.ctf = false; TD.ball = false; { const o = $('tdBlind'); if (o) o.remove(); } for (const n of TD.pups) { if (n.tdMk) n.tdMk.visible = false; if (n.tag) { n.tag.hidden = true; n.tag.remove(); } if (n.rig0) { const r = n.rig; n.rig0.faR.add(n.gunM); n.rig = n.rig0; n.rig0 = null; n.rig.root.visible = true; r.root.parent && r.root.parent.remove(r.root); try { freeChar(r); } catch (e) {} } n.pup = null; n.ally = false; n.bt = null; n.quit = false; } TD.pups = []; heistOff(); DUEL = null; go('CRIB', true); if (R) setTimeout(() => toast(R.title || (R.won ? 'TEAMDUELL GEWONNEN' : 'TEAMDUELL VERLOREN'), '+' + R.coins + ' Geld' + (R.rep ? ' · +' + R.rep + ' Ansehen' : '') + (R.sp ? ' · ' + R.sp : '') + (R.more ? ' · ' + R.more : '')), 500); if (R && R.after) setTimeout(() => { sfx.chest(); toast(R.after[0], R.after[1]); }, 3600); }
 // mein Schuss trifft eine ferngesteuerte Figur: Mitspieler bleiben unverletzt, dem Gegner wird der Treffer gemeldet
-function tdShot(n, d, crit) { if (n.ally || n.down || TD.dead || TD.over >= 0) return; if (n.grdT > 0) { FX.spark(n.x, 1.2, HZ + n.z, 6); return; } /* Panzerweste: prallt ab */ if (TD.leechT > 0) { TD.hp = Math.min(TD_HP, TD.hp + 2); H.hp = Math.max(1, Math.ceil(TD.hp / 5)); H.hpDirty = true; } netEmit('x:hit', { g: TD.g, to: n.pup.id, d: +Math.min(20, d).toFixed(1) }, n.pup.id); FX.spark(n.x, 1.2, HZ + n.z, crit ? 16 : 8); n.hitT = .18; hHitFx(n, d, crit, false); (crit ? hs.critm : hs.hitm)(); }
-netOn('x:pos', (d, q) => {
-  if (!TD.on || !d || !q || d.g !== TD.g) return; const n = TD.pups.find(n => n.pup && n.pup.id === q.id); if (!n) return; n.seen = 0; if (TD.ctf) ctfSeen(n, d); if (n.down) return;
+function tdShot(n, d, crit) { if (n.ally || n.down || TD.dead || TD.over >= 0) return; if (n.grdT > 0) { FX.spark(n.x, 1.2, HZ + n.z, 6); return; } /* Panzerweste: prallt ab */ if (TD.leechT > 0) { TD.hp = Math.min(TD_HP, TD.hp + 2); H.hp = Math.max(1, Math.ceil(TD.hp / 5)); H.hpDirty = true; } tdHitSend(n, d); FX.spark(n.x, 1.2, HZ + n.z, crit ? 16 : 8); n.hitT = .18; hHitFx(n, d, crit, false); (crit ? hs.critm : hs.hitm)(); }
+// Mündungsfeuer und Leuchtspur einer ferngesteuerten Figur
+function tdPupShot(n) { const mx = n.x + Math.sin(n.ta) * .7, mz = n.z + Math.cos(n.ta) * .7; hs.shot(.6); FX.spark(mx, 1.35, HZ + mz, 6); for (let i = 1; i < 9; i++) emit(mx + Math.sin(n.ta) * i, 1.3, HZ + mz + Math.cos(n.ta) * i, { v: [0, 0, 0], sp: .25, life: .16 + i * .012, s: [.14, .02], c: n.ally ? [.5, 1, .8] : [1, .5, .4], a: 1 }); }
+// Ort, Blick, Schüsse und Leben einer ferngesteuerten Figur übernehmen (id: wessen Figur)
+function tdPos(d, id) {
+  const n = TD.pups.find(n => n.pup && n.pup.id === id); if (!n) return; n.seen = 0; if (d.q) n.quit = true; if (TD.ctf) ctfSeen(n, d); if (n.down) return;
   n.tx = clamp(+d.x || 0, -60, 60); n.tz = clamp(+d.z || 0, -60, 60); n.ta = +d.a || 0; n.tm = d.m ? 1 : 0; n.hp = clamp(+d.h || 0, 0, TD_HP);
-  const s = d.s | 0; if (s > n.psn) { n.psn = s; const mx = n.x + Math.sin(n.ta) * .7, mz = n.z + Math.cos(n.ta) * .7; hs.shot(.6); FX.spark(mx, 1.35, HZ + mz, 6); for (let i = 1; i < 9; i++) emit(mx + Math.sin(n.ta) * i, 1.3, HZ + mz + Math.cos(n.ta) * i, { v: [0, 0, 0], sp: .25, life: .16 + i * .012, s: [.14, .02], c: n.ally ? [.5, 1, .8] : [1, .5, .4], a: 1 }); }
+  const s = d.s | 0; if (s > n.psn) { n.psn = s; tdPupShot(n); }
   if (d.d) tdDown(n, n.pup.name + ' liegt am Boden');
-});
+}
+netOn('x:pos', (d, q) => { if (!TD.on || !d || !q || d.g !== TD.g) return; if (d.b) { if (!botIs(d.b) || botHost() === TD.me.id) return; tdPos(d, String(d.b)); } else tdPos(d, q.id); });
 netOn('x:hit', (d, q) => {
-  if (!TD.on || !d || !q || d.g !== TD.g || d.to !== save.uid || TD.dead || TD.over >= 0) return; const from = TD.cfg.players.find(p => p.id === q.id); if (!from || from.team === TD.me.team) return; /* nur Gegner aus dieser Partie können mich treffen */
+  if (!TD.on || !d || !q || d.g !== TD.g || TD.over >= 0) return; const P = TD.cfg.players, from = d.b ? P.find(p => p.bot && p.id === d.b) : P.find(p => p.id === q.id); if (!from) return;
+  if (botIs(d.to)) { if (botHost() === TD.me.id) { const n = TD.pups.find(n => n.pup && n.pup.id === d.to); if (n && n.pup.team !== from.team) botHit(n, clamp(+d.d || 0, 0, 20), from.id); } return; } // der Treffer gilt einem Bot, den ich rechne
+  if (d.to !== save.uid || TD.dead || from.team === TD.me.team) return; /* nur Gegner aus dieser Partie können mich treffen */
   if (H.rollT > 0) { hSay('Ausgewichen!'); flash('#fff2c0', .08); return; } tdHurt(clamp(+d.d || 0, 0, 20));
 });
+// meinen Treffer melden: an den Getroffenen, bei einem Bot an das Gerät, das ihn rechnet
+function tdHitSend(n, d) { d = +Math.min(20, d).toFixed(1); if (!n.pup.bot) netEmit('x:hit', { g: TD.g, to: n.pup.id, d }, n.pup.id); else if (botHost() === TD.me.id) botHit(n, d, TD.me.id); else netEmit('x:hit', { g: TD.g, to: n.pup.id, d }, botHost()); }
 function tdHurt(d) { if (TD.dead || TD.over >= 0 || !(d > 0)) return; if (TD.guardT > 0) { flash('#9fd0ff', .1); return; } TD.calm = 0; if (TD.ball) d = ballHurt(d); TD.hp -= d; H.hp = Math.max(1, Math.ceil(TD.hp / 5)); H.hpDirty = true; hs.hurt(); flash('#ff2a3c', .4); G.shake = Math.max(G.shake, .45); FX.spark(H.p.x, 1.2, HZ + H.p.z, 10); if (TD.hp <= 0) tdOut(); }
 function tdOut(line) { if (TD.ctf) { ctfDie(line); return; } TD.dead = true; TD.hp = 0; H.hp = 0; H.hpDirty = true; TD.last = ''; TD.sendT = 0; hGoal(); hSay(line || (tdAlive(TD.me.team) ? 'Du bist raus. Dein Team kämpft weiter' : 'Du bist raus')); }
-function tdQuit() { const ctf = TD.ctf, bl = TD.ball; show('pause', false); if (TD.over < 0) { TD.dead = true; netEmit('x:pos', { g: TD.g, x: 0, z: 0, a: 0, m: 0, s: TD.sn, h: 0, d: 1 }); TD.res = null; if (ctf) netEmit('c:bye', { g: TD.g }); } tdLeave(); if (TD.over < 0) cribSay(ctf ? (bl ? 'Du hast Ballerball verlassen' : 'Du hast Capture the Flag verlassen') : 'Du hast das Teamduell verlassen'); }
-netOn('leave', q => { if (!TD.on) return; const n = TD.pups.find(n => n.pup && n.pup.id === q.id); if (n) { if (TD.ctf) ctfGone(n, true); else tdDown(n, q.name + ' ist weg'); } });
+function tdQuit() { const ctf = TD.ctf, bl = TD.ball, lq = TD.over < 0 && soloQuit(); show('pause', false); if (TD.over < 0) { TD.dead = true; netEmit('x:pos', { g: TD.g, x: 0, z: 0, a: 0, m: 0, s: TD.sn, h: 0, d: 1, q: 1 }); TD.res = null; if (ctf) netEmit('c:bye', { g: TD.g }); } tdLeave(); if (TD.over < 0) cribSay(lq ? lq : ctf ? (bl ? 'Du hast Ballerball verlassen' : 'Du hast Capture the Flag verlassen') : 'Du hast das Teamduell verlassen'); }
+netOn('leave', q => { if (!TD.on) return; const n = TD.pups.find(n => n.pup && n.pup.id === q.id); if (n) { n.quit = true; if (TD.ctf) ctfGone(n, true); else tdDown(n, q.name + ' ist weg'); } });
 function tdPanel(P) {
   P.append(el('p', 'cp-note first', 'Das Schießduell aus der Arena, aber gegen echte Gegner. Lädst du einen ein, heißt es 1 gegen 1. Bei zweien spielt der Erste mit dir gegen den Zweiten, bei dreien ist es 2 gegen 2. Mitspieler haben einen grünen Ring, Gegner einen roten.'));
   const n = tdReal().length, b = el('button', 'cbtn wide start', n ? 'MITSPIELER EINLADEN' : 'NIEMAND DA'); b.disabled = !n || NO3D; b.onclick = () => { audioInit(); menuTap(); tdInvite(); }; P.append(b);
@@ -9622,20 +9648,20 @@ function tdSpecial() {
 // eine gemeldete Spezialattacke anwenden. from: wer sie gezündet hat (auch ich selbst)
 function tdFx(d, fromId) {
   const x = H.x, me = TD.me, from = TD.cfg.players.find(p => p.id === fromId); if (!from || !TD_SP[d.k] || !x || !x.booms) return; const mine = fromId === me.id, foe = from.team !== me.team, pn = TD.pups.find(n => n.pup && n.pup.id === fromId), src = mine ? H.p : pn || { x: +d.x || 0, z: +d.z || 0 }, px = clamp(+d.x || 0, -60, 60), pz = clamp(+d.z || 0, -60, 60), sp = SPECIALS[d.k], k = d.k, p = H.p, tome = d.to === me.id && foe && !TD.dead, tp = d.to ? TD.pups.find(n => n.pup && n.pup.id === d.to) : null, bi = () => x.boomI = ((x.boomI | 0) + 1) % 4;
-  if (!mine && sp) hSay(from.name + ': ' + sp.ic + ' ' + sp.name + (foe ? '' : ' (dein Team)'));
-  if (k === 'nade') x.booms.push({ x: px, z: pz, t: 0, fx: src.x, fz: src.z, r: 2.5, dmg: 2, safe: !foe, i: bi() });
-  else if (k === 'boom') { x.booms.push({ x: px, z: pz, t: .45, fx: px, fz: pz - 9, r: 2, dmg: 1.4, safe: !foe, i: bi() }); hs.roll(); }
+  if (!mine && sp) hSay(from.name + ': ' + sp.ic + ' ' + sp.name + (foe ? '' : ' (dein Team)')); botFx(d, from);
+  if (k === 'nade') x.booms.push({ x: px, z: pz, t: 0, fx: src.x, fz: src.z, r: 2.5, dmg: 2, safe: !foe, tm: from.team, i: bi() });
+  else if (k === 'boom') { x.booms.push({ x: px, z: pz, t: .45, fx: px, fz: pz - 9, r: 2, dmg: 1.4, safe: !foe, tm: from.team, i: bi() }); hs.roll(); }
   else if (k === 'flash') { FX.spark(px, 1.2, HZ + pz, 30); noise(.2, .3, 4000); if (foe && !TD.dead && TD.guardT <= 0 && Math.hypot(p.x - px, p.z - pz) < 9) { TD.blindT = 2.2; hSay('Geblendet! Du siehst kurz nichts'); } else flash('#ffffff', .14); }
-  else if (k === 'molly') { x.fires.push({ x: px, z: pz, t: 4.5, acc: .25, mine: !foe }); noise(.35, .4, 700); if (mine) flash('#ff9040', .14); }
+  else if (k === 'molly') { x.fires.push({ x: px, z: pz, t: 4.5, acc: .25, mine: !foe, tm: from.team }); noise(.35, .4, 700); if (mine) flash('#ff9040', .14); }
   else if (k === 'taser') { tone(1500, .3, 'sawtooth', .1, 260); if (tome) { if (TD.guardT > 0) return; TD.stunT = 1.6; TD.sx = p.x; TD.sz = p.z; flash('#bfe6ff', .2); hSay('Elektroschock! Du kannst dich kurz nicht rühren'); } else if (tp) { tp.zapT = 1.6; FX.spark(tp.x, 1.2, HZ + tp.z, 30); } }
   else if (k === 'frost') { tone(1800, .35, 'sine', .08, 600); if (tome) { if (TD.guardT > 0) return; TD.slowT = 4; flash('#bfe6ff', .16); hSay('Kältespray! Du bist vier Sekunden langsam'); } else if (tp) { tp.frT = 4; FX.spark(tp.x, 1.2, HZ + tp.z, 24); } }
   else if (k === 'guard' || k === 'spawn') { if (pn) pn.grdT = clamp(+d.t || 3, 0, 3); }
   else if (k === 'blink') { if (pn) { FX.dust(pn.x, .3, HZ + pn.z, 10); pn.x = pn.tx = px; pn.z = pn.tz = pz; pn.grdT = 1; FX.spark(px, 1, HZ + pz, 20); tone(900, .18, 'sine', .08, 1800); } else FX.spark(px, 1, HZ + pz, 20); }
-  else if (k === 'mine') { if (x.mines.length < 12) x.mines.push({ id: String(d.id || '').slice(0, 10), x: px, z: pz, t: 25, arm: .8, mine: !foe }); }
+  else if (k === 'mine') { if (x.mines.length < 12) x.mines.push({ id: String(d.id || '').slice(0, 10), x: px, z: pz, t: 25, arm: .8, mine: !foe, tm: from.team }); }
   else if (k === 'minex') { const m = x.mines.find(m => m.id === d.id); if (m && !mine) { m.t = 0; x.booms.push({ x: m.x, z: m.z, t: 1.0, fx: m.x, fz: m.z, r: 2.2, dmg: 0, safe: true, i: bi() }); } }
   else if (pn) FX.spark(pn.x, 1.3, HZ + pn.z, 14); // Adrenalin, Dauerfeuer, Blutrausch: nur ein Funke an der Figur
 }
-netOn('x:sp', (d, q) => { if (!TD.on || !d || !q || d.g !== TD.g || q.id === save.uid || !H.on) return; tdFx(d, q.id); });
+netOn('x:sp', (d, q) => { if (!TD.on || !d || !q || d.g !== TD.g || q.id === save.uid || !H.on) return; tdFx(d, d.b && botIs(d.b) ? String(d.b) : q.id); });
 // pro Bild: Knopf, Dauerfeuer, Einschläge, Feuer, Minen und was gerade auf mir liegt (Schock, Kälte, Blendung, Weste)
 function tdSpTick(dt, x, p) {
   const sp = SPECIALS[save.special]; if (x.scd > 0) x.scd -= dt; const sn = sp ? specN(save.special) : 0, lab = !sp ? 'Shop' : !sn ? 'leer' : x.scd > 0 ? Math.ceil(x.scd) + ' s · ×' + sn : sp.name + ' ×' + sn; if (lab !== x.slab) { x.slab = lab; $('hbSt').textContent = lab; $('hbS').classList.toggle('cd', x.scd > 0 || !sn); }
@@ -9702,7 +9728,7 @@ function ctfSetup(x) {
 }
 // wer steht wo: ich selbst und die ferngesteuerten Figuren
 function ctfWho() { const L = [{ id: TD.me.id, team: TD.me.team, x: H.p.x, z: H.p.z, ok: !TD.dead }]; for (const n of TD.pups) L.push({ id: n.pup.id, team: n.pup.team, x: n.x, z: n.z, ok: !n.down && !n.gone }); return L; }
-function ctfAuth() { for (const q of TD.cfg.players) { if (q.id === TD.me.id) return q.id; const n = TD.pups.find(n => n.pup === q); if (n && !n.gone) return q.id; } return TD.me.id; }
+function ctfAuth() { for (const q of TD.cfg.players) { if (q.bot) continue; if (q.id === TD.me.id) return q.id; const n = TD.pups.find(n => n.pup === q); if (n && !n.gone) return q.id; } return TD.me.id; }
 const ctfPack = () => TD.ball ? ballPack() : ({ g: TD.g, v: CTF.v, sc: CTF.sc, f: CTF.f.map(f => [f.s, f.by, +f.x.toFixed(1), +f.z.toFixed(1)]), l: Math.round(CTF.left), w: CTF.won });
 // der Schiedsrichter: läuft nur auf einem Gerät und entscheidet über Aufnehmen, Fallenlassen, Zurückbringen und Punkte
 function ctfRule(dt) {
@@ -9746,7 +9772,7 @@ function ctfTick(dt, x) {
   if (TD.over >= 0) { if (ctfAuth() === me.id && (CTF.sendT -= dt) <= 0) { CTF.sendT = .33; netEmit('c:st', ctfPack()); } ctfDraw(dt); return; } /* das Ergebnis weiter senden, bis alle es haben */
   if (TD.dead) { CTF.respT -= dt; const s = Math.ceil(CTF.respT); if (s !== CTF.rs) { CTF.rs = s; hGoal(); if (s > 0) tone(440, .05, 'square', .05); } p.vx = p.vz = 0; if (CTF.respT <= 0) ctfRespawn(); }
   else { TD.calm = (TD.calm || 0) + dt; if (TD.calm > 6 && TD.hp < TD_HP) { TD.hp = Math.min(TD_HP, TD.hp + dt * 2.5); const h = Math.max(1, Math.ceil(TD.hp / 5)); if (h !== H.hp) { H.hp = h; H.hpDirty = true; } } }
-  let foes = 0; for (const n of TD.pups) { if (!n.gone && n.seen > 6) ctfGone(n); if (!n.ally && !n.gone) foes++; }
+  let foes = 0; for (const n of TD.pups) { if (!n.gone && n.seen > (n.pup.bot ? 11 : 6)) ctfGone(n); if (!n.ally && !n.gone) foes++; }
   if (foes) CTF.noFoe = 0; else if ((CTF.noFoe += dt) > 3) { ctfEnd(me.team, 'Das andere Team ist weg. Ihr gewinnt'); return; }
   CTF.left = Math.max(0, CTF.left - dt); { const s = Math.ceil(CTF.left); if (s !== CTF.secs) { CTF.secs = s; $('ctfT').textContent = ctfClock(); if (s === 60) hSay('Noch eine Minute'); } }
   if (TD.ball) ballStep(dt); if (ctfAuth() === me.id) ctfRule(dt);
@@ -9775,8 +9801,8 @@ function ctfSeen(n, d) {
 }
 netOn('c:bye', (d, q) => { if (!TD.on || !TD.ctf || !d || !q || d.g !== TD.g) return; const n = TD.pups.find(n => n.pup && n.pup.id === q.id); if (n) ctfGone(n, true); });
 function ctfEnd(win, why) {
-  if (TD.over >= 0) return; TD.over = win; TD.endT = TEST ? .4 : 3.8; const me = TD.me, draw = win === 2, won = win === me.team, coins = freePay(draw ? 60 : won ? 150 : 30), rep = won ? 5 : draw ? 1 : 0, a = CTF.sc[me.team], b = CTF.sc[1 - me.team];
-  const sp = won ? specGain(2) : draw ? specGain(1) : ''; save.coins += coins; save.rep = (save.rep | 0) + rep; gstat(TD.ball ? 'ball' : 'ctf', 1, coins); persist(); TD.res = { won, coins, rep, sp, title: (draw ? 'UNENTSCHIEDEN' : won ? (TD.ball ? 'BALLERBALL GEWONNEN' : 'FLAGGENSIEG') : 'VERLOREN') + ' · ' + a + ' : ' + b }; H.x.obj = won; H.carryK = 1; H.noRoll = false;
+  if (TD.over >= 0) return; TD.over = win; TD.endT = TEST ? .4 : 3.8; const me = TD.me, draw = win === 2, won = win === me.team, vb = TD.vsBots, coins = freePay(vb ? botPay(draw ? 25 : won ? 65 : 12) : draw ? 60 : won ? 150 : 30), rep = won ? (vb ? 2 : 5) : draw ? 1 : 0, a = CTF.sc[me.team], b = CTF.sc[1 - me.team];
+  const sp = vb ? (won ? botSpec() : '') : won ? specGain(2) : draw ? specGain(1) : ''; save.coins += coins; save.rep = (save.rep | 0) + rep; gstat(TD.ball ? 'ball' : 'ctf', 1, coins); TD.res = { won, coins, rep, sp, title: (draw ? 'UNENTSCHIEDEN' : won ? (TD.ball ? 'BALLERBALL GEWONNEN' : 'FLAGGENSIEG') : 'VERLOREN') + ' · ' + a + ' : ' + b }; H.x.obj = won; H.carryK = 1; H.noRoll = false; soloEnd(draw ? 2 : won ? 1 : 0); persist();
   (won ? sfx.win : sfx.deny)(); flash(won ? '#3dffb0' : draw ? '#ffe14a' : '#ff2a3c', .3); toast(draw ? 'UNENTSCHIEDEN' : won ? 'GEWONNEN!' : 'VERLOREN', why || (draw ? 'Die Zeit ist um' : a + ' : ' + b)); hGoal();
 }
 function ctfOff() { if (TD.ball) ballOff(); H.carryK = 1; H.fallen = false; H.noRoll = false; $('hAlarmBox').hidden = false; $('ctfHud').hidden = true; for (const n of TD.pups) { n.gone = n.left = false; } }
@@ -9801,29 +9827,21 @@ function ctfMarks() {
   return o;
 }
 /* ---------- Start: Teams wählen, einladen, losspielen ---------- */
-function ctfStart(L, teams, ball) {
-  if (NO3D) { sfx.deny(); toast('KEIN 3D HIER', 'Das braucht 3D'); return; } L = (L || []).filter(q => !q.bot).slice(0, 5); if (!L.length) { sfx.deny(); cribSay('Dafür braucht es mindestens einen echten Gegner'); return; }
+function ctfStart(L, teams, ball, opt) {
+  if (NO3D) { sfx.deny(); toast('KEIN 3D HIER', 'Das braucht 3D'); return; } opt = opt || {}; L = (L || []).filter(q => !q.bot).slice(0, 5); if (!L.length && !opt.bots) { sfx.deny(); cribSay('Dafür braucht es mindestens einen echten Gegner'); return; }
   const P = [{ id: save.uid, name: netName(save.nick) || 'Gastgeber', team: 0 }]; for (const q of L) P.push({ id: q.id, name: q.name, team: teams && teams[q.id] === 0 ? 0 : 1 });
-  const cnt = t => P.filter(p => p.team === t).length; for (let i = 0; i < 6 && Math.abs(cnt(0) - cnt(1)) > 1; i++) { const big = cnt(0) > cnt(1) ? 0 : 1, m = P.filter((p, k) => k && p.team === big).pop(); if (!m) break; m.team = 1 - big; } /* hat jemand abgesagt, werden die Teams ausgeglichen */
-  const cfg = { g: Math.random().toString(36).slice(2, 8), map: ball ? 'ball1' : 'ctf1', ctf: 1, ball: ball ? 1 : 0, players: P }; for (const p of P.slice(1)) netEmit('c:start', cfg, p.id); tdEnter(cfg);
+  tdTeams(P, opt, 3); if (!P.some(p => p.team === 1)) { sfx.deny(); cribSay('Es fehlt ein Gegner'); return; } /* Bots füllen auf; ohne Bots werden die Teams ausgeglichen, wenn jemand abgesagt hat */
+  const cfg = Object.assign({ g: Math.random().toString(36).slice(2, 8), map: ball ? 'ball1' : 'ctf1', ctf: 1, ball: ball ? 1 : 0, players: P, bl: clamp(opt.lv | 0, 0, 2) }, opt.x || null); for (const p of P.slice(1)) if (!p.bot) netEmit('c:start', cfg, p.id); tdEnter(cfg);
 }
 netOn('c:start', (d, q) => {
   if (!d || !q || !Array.isArray(d.players) || d.players.length < 2 || d.players.length > 6 || APP.state !== 'CRIB' || !rqExpect(d.ball ? 'ball' : 'ctf', q.id) || cribBusy()) return; if (NO3D) { toast('KEIN 3D HIER', 'Capture the Flag braucht 3D'); return; }
-  const cfg = { g: String(d.g).slice(0, 8), map: d.ball ? 'ball1' : 'ctf1', ctf: 1, ball: d.ball ? 1 : 0, players: d.players.map(p => ({ id: String(p && p.id).slice(0, 24), name: netName(p && p.name) || 'Gast', team: p && p.team ? 1 : 0 })) }; if (cfg.players[0].id !== q.id || !cfg.players.some(p => p.id === save.uid)) return; tdEnter(cfg);
+  const cfg = { g: String(d.g).slice(0, 8), map: d.ball ? 'ball1' : 'ctf1', ctf: 1, ball: d.ball ? 1 : 0, players: d.players.map(botClean), bl: clamp(d.bl | 0, 0, 2) }; if (cfg.players[0].id !== q.id || !cfg.players.some(p => p.id === save.uid)) return; tdEnter(cfg);
 });
 function ctfPanel(P, ball) {
-  const real = tdReal().slice(0, 5), K = CTF.pick || (CTF.pick = new Map());
   P.append(el('p', 'cp-note first', ball ? 'Fußball mit Waffen. Wer den Ball hat, schießt mit dem Feuerknopf: tippen passt oder zielt aufs Tor, ziehen zielt selbst. Treffer schlagen dem Träger den Ball los. Zwei Tore gewinnen, bei Gleichstand nach drei Minuten gibt es eine Verlängerung ohne Deckung.' : 'Zwei Teams, zwei Flaggen. Lauf in die Basis der Gegner, schnapp dir ihre Flagge und trag sie in deine eigene. Wer drei Flaggen heimbringt, gewinnt. Wer getroffen wird, steht nach fünf Sekunden wieder in seiner Basis.'));
   { const box = el('div', 'spbox'), cur = SPECIALS[save.special]; box.append(el('b', '', 'SPEZIALATTACKE'), el('p', '', cur && specN(save.special) ? cur.ic + ' ' + cur.name + ' ×' + specN(save.special) + ': ' + cur.tag : 'Du hast keine Ladung dabei. Nachschub gibt es im Shop und im Bunker oder als Lohn für Coups und Siege.')); const row = el('div', 'spchips'); for (const id of save.specials) { const s = SPECIALS[id]; if (!s) continue; const c = el('button', 'cbtn mini' + (save.special === id ? ' on' : ''), s.ic + ' ' + s.name + ' ×' + specN(id)); c.onclick = () => { sfx.click(); save.special = id; persist(); cribPanel(ball ? 'ball' : 'ctf'); }; row.append(c); } const more = el('button', 'cbtn mini', '＋ Nachschub im Bunker'); more.onclick = () => { sfx.click(); cribPanel('bunker'); }; row.append(more); box.append(row); P.append(box); }
-  P.append(el('h3', 'wr-h', 'Teams'));
-  if (!real.length) { P.append(el('p', 'cp-note', 'Gerade ist kein echter Freund in deiner Crib. Lad welche ein: Zu zweit geht 1 gegen 1, gedacht ist es für 2 gegen 2 und 3 gegen 3.')); return; }
-  const L = el('div', 'rq-list'), go = el('button', 'cbtn wide start', ''), TXT = { 0: '🟢 dein Team', 1: '🔴 Gegner', '-1': 'nicht dabei' }, CLS = { 0: 'yes', 1: 'foe', '-1': 'busy' };
-  const upd = () => { let a = 1, b = 0; for (const q of real) { const t = K.get(q.id); if (t === 0) a++; else if (t === 1) b++; } const bad = NO3D ? 'KEIN 3D HIER' : !b ? 'EIN GEGNER FEHLT' : a > 3 || b > 3 ? 'HÖCHSTENS 3 PRO TEAM' : ''; go.textContent = bad || 'EINLADEN · ' + a + ' GEGEN ' + b; go.disabled = !!bad; };
-  { const r = el('div', 'rq-row yes'); r.append(el('b', '', netName(save.nick) || 'Du'), el('small', '', '🟢 dein Team')); L.append(r); }
-  real.forEach((q, i) => { if (!K.has(q.id)) K.set(q.id, i % 2 ? 0 : 1); const r = el('button', 'rq-row pick ' + CLS[K.get(q.id)]), lab = el('small', '', TXT[K.get(q.id)]); r.append(el('b', '', q.name), lab);
-    r.onclick = () => { sfx.click(); const t = K.get(q.id), nx = t === 1 ? 0 : t === 0 ? -1 : 1; K.set(q.id, nx); r.className = 'rq-row pick ' + CLS[nx]; lab.textContent = TXT[nx]; upd(); }; L.append(r); });
-  go.onclick = () => { audioInit(); menuTap(); const who = real.filter(q => K.get(q.id) !== -1), teams = {}; for (const q of who) teams[q.id] = K.get(q.id); rqAsk({ game: ball ? 'ball' : 'ctf', label: ball ? 'Ballerball' : 'Capture the Flag', who, start: A => ctfStart(A, teams, ball) }); };
-  P.append(L, el('p', 'cp-note', 'Tipp einen Namen an, um ihn ins andere Team zu setzen oder auszulassen.'), go, el('p', 'cp-note', ball ? 'Sieg: 150 Geld und 5 Ansehen. Sagt jemand ab, werden die Teams ausgeglichen. Waffen machen hier weniger Schaden als sonst.' : 'Sieg: 150 Geld und 5 Ansehen. Sagt jemand ab, werden die Teams ausgeglichen. Nach acht Minuten gewinnt, wer vorn liegt.')); upd();
+  matchPanel(P, ball ? 'ball' : 'ctf');
+  P.append(el('p', 'cp-note', (ball ? 'Sieg gegen echte Gegner: 150 Geld und 5 Ansehen. Waffen machen hier weniger Schaden als sonst.' : 'Sieg gegen echte Gegner: 150 Geld und 5 Ansehen. Nach acht Minuten gewinnt, wer vorn liegt.') + ' Nur gegen Bots gibt es weniger: je nach Stärke 45 bis 90 Geld.'));
 }
 /* =====================================================================================================
    BALLERBALL (ball.js): Fußball mit Waffen, bis 3 gegen 3. Baut auf Capture the Flag auf (ctf.js): Teams, Wiedereinstieg,
@@ -9962,7 +9980,7 @@ function ballHurt(d) { d *= BAL_DMG; if (ballMine()) { BAL.dmg += d; if (BAL.dmg
 function ballToSpawn() { const p = H.p; if (TD.dead) return; const s = ctfSpot(TD.me); p.x = s[0]; p.z = s[1]; p.ang = s[2]; p.vx = p.vz = 0; TD.px = p.x; TD.pz = p.z; BAL.frz = 2.4; BAL.fx = p.x; BAL.fz = p.z; TD.last = ''; TD.sendT = 0; }
 function ballEvents() {
   const me = TD.me, b = BAL, a = CTF.sc[me.team], c = CTF.sc[1 - me.team];
-  for (let t = 0; t < 2; t++) if (CTF.sc[t] > CTF.osc[t]) { const mine = t === me.team; toast(mine ? 'TOR FÜR EUCH!' : 'GEGENTOR', a + ' : ' + c + (CTF.won < 0 ? ' · Anstoß in der Mitte' : '')); (mine ? sfx.win : sfx.deny)(); flash(mine ? '#3dffb0' : '#ff2a3c', .28); G.shake = Math.max(G.shake, .3); if (CTF.won < 0) ballToSpawn(); }
+  for (let t = 0; t < 2; t++) if (CTF.sc[t] > CTF.osc[t]) { const mine = t === me.team; toast(mine ? 'TOR FÜR EUCH!' : 'GEGENTOR', a + ' : ' + c + (CTF.won < 0 ? ' · Anstoß in der Mitte' : '')); (mine ? sfx.win : sfx.deny)(); flash(mine ? '#3dffb0' : '#ff2a3c', .28); G.shake = Math.max(G.shake, .3); if (CTF.won < 0) { ballToSpawn(); botKickoff(); } }
   CTF.osc[0] = CTF.sc[0]; CTF.osc[1] = CTF.sc[1];
   if (b.s !== b.os || b.by !== b.oby) { if (b.s === 1) { const q = TD.cfg.players.find(p => p.id === b.by), mate = q && q.team === me.team; if (b.by === me.id) { b.dmg = 0; b.lock = H.fire.held || H.mouse.down || !!H.keys.fire || H.bufFire > 0; H.bufFire = 0; /* wer beim Aufnehmen gerade feuert, schießt den Ball nicht sofort wieder weg */ hSay('Du hast den Ball! Feuerknopf schießt, ziehen zielt'); hs.ok(); } else hSay((q ? q.name : 'Jemand') + (mate ? ' hat den Ball. Lauf dich frei' : ' hat den Ball. Schieß ihn frei')); } b.os = b.s; b.oby = b.by; }
   { const sm = $('hbD').querySelector('small'), t = b.s === 1 && b.by === me.id ? 'Schuss ⚽' : 'Zielen'; if (sm && sm.textContent !== t) sm.textContent = t; }
@@ -9985,6 +10003,418 @@ function ballGoal() {
   return [T, 'Hol den Ball und bring ihn oben ins rote Tor'];
 }
 function ballMarks() { const me = TD.me, b = BAL; if (ballMine()) return [[0, BAL_CZ - 20.7, '🥅']]; let x = b.x, z = b.z; if (b.s === 1) { const n = TD.pups.find(n => n.pup && n.pup.id === b.by); if (n) { x = n.x; z = n.z; } } return [[x, z, '⚽']]; }
+/* =====================================================================================================
+   BOTS (bots.js): Computer-Mitspieler für Duell, Capture the Flag und Ballerball.
+   Ein Bot ist ein ganz normaler Eintrag in der Spielerliste (bot: 1). Gerechnet wird er auf genau einem Gerät:
+   beim ersten echten Spieler der Liste, der noch da ist (botHost, derselbe wie der Schiedsrichter).
+   Dieses Gerät lässt ihn laufen, zielen und schießen und meldet ihn wie einen Menschen an alle anderen:
+     x:pos mit b: <Bot>     Ort, Blick, Schüsse, Leben
+     x:hit mit b: <Bot>     der Bot hat einen echten Spieler getroffen
+     x:hit an einen Bot     geht an das Gerät, das den Bot rechnet
+     x:sp  mit b: <Bot>     Granate, Schutz nach dem Aufstehen
+   Geht dieses Gerät, übernimmt das nächste und macht mit dem zuletzt gesehenen Stand weiter.
+   ===================================================================================================== */
+const BOTP_NAMES = ['Rocco', 'Jule', 'Sly', 'Momo', 'Kiki', 'Tarek', 'Zora', 'Bruno', 'Luna', 'Vito', 'Pepe', 'Nala'];
+const BOT_LOOK = ['tinte', 'rasta', 'kenji', 'hippie', 'disco', 'baron', 'nyx', 'monke', 'rico'];
+// drei Stärken. aim: Sekunden bis zum ersten Schuss, acc: Trefferchance, gap: Pause zwischen Schüssen, sp: Lauftempo (Mensch: 4,3), see: Sichtweite, think: wie oft neu entschieden wird
+const BOT_LV = [
+  { name: 'Locker', aim: 1.15, acc: .33, gap: 1.0, sp: 3.5, see: 13, think: .5, strafe: .35, nade: 0, pass: .25, err: .14, shot: 8.5, wait: .9 },
+  { name: 'Normal', aim: .8, acc: .48, gap: .72, sp: 3.9, see: 15, think: .32, strafe: .65, nade: 26, pass: .5, err: .075, shot: 10, wait: .6 },
+  { name: 'Hart', aim: .5, acc: .63, gap: .52, sp: 4.2, see: 17, think: .2, strafe: .9, nade: 16, pass: .75, err: .035, shot: 11.5, wait: .45 },
+];
+const BOT_DMG = 2, BOT_R = .3;
+const BOT = { grid: null, F: null, np: 0, ns: 0 };
+const botIs = id => typeof id === 'string' && id.slice(0, 4) === 'bot:';
+const botLv = () => BOT_LV[clamp(TD.bl | 0, 0, 2)];
+const botHpMax = n => TD_HP + (TD.vsBots && n.pup.team !== TD.me.team ? clamp(TD.cfg.eh | 0, 0, 40) : 0); // nur in Solo-Partien: Gegner mit mehr Leben
+// wer rechnet die Bots? Der erste echte Spieler der Liste, der noch in der Partie ist
+function botHost() { for (const q of TD.cfg.players) { if (q.bot) continue; if (q.id === TD.me.id) return q.id; const n = TD.pups.find(n => n.pup === q); if (n && !n.gone && !n.quit) return q.id; } return TD.me.id; }
+// freie Plätze mit Bots füllen: n0 und n1 sind die gewünschten Teamgrößen
+function botFill(P, n0, n1) {
+  const used = new Set(P.map(p => p.name)), nm = () => { for (let i = 0; i < 40; i++) { const s = 'Bot ' + pick(BOTP_NAMES); if (!used.has(s)) { used.add(s); return s; } } return 'Bot ' + (P.length + 1); }; let k = 0;
+  for (let t = 0; t < 2; t++) { const want = t ? n1 : n0; while (P.filter(p => p.team === t).length < want && P.length < 6) P.push({ id: 'bot:' + (k++) + Math.random().toString(36).slice(2, 7), name: nm(), team: t, bot: 1, ch: pick(BOT_LOOK) }); }
+  return P;
+}
+// Spielerliste aus einer Startnachricht säubern (Bots behalten ihr Zeichen und ihr Aussehen)
+const botClean = p => ({ id: String(p && p.id).slice(0, 24), name: netName(p && p.name) || 'Gast', team: p && p.team ? 1 : 0, bot: p && p.bot && botIs(String(p.id)) ? 1 : 0, ch: p && typeof p.ch === 'string' && STYLES[p.ch] ? p.ch : 'rico' });
+
+/* ---------- Wege: ein Raster über die Karte, darauf der kürzeste Weg, danach begradigt ---------- */
+function botRay(ox, oz, dx, dz, max) {
+  let best = max; const ix = 1 / (dx || 1e-9), iz = 1 / (dz || 1e-9);
+  for (const q of H.col[0]) { if (q.pass || q.off) continue; const a1 = (q.x0 - ox) * ix, a2 = (q.x1 - ox) * ix, b1 = (q.z0 - oz) * iz, b2 = (q.z1 - oz) * iz, t0 = Math.max(Math.min(a1, a2), Math.min(b1, b2)), t1 = Math.min(Math.max(a1, a2), Math.max(b1, b2)); if (t1 >= Math.max(t0, 0) && t0 < best) best = Math.max(t0, 0); }
+  return best;
+}
+function botClear(x0, z0, x1, z1) { // freier Weg für einen Körper
+  const dx = x1 - x0, dz = z1 - z0, d = Math.hypot(dx, dz); if (d < .01) return true; const ux = dx / d, uz = dz / d, ox = -uz * .34, oz = ux * .34;
+  return botRay(x0, z0, ux, uz, d) >= d - .02 && botRay(x0 + ox, z0 + oz, ux, uz, d) >= d - .02 && botRay(x0 - ox, z0 - oz, ux, uz, d) >= d - .02;
+}
+function botGrid() {
+  const A = H.v.areas[0], Bd = A.bounds, key = H.v.id + ':' + H.col[0].length + ':' + H.col[0].reduce((s, q) => s + (q.off ? 1 : 0), 0); if (BOT.grid && BOT.grid.key === key) return BOT.grid;
+  const c = .5, x0 = Bd[0], z0 = Bd[1], w = Math.ceil((Bd[2] - Bd[0]) / c), h = Math.ceil((Bd[3] - Bd[1]) / c), blk = new Uint8Array(w * h), R = .42;
+  for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) { const x = x0 + (i + .5) * c, z = z0 + (j + .5) * c; if (x < Bd[0] + R || x > Bd[2] - R || z < Bd[1] + R || z > Bd[3] - R) blk[j * w + i] = 1; }
+  for (const q of H.col[0]) { if (q.pass || q.off) continue; const i0 = Math.max(0, Math.floor((q.x0 - R - x0) / c - .5) + 1), i1 = Math.min(w - 1, Math.ceil((q.x1 + R - x0) / c - .5) - 1), j0 = Math.max(0, Math.floor((q.z0 - R - z0) / c - .5) + 1), j1 = Math.min(h - 1, Math.ceil((q.z1 + R - z0) / c - .5) - 1); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) blk[j * w + i] = 1; }
+  return BOT.grid = { key, c, x0, z0, w, h, blk, g: new Float32Array(w * h), from: new Int32Array(w * h), st: new Uint32Array(w * h), run: 0 };
+}
+function botCell(G, x, z) { // nächste freie Zelle zu einem Punkt
+  const ci = clamp(Math.floor((x - G.x0) / G.c), 0, G.w - 1), cj = clamp(Math.floor((z - G.z0) / G.c), 0, G.h - 1); if (!G.blk[cj * G.w + ci]) return cj * G.w + ci;
+  let best = -1, bd = 1e9; for (let r = 1; r <= 5 && best < 0; r++) for (let j = cj - r; j <= cj + r; j++) for (let i = ci - r; i <= ci + r; i++) { if (i < 0 || j < 0 || i >= G.w || j >= G.h || G.blk[j * G.w + i]) continue; const d = Math.hypot(G.x0 + (i + .5) * G.c - x, G.z0 + (j + .5) * G.c - z); if (d < bd) { bd = d; best = j * G.w + i; } }
+  return best;
+}
+function botPath(x0, z0, x1, z1) {
+  if (botClear(x0, z0, x1, z1)) return [[x1, z1]];
+  BOT.np++; const G = botGrid(), s = botCell(G, x0, z0), t = botCell(G, x1, z1); if (s < 0 || t < 0) return [[x1, z1]]; if (s === t) return [[x1, z1]];
+  const w = G.w, h = G.h, run = ++G.run, tx = t % w, tz = (t / w) | 0, heap = [], hf = [], hcost = i => { const dx = Math.abs(i % w - tx), dz = Math.abs(((i / w) | 0) - tz); return Math.max(dx, dz) + .414 * Math.min(dx, dz); };
+  const push = (i, f) => { let k = heap.length; heap.push(i); hf.push(f); while (k > 0) { const p = (k - 1) >> 1; if (hf[p] <= f) break; heap[k] = heap[p]; hf[k] = hf[p]; k = p; } heap[k] = i; hf[k] = f; };
+  const pop = () => { const top = heap[0], li = heap.pop(), lf = hf.pop(), n = heap.length; if (n) { let k = 0; for (;;) { let c = k * 2 + 1; if (c >= n) break; if (c + 1 < n && hf[c + 1] < hf[c]) c++; if (hf[c] >= lf) break; heap[k] = heap[c]; hf[k] = hf[c]; k = c; } heap[k] = li; hf[k] = lf; } return top; };
+  G.st[s] = run; G.g[s] = 0; G.from[s] = -1; push(s, hcost(s)); let found = false, left = 9000;
+  while (heap.length && left-- > 0) { const u = pop(); if (u === t) { found = true; break; } const ux = u % w, uz = (u / w) | 0, gu = G.g[u];
+    for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dz) continue; const vx = ux + dx, vz = uz + dz; if (vx < 0 || vz < 0 || vx >= w || vz >= h) continue; const v = vz * w + vx; if (G.blk[v]) continue; if (dx && dz && (G.blk[uz * w + vx] || G.blk[vz * w + ux])) continue; /* nicht um Ecken schneiden */
+      const ng = gu + (dx && dz ? 1.414 : 1); if (G.st[v] === run && G.g[v] <= ng) continue; G.st[v] = run; G.g[v] = ng; G.from[v] = u; push(v, ng + hcost(v)); } }
+  if (!found) return [[x1, z1]];
+  const raw = []; for (let u = t; u >= 0; u = G.from[u]) raw.push([G.x0 + (u % w + .5) * G.c, G.z0 + (((u / w) | 0) + .5) * G.c]); raw.reverse(); raw.push([x1, z1]);
+  // begradigen: immer zum fernsten Punkt, zu dem der Weg frei ist
+  const out = []; let cx = x0, cz = z0, i = 0; while (i < raw.length) { let j = Math.min(raw.length - 1, i + 14); while (j > i && !botClear(cx, cz, raw[j][0], raw[j][1])) j--; out.push(raw[j]); cx = raw[j][0]; cz = raw[j][1]; i = j + 1; }
+  return out;
+}
+
+/* ---------- Aufbau und Lebenslauf eines Bots ---------- */
+function botNew(n) {
+  const team = TD.cfg.players.filter(p => p.bot && p.team === n.pup.team), k = team.indexOf(n.pup), hum = TD.cfg.players.some(p => !p.bot && p.team === n.pup.team);
+  n.hpMax = botHpMax(n); if (!n.down && H.x.t < 1) n.hp = n.hpMax;
+  return { hp: n.down ? 0 : n.hp > 0 ? n.hp : n.hpMax, dead: !!n.down, resp: n.down && TD.ctf ? 3 : 0, aim: 0, cool: rand(.2, .8), mag: 0, path: null, rt: 0, pg: null, goal: null, tgt: null, prio: '', ed: 1e9, think: rand(0, .3), sd: Math.random() < .5 ? 1 : -1,
+    sn: n.psn | 0, sendT: rand(0, .14), last: '', idle: 0, stun: 0, slow: 0, blind: 0, calm: 0, bdmg: 0, frz: TD.ball && !TEST && H.x.t < 1 ? 2.4 : 0, carryT: 0, kick: null, k, role: team.length === 1 ? (hum ? 'def' : 'att') : k === 1 ? 'def' : 'att', post: null, postT: 0,
+    nadeT: rand(8, 16), stuckT: 0, sx: n.x, sz: n.z, fireT: 0 };
+}
+// alle Figuren der Partie aus Sicht des Geräts, das die Bots rechnet
+function botFigs() { const p = H.p, L = [{ id: TD.me.id, team: TD.me.team, x: p.x, z: p.z, ok: !TD.dead, me: true, mv: p.mv || 0, grd: TD.guardT > 0, n: null }]; for (const n of TD.pups) L.push({ id: n.pup.id, team: n.pup.team, x: n.x, z: n.z, ok: !n.down && !n.gone, me: false, mv: n.tm ? 3.4 : 0, grd: n.grdT > 0, n }); return L; }
+function botTick(dt, x) {
+  if (!TD.bots) return; if (botHost() !== TD.me.id) { for (const n of TD.pups) if (n.bt) n.bt = null; return; }
+  const F = BOT.F = botFigs();
+  for (const n of TD.pups) { if (!n.pup.bot) continue; const b = n.bt || (n.bt = botNew(n)); n.seen = 0; n.gone = false; botStep(n, b, dt, x, F); n.tx = n.x; n.tz = n.z; n.ta = n.ang; n.hp = b.hp; botSend(n, b, dt); }
+  botHazards(dt, x);
+}
+function botSend(n, b, dt) {
+  if ((b.sendT -= dt) > 0) return; b.sendT = .14; const m = { g: TD.g, b: n.pup.id, x: +n.x.toFixed(2), z: +n.z.toFixed(2), a: +n.ang.toFixed(2), m: n.tm ? 1 : 0, s: b.sn, h: Math.max(0, Math.round(b.hp)), d: b.dead ? 1 : 0 }, key = JSON.stringify(m);
+  if (key !== b.last || (b.idle += .14) >= 1) { b.last = key; b.idle = 0; netEmit('x:pos', m); }
+}
+function botDie(n, b) { b.dead = true; b.hp = 0; b.path = null; b.goal = null; b.kick = null; n.tm = 0; b.resp = TD.ball ? BAL_RESP : CTF_RESP; b.last = ''; b.sendT = 0; tdDown(n, n.pup.name + ' liegt am Boden'); }
+function botUp(n, b) {
+  const s = ctfSpot(n.pup, true); Object.assign(b, { dead: false, hp: botHpMax(n), calm: 0, bdmg: 0, stun: 0, slow: 0, blind: 0, aim: 0, path: null, rt: 0, goal: null, last: '', sendT: 0, think: 0, carryT: 0 });
+  n.down = false; n.state = 'fight'; n.hp = b.hp; n.kx = n.kz = 0; n.x = n.tx = s[0]; n.z = n.tz = s[1]; n.ang = n.ta = s[2]; n.grdT = 2.5; FX.dust(n.x, .3, HZ + n.z, 8);
+  netEmit('x:sp', { g: TD.g, k: 'spawn', x: +n.x.toFixed(2), z: +n.z.toFixed(2), t: 2.5, b: n.pup.id });
+}
+// ein Bot wird getroffen (nur auf dem Gerät, das ihn rechnet)
+function botHit(n, d, from) {
+  const b = n.bt; if (!b || b.dead || TD.over >= 0 || !(d > 0) || n.grdT > 0) return;
+  if (TD.ball) { d *= BAL_DMG; if (BAL.s === 1 && BAL.by === n.pup.id) { b.bdmg += d; if (b.bdmg >= BAL_POP) { b.bdmg = 0; botKickOut(n, Math.random() * Math.PI * 2, 6.5, true); } } }
+  b.hp -= d; b.calm = 0; b.aim = Math.max(0, b.aim - .22); if (from && !b.tgt) b.prio = from; n.hitT = .18; if (b.hp <= 0) botDie(n, b);
+}
+// der Bot hat getroffen: je nachdem, wer das Ziel ist, geht der Treffer anders auf die Reise
+function botDeal(n, e, d) {
+  if (e.grd) { FX.spark(e.x, 1.2, HZ + e.z, 6); return; }
+  if (e.me) { if (H.rollT > 0) { hSay('Ausgewichen!'); flash('#fff2c0', .08); return; } tdHurt(d); }
+  else if (e.n && e.n.pup.bot) { FX.spark(e.x, 1.2, HZ + e.z, 6); botHit(e.n, d, n.pup.id); }
+  else { FX.spark(e.x, 1.2, HZ + e.z, 6); netEmit('x:hit', { g: TD.g, to: e.id, d, b: n.pup.id }, e.id); }
+}
+function botKickOut(n, a, sp, pop) {
+  const kid = 'b' + n.pup.id.slice(4, 10) + ':' + (BAL.kn = (BAL.kn | 0) + 1); if (ctfAuth() !== TD.me.id) return;
+  if (!pop) { n.ang = n.ta = a; tone(150, .12, 'sine', .16, 55); FX.dust(n.x, .2, HZ + n.z, 7); }
+  ballFree(n.pup.id, { x: n.x + Math.sin(a) * .7, z: n.z + Math.cos(a) * .7, vx: Math.sin(a) * sp, vz: Math.cos(a) * sp, kid, pop: pop ? 1 : 0 });
+}
+// nach einem Tor: alle Bots zurück auf ihre Plätze, kurz stehen bleiben
+function botKickoff() { if (!TD.bots || botHost() !== TD.me.id) return; for (const n of TD.pups) { const b = n.bt; if (!b || b.dead) continue; const s = ctfSpot(n.pup); n.x = n.tx = s[0]; n.z = n.tz = s[1]; n.ang = n.ta = s[2]; b.frz = 2.4; b.path = null; b.goal = null; b.kick = null; b.carryT = 0; b.last = ''; b.sendT = 0; } }
+
+/* ---------- pro Bild: denken, laufen, schießen ---------- */
+function botStep(n, b, dt, x, F) {
+  const L = botLv(); n.tm = 0;
+  if (TD.over >= 0) return;
+  if (b.dead) { if (TD.ctf && (b.resp -= dt) <= 0) botUp(n, b); return; }
+  if (b.blind > 0) b.blind -= dt; if (b.slow > 0) b.slow -= dt;
+  if (b.stun > 0) { b.stun -= dt; if (Math.random() < dt * 14) FX.spark(n.x, 1.1, HZ + n.z, 4); return; }
+  if (b.frz > 0) { b.frz -= dt; return; }
+  if (TD.ctf) { b.calm += dt; if (b.calm > 6 && b.hp < n.hpMax) b.hp = Math.min(n.hpMax, b.hp + dt * 2.5); }
+  if ((b.think -= dt) <= 0) { const th = L.think * rand(.8, 1.3); b.think = th; botThink(n, b, F, th, x); }
+  if (b.kick) { const k = b.kick; b.kick = null; if (TD.ball && BAL.s === 1 && BAL.by === n.pup.id) { botKickOut(n, k.a, k.sp, false); b.carryT = 0; } }
+  const e = b.tgt ? F.find(f => f.id === b.tgt && f.ok) : null, carryB = TD.ball && BAL.s === 1 && BAL.by === n.pup.id, carryF = TD.ctf && !TD.ball && CTF.f[1 - n.pup.team].s === 1 && CTF.f[1 - n.pup.team].by === n.pup.id;
+  botMove(n, b, dt, L.sp * (b.slow > 0 ? .5 : 1) * (carryF ? .86 : carryB ? .93 : 1), e && !carryB ? e : null, F);
+  if (!carryB) botShoot(n, b, dt, e, L, x);
+}
+function botMove(n, b, dt, sp, face, F) {
+  const g = b.goal; let moved = false;
+  if (g) {
+    if ((b.rt -= dt) <= 0 || !b.path || !b.pg || Math.hypot(g[0] - b.pg[0], g[1] - b.pg[1]) > 1.2) { b.path = botPath(n.x, n.z, g[0], g[1]); b.pg = [g[0], g[1]]; b.rt = .55 + rand(0, .25); }
+    let q = b.path[0]; while (q && Math.hypot(q[0] - n.x, q[1] - n.z) < .28) { b.path.shift(); q = b.path[0]; }
+    if (q) { const dx = q[0] - n.x, dz = q[1] - n.z, d = Math.hypot(dx, dz), st = Math.min(d, sp * dt); n.x += dx / d * st; n.z += dz / d * st; moved = true; if (!face) n.ang = turnTo(n.ang, Math.atan2(dx, dz), 1 - Math.exp(-dt * 10)); }
+  }
+  // nicht ineinander stehen
+  for (const f of F) { if (f.n === n || !f.ok) continue; const dx = n.x - f.x, dz = n.z - f.z, d = Math.hypot(dx, dz); if (d < .62 && d > .001) { const k = (.62 - d) / d * (f.me || !(f.n && f.n.bt) ? 1 : .5); n.x += dx * k; n.z += dz * k; } }
+  pushRects(n, BOT_R, H.col[0], H.v.areas[0].bounds);
+  if (face) n.ang = turnTo(n.ang, Math.atan2(face.x - n.x, face.z - n.z), 1 - Math.exp(-dt * 11));
+  n.tm = moved ? 1 : 0;
+  // hängen geblieben? Dann neu planen und die Seite wechseln
+  if ((b.stuckT += dt) > .7) { if (moved && g && Math.hypot(n.x - b.sx, n.z - b.sz) < .12 && Math.hypot(g[0] - n.x, g[1] - n.z) > .6) { BOT.ns++; b.path = null; b.rt = 0; b.sd = -b.sd; n.x += rand(-.25, .25); n.z += rand(-.25, .25); pushRects(n, BOT_R, H.col[0], H.v.areas[0].bounds); } b.stuckT = 0; b.sx = n.x; b.sz = n.z; }
+}
+function botShoot(n, b, dt, e, L, x) {
+  if (b.cool > 0) b.cool -= dt;
+  if (!e || b.blind > 0 || x.st !== 'fight') { b.aim = Math.max(0, b.aim - dt); return; }
+  const dx = e.x - n.x, dz = e.z - n.z, dist = Math.hypot(dx, dz); if (dist > L.see || !hSee(0, n.x, n.z, e.x, e.z)) { b.aim = Math.max(0, b.aim - dt * 2); return; }
+  b.aim += dt; if (b.aim < L.aim || b.cool > 0 || Math.abs(wrapA(Math.atan2(dx, dz) - n.ang)) > .4) return;
+  // Granate: ab und zu, wenn das Ziel fast stillsteht
+  if (L.nade && (b.nadeT -= L.gap) <= 0 && dist > 4 && dist < 12 && e.mv < 1.5) { b.nadeT = L.nade * rand(.8, 1.3); b.cool = 1.1; const m = { g: TD.g, k: 'nade', x: +e.x.toFixed(2), z: +e.z.toFixed(2), b: n.pup.id }; netEmit('x:sp', m); tdFx(m, n.pup.id); return; }
+  b.cool = L.gap * rand(.8, 1.3); if (++b.mag >= 7) { b.mag = 0; b.cool += 1.4; } /* Magazin leer: kurz nachladen */ b.sn++; n.psn = b.sn; n.ta = n.ang; tdPupShot(n);
+  const acc = L.acc * (e.mv > 3 ? .62 : e.mv < .8 ? 1.15 : .85) * (dist > 10 ? .65 : dist < 4 ? 1.2 : 1) * (n.tm ? .78 : 1);
+  if (Math.random() < acc) botDeal(n, e, BOT_DMG); else if (e.me) hs.whizz();
+}
+// seitlich ausweichen und Abstand halten, während geschossen wird
+function botStrafe(n, b, e, L) {
+  const dx = e.x - n.x, dz = e.z - n.z, d = Math.hypot(dx, dz) || 1, ux = dx / d, uz = dz / d; if (Math.random() < .3) b.sd = -b.sd;
+  const rad = d < 4 ? -1.6 : d > 8 ? 1.6 : 0, side = Math.random() < L.strafe ? 2.3 : 0; if (!rad && !side) return null;
+  for (const s of [b.sd, -b.sd]) { const x = n.x + ux * rad - uz * s * side, z = n.z + uz * rad + ux * s * side; if (botClear(n.x, n.z, x, z)) { b.sd = s; return { x, z, run: false }; } }
+  return null;
+}
+function botThink(n, b, F, th, x) {
+  const L = botLv(), id = n.pup.id, tm = n.pup.team, foes = F.filter(f => f.ok && f.team !== tm), mates = F.filter(f => f.ok && f.team === tm && f.id !== id);
+  // Sicht: der nächste sichtbare Gegner, ein wichtiger (Flaggenträger, Ballträger, wer mich getroffen hat) zählt als näher
+  let e = null, ew = 1e9; for (const f of foes) { const d = Math.hypot(f.x - n.x, f.z - n.z); if (d > L.see || !hSee(0, n.x, n.z, f.x, f.z)) continue; const w = d - (f.id === b.prio ? 7 : 0); if (w < ew) { ew = w; e = f; } }
+  b.tgt = e ? e.id : null; b.ed = e ? Math.hypot(e.x - n.x, e.z - n.z) : 1e9; b.prio = '';
+  let g = TD.ball ? botBall(n, b, F, foes, mates, th) : TD.ctf ? botFlag(n, b, F, foes, mates, th) : botDuel(n, b, e, foes);
+  // nicht im Feuer der Gegner stehen bleiben
+  for (const f of x.fires || []) { if (f.tm === tm) continue; const d = Math.hypot(n.x - f.x, n.z - f.z); if (d < 2.5) { const k = 3.4 / (d || 1); g = { x: f.x + (n.x - f.x || .1) * k, z: f.z + (n.z - f.z || .1) * k, run: true }; break; } }
+  // Gegner nah und nichts Dringendes: stehen und kämpfen statt weiterlaufen
+  if (e && g && !g.run && b.ed < 7.5) g = botStrafe(n, b, e, L) || (b.ed < 3 ? null : g);
+  b.goal = g ? [g.x, g.z] : null;
+}
+function botDuel(n, b, e, foes) {
+  if (e) return { x: e.x, z: e.z, run: b.ed >= 7.5 };
+  let best = null, bd = 1e9; for (const f of foes) { const d = Math.hypot(f.x - n.x, f.z - n.z); if (d < bd) { bd = d; best = f; } } return best ? { x: best.x, z: best.z, run: true } : null;
+}
+function botFlag(n, b, F, foes, mates, th) {
+  const tm = n.pup.team, id = n.pup.id, V = H.v, hb = V.bases[tm], eb = V.bases[1 - tm], ef = CTF.f[1 - tm], of = CTF.f[tm];
+  const near = (x, z) => !mates.some(m => m.n && m.n.pup.bot && Math.hypot(m.x - x, m.z - z) < Math.hypot(n.x - x, n.z - z) - .5); // bin ich der nächste Bot meines Teams?
+  if (ef.s === 1 && ef.by === id) return { x: hb[0], z: hb[1], run: true }; // ich trage die Flagge: nach Hause
+  if (of.s === 1) { const c = F.find(f => f.id === of.by); if (c) { const d = Math.hypot(c.x - n.x, c.z - n.z); if (b.role === 'def' || near(c.x, c.z) || d < 12) { b.prio = c.id; return { x: c.x + (eb[0] - c.x) * .2, z: c.z + (eb[1] - c.z) * .2, run: d > 7 }; } } } // unsere Flagge ist weg: dem Träger den Weg abschneiden
+  if (of.s === 2 && near(of.x, of.z)) return { x: of.x, z: of.z, run: true }; // unsere Flagge liegt: zurückbringen
+  if (ef.s === 2 && (b.role === 'att' || near(ef.x, ef.z))) return { x: ef.x, z: ef.z, run: true }; // ihre Flagge liegt: aufheben
+  if (ef.s === 1 && b.role === 'att') { const c = F.find(f => f.id === ef.by); if (c) return { x: c.x + (hb[0] - c.x) * .25, z: c.z + (hb[1] - c.z) * .25 + (b.k % 2 ? 1.6 : -1.6), run: false }; } // ein Mitspieler trägt: Geleit geben
+  const stay = b.role === 'def' && mates.some(m => !(m.n && m.n.pup.bot) && Math.hypot(m.x - hb[0], m.z - hb[1]) < 9); if (stay) b.homeT = (b.homeT || 0) + th; else b.homeT = 0; // bleibt der Mensch selbst zu Hause, geht der Bot nach ein paar Sekunden nach vorn
+  if (b.role === 'att' || b.homeT > 5) return { x: eb[0], z: eb[1], run: b.ed > 6 }; // angreifen
+  if (!b.post || (b.postT -= th) <= 0) { const a = rand(0, 6.28), r = rand(2.6, 5); b.post = [hb[0] + Math.sin(a) * r + Math.sign(eb[0] - hb[0]) * 2.2, hb[1] + Math.cos(a) * r]; b.postT = rand(2, 4.5); } // Verteidiger: vor der eigenen Basis pendeln
+  return { x: b.post[0], z: b.post[1], run: false };
+}
+function botBall(n, b, F, foes, mates, th) {
+  const tm = n.pup.team, id = n.pup.id, dir = tm === TD.me.team ? -1 : 1, gz = BAL_CZ + dir * 20.7, lz = BAL_CZ + dir * 19.9, oz = BAL_CZ - dir * 20, B = BAL, L = botLv(), side = b.k % 2 ? 1 : -1;
+  const inF = (x, z, run) => ({ x: clamp(x, -BAL_HW + .9, BAL_HW - .9), z: clamp(z, BAL_Z0 + .9, BAL_Z1 - .9), run: !!run });
+  let bx = B.x, bz = B.z, car = null; if (B.s === 1) { car = F.find(f => f.id === B.by) || null; if (car) { bx = car.x; bz = car.z; } }
+  if (B.s === 1 && B.by === id) { // ich habe den Ball
+    b.carryT += th; const dg = Math.hypot(n.x, gz - n.z);
+    if (b.carryT > L.wait && dg < L.shot) { // Torschuss: nur wenn die Bahn frei ist. Stärkere Bots zielen in die Ecke, in der kein Verteidiger steht
+      const free = x => hSee(0, n.x - .32, n.z, x - .32, lz) && hSee(0, n.x + .32, n.z, x + .32, lz), keep = x => { let m = 9; for (const f of foes) { if ((f.z - n.z) * dir < .5) continue; const t = clamp((f.z - n.z) / (gz - n.z), 0, 1); m = Math.min(m, Math.abs(f.x - (n.x + (x - n.x) * t))); } return m; }; // wie nah steht ein Gegner an der Schussbahn
+      let C = [clamp(n.x, BAL_GX[0] + .7, BAL_GX[1] - .7), 0, BAL_GX[0] + .8, BAL_GX[1] - .8].filter(free); if (TD.bl > 0) C.sort((p, q) => keep(q) - keep(p)); const gx = C[0];
+      if (gx !== undefined && (TD.bl === 0 || keep(gx) > 1.15 || dg < 6)) { b.kick = { a: Math.atan2(gx - n.x, gz - n.z) + rand(-1, 1) * L.err, sp: BAL_KICK }; return null; } }
+    if (b.carryT > L.wait && foes.some(f => Math.hypot(f.x - n.x, f.z - n.z) < 4.5) && Math.random() < L.pass) { // unter Druck: zu einem freien Mitspieler weiter vorn spielen
+      let best = null, bs = 1e9; for (const m of mates) { const d = Math.hypot(m.x - n.x, m.z - n.z); if ((m.z - n.z) * dir < 2.5 || d < 3 || d > 16 || !hSee(0, n.x - .3, n.z, m.x - .3, m.z) || !hSee(0, n.x + .3, n.z, m.x + .3, m.z)) continue; const sc = Math.abs(gz - m.z); if (sc < bs) { bs = sc; best = m; } }
+      if (best) { const d = Math.hypot(best.x - n.x, best.z - n.z); b.kick = { a: Math.atan2(best.x - n.x, best.z - n.z), sp: clamp(d * .85 + 5, 9, BAL_KICK) }; return null; } }
+    return inF(clamp(n.x * .5, -2, 2), BAL_CZ + dir * 16.5, true); // Richtung Tor laufen
+  }
+  b.carryT = 0; const myD = Math.hypot(n.x - bx, n.z - bz), closer = mates.filter(m => m.id !== B.by && Math.hypot(m.x - bx, m.z - bz) < myD - (m.n && m.n.pup.bot ? .3 : 2)).length; // Menschen zählen erst, wenn sie deutlich näher sind
+  if (B.s === 0 && closer === 0) return inF(bx + B.vx * .25, bz + B.vz * .25, true); // freier Ball, ich bin am nächsten: holen
+  if (car && car.team !== tm) { b.prio = car.id; if (closer <= (mates.length >= 2 ? 1 : 0)) return { x: car.x, z: car.z, run: myD > 6.5 }; } // Gegner hat den Ball: der oder die Nächsten gehen drauf
+  const back = !mates.some(m => m.n && m.n.pup.bot && (m.z - n.z) * dir < -.5); // steht kein Bot meines Teams weiter hinten als ich?
+  if (mates.length && back && (!car || car.team !== tm)) { const far = Math.abs(bz - oz); return inF(clamp(bx * .6, -1.7, 1.7), oz + dir * (far > 16 ? 6 : 2.4), far < 14); } // der Hinterste deckt das eigene Tor: je näher der Ball, desto dichter an der Linie
+  if (car && car.team === tm) return inF(side * 4.6, bz + dir * 7, false); // ein Mitspieler hat den Ball: vorn anbieten
+  return inF(side * 3.6, bz - dir * 3, false); // sonst nachrücken
+}
+
+/* ---------- Spezialattacken, die Bots treffen: Explosionen, Feuer, Minen, Schock, Kälte, Blendung ---------- */
+function botBoom(bm) { if (!TD.on || !TD.bots || bm.tm === undefined || !(bm.dmg > 0) || botHost() !== TD.me.id) return; for (const n of TD.pups) { if (!n.bt || n.bt.dead || n.pup.team === bm.tm) continue; if (Math.hypot(n.x - bm.x, n.z - bm.z) < bm.r + .2) botHit(n, bm.dmg * 5, ''); } }
+function botHazards(dt, x) {
+  for (const f of x.fires || []) { if (f.tm === undefined) continue; f.bacc = (f.bacc === undefined ? .25 : f.bacc) - dt; if (f.bacc > 0) continue; f.bacc = .7; for (const n of TD.pups) if (n.bt && !n.bt.dead && n.pup.team !== f.tm && Math.hypot(n.x - f.x, n.z - f.z) < 1.9) botHit(n, 3.5, ''); }
+  for (const m of x.mines || []) { if (m.tm === undefined || m.arm > 0 || m.t <= 0) continue; const n = TD.pups.find(n => n.bt && !n.bt.dead && n.pup.team !== m.tm && Math.hypot(n.x - m.x, n.z - m.z) < 1.4); if (!n) continue;
+    m.t = 0; x.booms.push({ x: m.x, z: m.z, t: 1.0, fx: m.x, fz: m.z, r: 2.2, dmg: 0, safe: true, i: x.boomI = ((x.boomI | 0) + 1) % 4 }); hs.spot(); botHit(n, 12, ''); netEmit('x:sp', { g: TD.g, k: 'minex', id: m.id, x: m.x, z: m.z, b: n.pup.id }); }
+}
+function botFx(d, from) {
+  if (!TD.bots || botHost() !== TD.me.id) return; const k = d.k, px = +d.x || 0, pz = +d.z || 0;
+  if (k === 'taser' || k === 'frost') { const n = TD.pups.find(n => n.bt && n.pup.id === d.to); if (n && !n.bt.dead && n.pup.team !== from.team && !(n.grdT > 0)) { if (k === 'taser') { n.bt.stun = 1.6; n.zapT = 1.6; } else { n.bt.slow = 4; n.frT = 4; } } }
+  else if (k === 'flash') { for (const n of TD.pups) if (n.bt && !n.bt.dead && n.pup.team !== from.team && Math.hypot(n.x - px, n.z - pz) < 9) n.bt.blind = 2.2; }
+}
+
+/* ---------- Lohn gegen Bots: weniger als gegen Menschen, je nach Stärke ---------- */
+const botPay = n => Math.round(n * [.7, 1, 1.4][clamp(TD.bl | 0, 0, 2)] / 5) * 5;
+function botSpec() { const k = dayKey(), n = save.spday && save.spday[0] === k ? save.spday[1] | 0 : 0; if (n >= 3) return ''; const s = specGain(1); if (s) save.spday = [k, n + 1]; return s; } // höchstens drei Ladungen am Tag aus Spielen gegen den Computer
+
+/* ---------- Menü: Teams wählen, Größe, Bots. Gilt für Duell, Capture the Flag und Ballerball ---------- */
+const botUi = () => { const u = save.botui && typeof save.botui === 'object' ? save.botui : (save.botui = {}); if (u.on === undefined) u.on = 1; u.lv = clamp(u.lv === undefined ? 1 : u.lv | 0, 0, 2); if (!u.n || typeof u.n !== 'object') u.n = {}; return u; };
+function matchPanel(P, mode) {
+  const max = mode === 'team' ? 2 : 3, real = tdReal().slice(0, mode === 'team' ? 3 : 5), K = CTF.pick || (CTF.pick = new Map()), U = botUi(), kind = mode === 'team' ? 'duel' : mode, size = clamp(U.n[mode] || (mode === 'team' ? 1 : 2), 1, max), label = mode === 'team' ? 'Duell' : mode === 'ball' ? 'Ballerball' : 'Capture the Flag';
+  const chips = (title, items, cur, set) => { const row = el('div', 'spchips mchips'); row.append(el('small', '', title)); items.forEach(([v, t]) => { const c = el('button', 'cbtn mini' + (v === cur ? ' on' : ''), t); c.onclick = () => { sfx.click(); set(v); persist(); cribPanel(kind); }; row.append(c); }); P.append(row); };
+  P.append(el('h3', 'wr-h', 'Teams'));
+  const L = el('div', 'rq-list'), go = el('button', 'cbtn wide start', ''), info = el('p', 'cp-note', ''), TXT = { 0: '🟢 dein Team', 1: '🔴 Gegner', '-1': 'nicht dabei' }, CLS = { 0: 'yes', 1: 'foe', '-1': 'busy' };
+  const upd = () => { let a = 1, b = 0; for (const q of real) { const t = K.get(q.id); if (t === 0) a++; else if (t === 1) b++; }
+    let bad = NO3D ? 'KEIN 3D HIER' : '', txt = '';
+    if (U.on) { const S = Math.max(size, Math.min(max, Math.max(a, b))), ba = Math.max(0, S - Math.min(a, max)), bb = Math.max(0, S - Math.min(b, max)); if (a + b - 1 > max * 2 - 1) bad = bad || 'ZU VIELE SPIELER'; txt = (a + b > 1 ? 'EINLADEN' : 'GEGEN BOTS STARTEN') + ' · ' + S + ' GEGEN ' + S; info.textContent = ba + bb ? 'Bots füllen auf: ' + (ba ? ba + ' in deinem Team' : '') + (ba && bb ? ', ' : '') + (bb ? bb + ' bei den Gegnern' : '') + '. Stärke ' + BOT_LV[U.lv].name + '.' : 'Alle Plätze sind mit echten Spielern besetzt.'; }
+    else { bad = bad || (!b ? 'EIN GEGNER FEHLT' : a > max || b > max ? 'HÖCHSTENS ' + max + ' PRO TEAM' : ''); txt = 'EINLADEN · ' + a + ' GEGEN ' + b; info.textContent = !real.length ? 'Gerade ist kein echter Freund in deiner Crib. Schalt die Bots ein oder lad jemanden ein.' : 'Ohne Bots. Sagt jemand ab, werden die Teams ausgeglichen.'; }
+    go.textContent = bad || txt; go.disabled = !!bad; };
+  { const r = el('div', 'rq-row yes'); r.append(el('b', '', netName(save.nick) || 'Du'), el('small', '', '🟢 dein Team')); L.append(r); }
+  real.forEach((q, i) => { if (!K.has(q.id)) K.set(q.id, i % 2 ? 0 : 1); const r = el('button', 'rq-row pick ' + CLS[K.get(q.id)]), lab = el('small', '', TXT[K.get(q.id)]); r.append(el('b', '', q.name), lab);
+    r.onclick = () => { sfx.click(); const t = K.get(q.id), nx = t === 1 ? 0 : t === 0 ? -1 : 1; K.set(q.id, nx); r.className = 'rq-row pick ' + CLS[nx]; lab.textContent = TXT[nx]; upd(); }; L.append(r); });
+  P.append(L); if (real.length) P.append(el('p', 'cp-note', 'Tipp einen Namen an, um ihn ins andere Team zu setzen oder auszulassen.'));
+  chips('Bots', [[-1, 'Aus'], [0, 'Locker'], [1, 'Normal'], [2, 'Hart']], U.on ? U.lv : -1, v => { if (v < 0) U.on = 0; else { U.on = 1; U.lv = v; } });
+  if (U.on) chips('Größe', Array.from({ length: max }, (_, i) => [i + 1, (i + 1) + ' gegen ' + (i + 1)]), size, v => { U.n[mode] = v; });
+  go.onclick = () => { audioInit(); menuTap(); const who = real.filter(q => K.get(q.id) !== -1), teams = {}, opt = { bots: !!U.on, lv: U.lv, size }; for (const q of who) teams[q.id] = K.get(q.id);
+    const start = A => mode === 'team' ? tdStart(A, teams, opt) : ctfStart(A, teams, mode === 'ball', opt); if (!who.length) start([]); else rqAsk({ game: mode === 'team' ? 'team' : mode, label, who, start }); };
+  P.append(info, go); upd();
+}
+/* =====================================================================================================
+   SOLO (solo.js): was man allein spielen kann.
+     Liga      Ranglisten-Spiele gegen Bots. Siege bringen Punkte, höhere Ränge härtere Gegner und Prämien.
+     Rivalen   Die Kanalratten: fünf Herausforderungen, die mit dem Ansehen freigeschaltet werden. Am Ende wartet der Rattenkönig.
+     Aufträge  Ab und zu klopft jemand mit einem Coup unter einer Sonderregel. Wer sie einhält, bekommt einen Bonus.
+   Alles läuft über dieselben Spielmodi wie online (Duell, Capture the Flag, Ballerball), nur mit Bots.
+   ===================================================================================================== */
+const SOLO = { jobRun: null, jobNext: null, t: 0, hud: '' };
+
+/* ---------- Liga ---------- */
+const LIGA = [['Straße', 0, '🧢'], ['Hinterhof', 100, '🥉'], ['Block', 250, '🥈'], ['Viertel', 450, '🥇'], ['Stadt', 700, '💎'], ['Unterwelt', 1000, '🔥'], ['Boss', 1400, '👑']];
+const LIGA_PAY = [0, 150, 300, 500, 800, 1200, 2000];
+const ligaS = () => { const l = save.liga && typeof save.liga === 'object' ? save.liga : (save.liga = {}); l.p = clamp(l.p | 0, 0, 99999); l.w = clamp(l.w | 0, 0, 99999); l.l = clamp(l.l | 0, 0, 99999); l.top = clamp(l.top | 0, 0, LIGA.length - 1); return l; };
+const ligaRank = p => { let r = 0; for (let i = 0; i < LIGA.length; i++) if (p >= LIGA[i][1]) r = i; return r; };
+const ligaLv = r => r < 2 ? 0 : r < 4 ? 1 : 2;
+const ligaSize = (r, mode) => mode === 'team' ? 2 : r >= 3 ? 3 : 2;
+function ligaStart(mode) {
+  const r = ligaRank(ligaS().p), opt = { bots: true, lv: ligaLv(r), size: ligaSize(r, mode), x: { lg: 1, eh: r >= 5 ? (r - 4) * 6 : 0 } };
+  if (mode === 'team') tdStart([], null, opt); else ctfStart([], null, mode === 'ball', opt);
+}
+function ligaEnd(res, R) {
+  const L = ligaS(), r0 = ligaRank(L.p), clean = res === 1 && (TD.ctf ? CTF.sc[1 - TD.me.team] === 0 : !TD.dead), d = res === 1 ? 30 + (clean ? 10 : 0) : res === 2 ? 8 : -15;
+  const before = L.p; L.p = Math.max(LIGA[r0][1], before + d); if (res === 1) L.w++; else if (res === 0) L.l++; // der erreichte Rang geht nicht mehr verloren
+  const r1 = ligaRank(L.p), got = L.p - before; R.more = (got > 0 ? '+' + got : got < 0 ? String(got) : '±0') + ' Liga-Punkte' + (clean ? ' (ohne Gegentreffer)' : '');
+  if (r1 > L.top) { let coins = 0; for (let i = L.top + 1; i <= r1; i++) coins += LIGA_PAY[i]; L.top = r1; save.coins += coins; save.rep = (save.rep | 0) + 6; const sp = specGain(2), cup = r1 === LIGA.length - 1 && prizeGive('ligacup');
+    R.after = [LIGA[r1][2] + ' AUFSTIEG: ' + LIGA[r1][0].toUpperCase(), '+' + coins + ' Geld · +6 Ansehen' + (sp ? ' · ' + sp : '') + (cup ? ' · 🏆 Meisterschale liegt im Möbellager' : '') + (ligaLv(r1) > ligaLv(r0) ? ' · Die Bots werden stärker' : '')]; }
+}
+function ligaPanel(P) {
+  const L = ligaS(), r = ligaRank(L.p), nx = LIGA[r + 1], lo = LIGA[r][1];
+  P.append(el('p', 'cp-note first', 'Ranglisten-Spiele gegen Bots, immer mit einem Bot an deiner Seite. Siege bringen Liga-Punkte, mit jedem Rang gibt es eine Prämie und härtere Gegner.'));
+  const box = el('div', 'lg-box'); box.append(el('i', '', LIGA[r][2]), el('b', '', LIGA[r][0].toUpperCase()), el('small', '', nx ? L.p + ' von ' + nx[1] + ' Punkten · nächster Rang: ' + nx[0] : L.p + ' Punkte · höchster Rang erreicht'));
+  const bar = el('div', 'lg-bar'), fill = el('i'); fill.style.width = (nx ? clamp((L.p - lo) / (nx[1] - lo), 0, 1) * 100 : 100) + '%'; bar.append(fill); box.append(bar, el('small', '', L.w + ' Siege · ' + L.l + ' Niederlagen · Bots: ' + BOT_LV[ligaLv(r)].name + (r >= 5 ? ' mit mehr Leben' : ''))); P.append(box);
+  const row = el('div', 'lg-ranks'); LIGA.forEach((q, i) => { const e = el('span', i === r ? 'on' : i < r ? 'done' : '', q[2] + ' ' + q[0]); row.append(e); }); P.append(row);
+  P.append(el('h3', 'wr-h', 'Liga-Spiel starten'));
+  for (const [m, ic, t] of [['team', '⚔️', 'DUELL'], ['ctf', '🚩', 'CAPTURE THE FLAG'], ['ball', '⚽', 'BALLERBALL']]) { const s = ligaSize(r, m), b = el('button', 'cbtn wide start', ic + ' ' + t + ' · ' + s + ' GEGEN ' + s); b.style.marginTop = '8px'; b.disabled = NO3D; b.onclick = () => { audioInit(); menuTap(); ligaStart(m); }; P.append(b); }
+  P.append(el('p', 'cp-note', NO3D ? 'In dieser Ansicht gibt es kein 3D. Über deinen Spiel-Link geht es.' : 'Sieg +30 Punkte, ohne Gegentreffer +40. Unentschieden +8, Niederlage −15. Ein erreichter Rang bleibt dir. Geld gibt es wie in jedem Spiel gegen Bots.'));
+  soloBack(P);
+}
+
+/* ---------- Rivalen: die Kanalratten ---------- */
+const RIVALS = [
+  { who: 'Flitzer', line: '„Du bist also der Neue im Viertel. Mal sehen, ob du mehr kannst als wegrennen.“', mode: 'team', size: 1, lv: 0, rep: 0, pay: 200, sp: 1, foes: [{ name: 'Flitzer', ch: 'hippie' }] },
+  { who: 'Zack und Zora', line: '„Wir machen alles zu zweit. Bring einen Partner mit, du wirst ihn brauchen.“', mode: 'team', size: 2, lv: 1, rep: 15, pay: 350, sp: 2, foes: [{ name: 'Zack', ch: 'kenji' }, { name: 'Zora', ch: 'nyx' }] },
+  { who: 'Die Hofwache', line: '„Unser Hof, unsere Flagge. Hol sie dir doch.“', mode: 'ctf', size: 2, lv: 1, rep: 40, pay: 500, sp: 2, foes: [{ name: 'Brecher', ch: 'monke' }, { name: 'Flitzer', ch: 'hippie' }] },
+  { who: 'Die ganze Crew', line: '„Käfig, drei gegen drei. Wer verliert, räumt das Viertel.“', mode: 'ball', size: 3, lv: 1, rep: 80, pay: 700, sp: 3, foes: [{ name: 'Zack', ch: 'kenji' }, { name: 'Zora', ch: 'nyx' }, { name: 'Brecher', ch: 'monke' }] },
+  { who: 'Der Rattenkönig', line: '„Du hast meine Leute blamiert. Jetzt regeln wir das allein.“', mode: 'team', size: 1, lv: 2, rep: 150, eh: 22, pay: 1500, sp: 4, prize: 'ratcup', foes: [{ name: 'Rattenkönig', ch: 'baron' }] },
+];
+const RIVAL_MODE = { team: 'Duell', ctf: 'Capture the Flag', ball: 'Ballerball' };
+const rivalS = () => { const r = save.rival && typeof save.rival === 'object' ? save.rival : (save.rival = {}); r.n = clamp(r.n | 0, 0, RIVALS.length); r.seen = clamp(r.seen === undefined ? -1 : r.seen | 0, -1, RIVALS.length); r.day = typeof r.day === 'string' ? r.day : ''; r.re = clamp(r.re | 0, 0, 99999); return r; };
+const rivalOpen = () => { const r = rivalS(), S = RIVALS[r.n]; return !!S && (save.rep | 0) >= S.rep; }; // wartet gerade eine Herausforderung?
+function rivalStart(rev) {
+  const r = rivalS(), i = rev ? rev - 1 : r.n, S = RIVALS[i]; if (!S) return;
+  const opt = { bots: true, lv: rev ? 2 : S.lv, size: S.size, foes: S.foes, x: { rv: i + 1, rr: rev ? 1 : 0, eh: (S.eh | 0) + (rev ? 8 : 0) } };
+  if (S.mode === 'team') tdStart([], null, opt); else ctfStart([], null, S.mode === 'ball', opt);
+}
+function rivalEnd(res, R) {
+  const r = rivalS(), i = (TD.cfg.rv | 0) - 1, S = RIVALS[i]; if (!S) return;
+  if (res !== 1) { R.more = res === 2 ? 'Unentschieden reicht nicht. Die Ratten warten auf die Revanche' : 'Die Kanalratten lachen. Versuch es noch einmal'; return; }
+  if (TD.cfg.rr) { if (r.day !== dayKey()) { r.day = dayKey(); r.re++; save.coins += 250; const sp = specGain(1); R.after = ['REVANCHE GEWONNEN', '+250 Geld' + (sp ? ' · ' + sp : '') + ' · morgen gibt es wieder eine Prämie']; } else R.more = 'Revanche gewonnen. Die Prämie gab es heute schon'; return; }
+  if (i !== r.n) return; r.n = i + 1; save.coins += S.pay; save.rep = (save.rep | 0) + 10; const sp = specGain(S.sp), cup = S.prize && prizeGive(S.prize), nx = RIVALS[r.n];
+  R.after = [(r.n >= RIVALS.length ? '👑 DIE KANALRATTEN SIND GESCHLAGEN' : '🐀 ' + S.who.toUpperCase() + ' BESIEGT'), '+' + S.pay + ' Geld · +10 Ansehen' + (sp ? ' · ' + sp : '') + (cup ? ' · 🏆 Der Pokal liegt im Möbellager' : '') + (nx ? ' · Als Nächstes: ' + nx.who + (save.rep >= nx.rep ? '' : ' (ab ' + nx.rep + ' Ansehen)') : ' · Ab jetzt gibt es täglich eine Revanche')];
+}
+function rivalPanel(P) {
+  const r = rivalS(), rep = save.rep | 0;
+  P.append(el('p', 'cp-note first', 'Die Kanalratten halten sich für die Chefs im Viertel. Je mehr Ansehen du hast, desto ernster nehmen sie dich. Schlag sie der Reihe nach, am Ende wartet der Rattenkönig.'));
+  RIVALS.forEach((S, i) => { const done = i < r.n, cur = i === r.n, open = cur && rep >= S.rep, row = el('div', 'rv-row' + (done ? ' done' : open ? ' on' : ' lock'));
+    row.append(el('i', '', done ? '✅' : open ? '🐀' : '🔒'), el('b', '', S.who), el('small', '', RIVAL_MODE[S.mode] + ' · ' + S.size + ' gegen ' + S.size + ' · ' + BOT_LV[S.lv].name + (S.eh ? ' · mehr Leben' : '')));
+    if (open) row.append(el('p', '', S.line)); row.append(el('small', 'rv-pay', done ? 'Besiegt' : 'Prämie: ' + S.pay + ' Geld, ' + S.sp + (S.sp > 1 ? ' Ladungen' : ' Ladung') + (S.prize ? ' und der Pokal des Rattenkönigs für deine Crib' : '') + (cur && !open ? ' · ab ' + S.rep + ' Ansehen (du hast ' + rep + ')' : '')));
+    if (open) { const b = el('button', 'cbtn wide start', 'HERAUSFORDERUNG ANNEHMEN'); b.disabled = NO3D; b.onclick = () => { audioInit(); menuTap(); rivalStart(0); }; row.append(b); }
+    P.append(row); });
+  if (r.n >= RIVALS.length) { P.append(el('h3', 'wr-h', 'Revanche')); P.append(el('p', 'cp-note', 'Die Ratten wollen es noch einmal wissen, diesmal auf Hart und mit mehr Leben. Der erste Sieg am Tag bringt 250 Geld und eine Ladung.' + (r.day === dayKey() ? ' Heute schon abgeholt.' : '')));
+    RIVALS.forEach((S, i) => { const b = el('button', 'cbtn wide ghost2', S.who.toUpperCase() + ' · ' + RIVAL_MODE[S.mode].toUpperCase()); b.style.marginTop = '6px'; b.disabled = NO3D; b.onclick = () => { audioInit(); menuTap(); rivalStart(i + 1); }; P.append(b); }); }
+  if (NO3D) P.append(el('p', 'cp-note', 'In dieser Ansicht gibt es kein 3D. Über deinen Spiel-Link geht es.'));
+  soloBack(P);
+}
+// Preis fürs Möbellager. true, wenn er neu ist
+function prizeGive(id) { const f = save.crib.furn; if (!FURN[id] || id in f) return false; f[id] = -1; return true; }
+
+// ein Liga-Spiel abbrechen zählt als Niederlage, sonst könnte man jede drohende Niederlage wegklicken
+function soloQuit() { const c = TD.cfg; if (!c || !TD.vsBots || !c.lg) return ''; const L = ligaS(), r0 = ligaRank(L.p), before = L.p; L.p = Math.max(LIGA[r0][1], before - 15); L.l++; persist(); return 'Liga-Spiel abgebrochen: zählt als Niederlage (' + (L.p - before || '±0') + ' Punkte)'; }
+/* ---------- Ende einer Partie gegen Bots: Liga und Rivalen abrechnen ---------- */
+function soloEnd(res) { const R = TD.res, c = TD.cfg; if (!R || !c || !TD.vsBots) return; if (c.lg) ligaEnd(res, R); else if (c.rv) rivalEnd(res, R); }
+
+/* ---------- Aufträge: ein Coup mit Sonderregel ---------- */
+const JOB_WHO = [['Schrotti', 'vom Schrottplatz'], ['Tante Gül', 'aus dem Kiosk'], ['Der Hehler', 'mit dem grauen Kombi'], ['Mona', 'die Fahrerin'], ['Opa Kalle', 'aus dem dritten Stock'], ['Der Schlosser', 'von gegenüber']];
+const JOB_COUPS = ['gas', 'bank', 'juwel', 'club', 'hafen', 'trans', 'museum', 'gala'];
+const JOB_TIME = { kurz: 120, mittel: 210, lang: 300 };
+const JOB_RULES = {
+  quiet: { name: 'Leise', text: () => 'höchstens Alarmstufe 1', k: 1, why: 'Zu viel Alarm', line: '„Kein Aufsehen. Die Nachbarn kennen mein Auto.“', fail: () => H.stage > 1 },
+  clean: { name: 'Unberührt', text: () => 'ohne einen einzigen Treffer', k: 1.2, why: 'Du wurdest getroffen', line: '„Komm ohne Kratzer zurück, sonst fragt man mich aus.“', fail: () => (H.hits | 0) > 0 },
+  noshot: { name: 'Kalte Waffe', text: () => 'ohne selbst zu schießen', k: 1.2, why: 'Du hast geschossen', line: '„Die Waffe bleibt kalt. Drohen ja, schießen nein.“', fail: () => (H.shots | 0) > 0 },
+  fast: { name: 'Blitzjob', text: j => 'in unter ' + jobClock(j.lim), k: 1.1, why: 'Die Zeit ist um', line: '„Mein Käufer wartet nicht. Mach schnell.“', fail: j => H.t > j.lim },
+  weak: { name: 'Angeschlagen', text: () => 'mit nur halb so vielen Leben', k: 1.3, why: '', line: '„Du siehst müde aus. Egal, es muss heute sein.“', fail: () => false },
+};
+const jobClock = s => { s = Math.max(0, Math.ceil(s)); return (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); };
+const jobS = () => { const j = save.job && typeof save.job === 'object' ? save.job : (save.job = {}); j.next = +j.next || 0; j.n = clamp(j.n | 0, 0, 99999); if (j.cur && !(COUPS[j.cur.c] && JOB_RULES[j.cur.r])) j.cur = null; return j; };
+function jobRoll() {
+  const pool = JOB_COUPS.filter(id => COUPS[id] && COUPS[id].info && coupOpenFor(id)); if (!pool.length) return null; const c = pick(pool), r = pick(Object.keys(JOB_RULES)), I = COUPS[c].info;
+  return { c, r, w: (Math.random() * JOB_WHO.length) | 0, pay: Math.round((140 + JOB_COUPS.indexOf(c) * 55) * JOB_RULES[r].k / 10) * 10, lim: JOB_TIME[I.time] || 210, exp: Date.now() + 25 * 60000 };
+}
+// in der eigenen Crib: schauen, ob ein neuer Auftrag fällig ist oder ein alter abgelaufen
+function soloTick(dt) {
+  if ((SOLO.t -= dt) > 0) return; SOLO.t = 4; if (!cribMine() || CRIB.panel || cribBusy() || APP.state !== 'CRIB') return; const j = jobS(), now = Date.now(), rv = rivalS();
+  if (j.cur && now > j.cur.exp) { j.cur = null; j.next = now + 3 * 60000; persist(); }
+  if (!j.cur && now >= j.next && (save.coups | 0) >= 1) { const o = jobRoll(); if (o) { j.cur = o; persist(); tone(180, .07, 'square', .12); setTimeout(() => tone(180, .07, 'square', .12), 170); setTimeout(() => tone(180, .09, 'square', .12), 340); toast('ES KLOPFT', JOB_WHO[o.w][0] + ' ' + JOB_WHO[o.w][1] + ' hat einen Auftrag. Coup-Tisch → Solo'); return; } }
+  if (rv.n < RIVALS.length && rv.seen < rv.n && rivalOpen() && (save.coups | 0) >= 1) { rv.seen = rv.n; persist(); hs.spot(); toast('🐀 DIE KANALRATTEN', RIVALS[rv.n].who + ' fordert dich heraus. Coup-Tisch → Solo'); }
+}
+function jobAccept() { const j = jobS(), o = j.cur; if (!o) return; if (!coupOpenFor(o.c)) { sfx.deny(); return; } SOLO.jobNext = Object.assign({ fail: false }, o); cribClose(); startCoup(o.c); }
+function jobDrop() { const j = jobS(); j.cur = null; j.next = Date.now() + 4 * 60000; persist(); }
+// beim Start eines Coups: gilt dafür ein Auftrag?
+function jobSetup() {
+  const j = SOLO.jobRun, e = $('jobHud'); SOLO.hud = ''; if (!j || DUEL || H.pick !== j.c) { SOLO.jobRun = null; if (e) e.hidden = true; return; }
+  H.shots = 0; if (j.r === 'weak') { H.hpMax = Math.max(1, Math.ceil(H.hpMax / 2)); H.hp = H.hpMax; H.hpDirty = true; }
+  e.hidden = false; jobHud(); setTimeout(() => { if (H.on && SOLO.jobRun === j) toast('📋 AUFTRAG: ' + JOB_RULES[j.r].name.toUpperCase(), 'Schaff den Coup ' + JOB_RULES[j.r].text(j) + ' · Bonus ' + j.pay + ' Geld'); }, TEST ? 0 : 1600);
+}
+function jobHud() { const j = SOLO.jobRun, e = $('jobHud'); if (!j || !e) return; const R = JOB_RULES[j.r], s = (j.fail ? '✗ ' : '📋 ') + R.name + (j.r === 'fast' && !j.fail ? ' · ' + jobClock(j.lim - H.t) : j.fail ? ' · geplatzt' : ' · +' + j.pay); if (s !== SOLO.hud) { SOLO.hud = s; e.textContent = s; e.classList.toggle('bad', !!j.fail); } }
+function jobTick() {
+  const j = SOLO.jobRun; if (!j || !H.on || H.over || H.done) return;
+  if (!j.fail && JOB_RULES[j.r].fail(j)) { j.fail = true; sfx.deny(); hSay('Auftrag geplatzt: ' + JOB_RULES[j.r].why + '. Die Beute gibt es trotzdem'); }
+  jobHud();
+}
+// Abrechnung nach einem gelungenen Coup. Gibt den Bonus und die Zeile für die Abrechnung zurück
+function jobPay(o) {
+  const j = SOLO.jobRun; SOLO.jobRun = null; { const e = $('jobHud'); if (e) e.hidden = true; } if (!j || DUEL) return null; const S = jobS(), R = JOB_RULES[j.r], ok = !j.fail && !R.fail(j) && !!o.secured;
+  if (S.cur && S.cur.c === j.c && S.cur.r === j.r) { S.cur = null; S.next = Date.now() + (ok ? 8 : 5) * 60000; }
+  if (!ok) return { bonus: 0, rep: 0, text: '📋 Auftrag „' + R.name + '“ nicht erfüllt' + (j.fail && R.why ? ': ' + R.why : '') };
+  S.n++; const sp = specGain(1); return { bonus: j.pay, rep: 4, text: '📋 Auftrag „' + R.name + '“ erfüllt: +' + j.pay + ' Geld · +4 Ansehen' + (sp ? ' · ' + sp : '') };
+}
+function jobPanel(P) {
+  const j = jobS(), o = j.cur, now = Date.now();
+  P.append(el('p', 'cp-note first', 'Ab und zu klopft jemand mit einem Auftrag: ein Coup unter einer Sonderregel. Hältst du sie ein, gibt es einen Bonus obendrauf. Platzt der Auftrag, bleibt dir die normale Beute.'));
+  if (!o || now > o.exp) { const m = Math.max(1, Math.ceil((Math.max(j.next, now) - now) / 60000)); P.append(el('div', 'rv-row lock', '')); P.lastChild.append(el('i', '', '🚪'), el('b', '', 'Gerade klopft niemand'), el('small', '', (save.coups | 0) < 1 ? 'Mach erst deinen ersten Coup. Danach spricht sich herum, dass man dich buchen kann.' : j.next > now ? 'Der nächste Auftrag kommt in etwa ' + m + (m > 1 ? ' Minuten.' : ' Minute.') : 'Bleib kurz in deiner Crib, gleich kommt jemand.')); }
+  else { const R = JOB_RULES[o.r], V = COUPS[o.c], W = JOB_WHO[o.w] || JOB_WHO[0], row = el('div', 'rv-row on');
+    row.append(el('i', '', '📋'), el('b', '', W[0] + ' ' + W[1]), el('small', '', 'Coup: ' + V.name), el('p', '', R.line), el('small', 'rv-pay', 'Regel „' + R.name + '“: Schaff den Coup ' + R.text(o) + '.'), el('small', 'rv-pay', 'Bonus: ' + o.pay + ' Geld, 4 Ansehen und eine Ladung · noch ' + Math.max(1, Math.ceil((o.exp - now) / 60000)) + ' Minuten zu haben'));
+    const go = el('button', 'cbtn wide start', 'ANNEHMEN UND LOS'); go.disabled = NO3D && !COUPS[o.c].no3d; go.onclick = () => { audioInit(); menuTap(); jobAccept(); }; const no = el('button', 'cbtn wide ghost2', 'ABLEHNEN'); no.style.marginTop = '6px'; no.onclick = () => { sfx.click(); jobDrop(); cribPanel('job'); }; row.append(go, no); P.append(row); }
+  P.append(el('p', 'cp-note', 'Erledigte Aufträge: ' + j.n + '. Ein Auftrag bleibt 25 Minuten offen und darf mehrmals versucht werden, bis er gelingt oder platzt.'));
+  soloBack(P);
+}
+
+/* ---------- Solo-Übersicht am Coup-Tisch ---------- */
+function soloBack(P) { const bk = el('button', 'cbtn mini', '◀ Solo'); bk.style.marginTop = '10px'; bk.onclick = () => { sfx.click(); cribPanel('solo'); }; P.append(bk); }
+const soloNew = () => { const j = jobS(); return (j.cur && Date.now() <= j.cur.exp ? 1 : 0) + (rivalOpen() ? 1 : 0); };
+function soloPanel(P) {
+  const L = ligaS(), r = ligaRank(L.p), rv = rivalS(), j = jobS(), job = j.cur && Date.now() <= j.cur.exp ? j.cur : null, S = RIVALS[rv.n];
+  P.append(el('p', 'cp-note first', 'Auch ohne Freunde ist was los: Spiel dich in der Liga nach oben, leg dich mit den Kanalratten an oder nimm Aufträge an. Duell, Capture the Flag und Ballerball gehen unter Games jederzeit auch gegen Bots.'));
+  for (const [k, ic, t, d] of [['liga', LIGA[r][2], 'LIGA · ' + LIGA[r][0].toUpperCase(), L.p + ' Punkte · ' + (LIGA[r + 1] ? 'noch ' + (LIGA[r + 1][1] - L.p) + ' bis ' + LIGA[r + 1][0] : 'höchster Rang') + ' · Ranglisten-Spiele gegen Bots'],
+    ['rival', '🐀', 'RIVALEN · DIE KANALRATTEN', !S ? 'Alle geschlagen. Täglich gibt es eine Revanche' : rivalOpen() ? '❗ ' + S.who + ' fordert dich heraus' : rv.n + ' von ' + RIVALS.length + ' besiegt · ' + S.who + ' meldet sich ab ' + S.rep + ' Ansehen'],
+    ['job', '📋', 'AUFTRÄGE', job ? '❗ ' + (JOB_WHO[job.w] || JOB_WHO[0])[0] + ' wartet: ' + COUPS[job.c].name + ', Regel „' + JOB_RULES[job.r].name + '“, Bonus ' + job.pay : 'Coups mit Sonderregel und Bonus. Gerade klopft niemand']]) {
+    const b = el('button', 'ptile'); b.append(el('i', '', ic), el('b', '', t), el('small', '', d)); b.onclick = () => { audioInit(); sfx.click(); cribPanel(k); }; P.append(b); }
+  const bk = el('button', 'cbtn mini', '◀ Coup-Tisch'); bk.style.marginTop = '10px'; bk.onclick = () => { sfx.click(); cribPanel('plan'); }; P.append(bk);
+}
 /* =====================================================================================================
    WOHNUNGEN (rooms.js): Jede Crib-Stufe ist eine eigene Wohnung mit eigenem Grundriss.
    · STN: die festen Stationen (Schrank, Fernseher, Sofa, Kartentisch …) mit ihrem Platz in der Bruchbude.
@@ -10613,7 +11043,7 @@ function cribTick(dt) {
   const p = CRIB.p, d = CRIB.dog, K = CRIB.keys, j = H.joy; CRIB.t += dt; if (CRIB.sayT > 0) CRIB.sayT -= dt;
   { const lv = cribOf().lvl; if (lv !== CRIB.lv) cribRoomSet(lv); } /* zu Besuch gilt die Wohnung des Gastgebers */
   if ((NET.markT = (NET.markT || 0) - dt) <= 0) { NET.markT = 15; roomMark(NET.room); }
-  tblTick(dt); qzTick(dt); c4Tick(dt); lgTick(dt); wbTick(dt); twTick(dt); emoTick(dt); rqTick(dt); invTick(dt); netTick(dt, cribMine());
+  tblTick(dt); qzTick(dt); c4Tick(dt); lgTick(dt); wbTick(dt); soloTick(dt); twTick(dt); emoTick(dt); rqTick(dt); invTick(dt); netTick(dt, cribMine());
   let ix = j.x + (K.right ? 1 : 0) - (K.left ? 1 : 0), iz = j.y + (K.down ? 1 : 0) - (K.up ? 1 : 0), m = Math.hypot(ix, iz); if (m > 1) { ix /= m; iz /= m; m = 1; } if (m < .12 || CRIB.panel) ix = iz = m = 0;
   if (m > 0 && p.sit) { p.sit = false; p.z = 4.3 + stO('sofa')[1]; }
   const k = 1 - Math.exp(-dt * (m > 0 ? 12 : 16)); p.vx += (ix * 3.7 - p.vx) * k; p.vz += (iz * 3.7 - p.vz) * k;
@@ -10730,7 +11160,7 @@ function cribDraw(dt, c) {
   hubVignette(c, .5);
 }
 // Schrank, Bunker, Kartentisch und Coup-Tisch öffnen ein Blatt über der Bude. Solange es offen ist, steht die Figur still.
-const PANEL_NAME = { ward: 'KLEIDERSCHRANK', table: 'KARTENTISCH', bunker: 'BUNKER', coup: 'COUPS', plan: 'COUP-TISCH', games: 'GAMES', trade: 'TAUSCHEN', invite: 'FREUNDE EINLADEN', c4: 'VIER GEWINNT', luegner: 'IMPOSTER', wer: 'WER BIN ICH?', emo: 'EMOTES', players: 'FREUNDE', team: 'DUELL', ctf: 'CAPTURE THE FLAG', ball: 'BALLERBALL', rqpick: 'WEN EINLADEN?', turm: 'BLOCKKRIEG', muehle: 'MÜHLE', piano: 'PIANO DUO', quiz: 'QUIZ-BATTLE', build: 'CRIB-AUSBAU', kniffel: 'KNIFFEL', imp: 'UMONG AS', duel: 'DUELL' };
+const PANEL_NAME = { ward: 'KLEIDERSCHRANK', table: 'KARTENTISCH', bunker: 'BUNKER', coup: 'COUPS', plan: 'COUP-TISCH', games: 'GAMES', trade: 'TAUSCHEN', invite: 'FREUNDE EINLADEN', c4: 'VIER GEWINNT', luegner: 'IMPOSTER', wer: 'WER BIN ICH?', emo: 'EMOTES', players: 'FREUNDE', team: 'DUELL', ctf: 'CAPTURE THE FLAG', ball: 'BALLERBALL', rqpick: 'WEN EINLADEN?', turm: 'BLOCKKRIEG', muehle: 'MÜHLE', piano: 'PIANO DUO', quiz: 'QUIZ-BATTLE', build: 'CRIB-AUSBAU', kniffel: 'KNIFFEL', imp: 'UMONG AS', duel: 'DUELL', solo: 'SOLO', liga: 'LIGA', rival: 'RIVALEN', job: 'AUFTRÄGE' };
 /* =====================================================================================================
    CRIB-AUSBAU: Stufen, Möbel, Haustier
    Kreislauf: Coups bringen Geld → Möbel bringen Wohnwert → genug Wohnwert plus Geld hebt die Crib eine Stufe →
@@ -10767,6 +11197,8 @@ const FURN = {
   bar: { name: 'Bar-Theke', price: 1600, lv: 3, val: 5, w: 1.3, d: .8, tag: 'Tresen, Flaschen, zwei Hocker. Geschäfte bespricht man im Sitzen.', draw(c, x, y, S, lw) { cbox(c, x - S * .6, y - S * 1.46, S * 1.2, S * .5, '#3b2a1e', S * .04, lw); for (let i = 0; i < 6; i++) cbox(c, x - S * .5 + i * S * .18, y - S * (1.36 - (i % 2) * .04), S * .09, S * .28, ['#3f9a5a', '#e2b12a', '#d8432e', '#6fd6c8', '#b9a3ff', '#f4f1e6'][i], S * .03, lw * .6); cbox(c, x - S * .64, y - S * .82, S * 1.28, S * .82, '#7a4a2a', S * .05, lw); cbox(c, x - S * .68, y - S * .9, S * 1.36, S * .12, '#d8c3a0', S * .04, lw); for (const sx of [-.3, .3]) { cbox(c, x + sx * S - S * .03, y - S * .44, S * .06, S * .5, '#565b6b', S * .02, lw * .7); cbox(c, x + sx * S - S * .15, y - S * .52, S * .3, S * .1, '#d8432e', S * .04, lw * .8); } } },
   dj: { name: 'DJ-Pult', price: 1900, lv: 3, val: 5, w: 1.3, d: .7, tag: 'Zwei Plattenteller und Lichter im Takt. Die Nachbarn sagen nichts mehr.', draw(c, x, y, S, lw, t) { cbox(c, x - S * .62, y - S * .76, S * 1.24, S * .76, '#1b1c24', S * .05, lw); for (let i = 0; i < 9; i++) { const h = .12 + Math.abs(Math.sin(t * 5 + i * 1.3)) * .42; c.fillStyle = ['#ff3b5e', '#ffd21f', '#3dffb0', '#5ec8e8', '#b9a3ff'][i % 5]; c.fillRect(x - S * .52 + i * S * .118, y - S * (.1 + h), S * .08, S * h); } cbox(c, x - S * .68, y - S * .92, S * 1.36, S * .2, '#33353d', S * .04, lw); for (const sx of [-.38, .38]) { c.beginPath(); c.ellipse(x + sx * S, y - S * .84, S * .2, S * .07, 0, 0, 7); ink(c, '#101116', lw * .7); const a = t * 3.2 * (sx > 0 ? 1 : -1); c.strokeStyle = '#f4f1e6'; c.lineWidth = lw * .5; c.beginPath(); c.moveTo(x + sx * S, y - S * .84); c.lineTo(x + sx * S + Math.cos(a) * S * .16, y - S * .84 + Math.sin(a) * S * .055); c.stroke(); } cbox(c, x - S * .12, y - S * .9, S * .24, S * .12, '#565b6b', S * .02, lw * .6); cbox(c, x - S * .16, y - S * 1.22, S * .32, S * .24, '#23252d', S * .03, lw * .7); c.fillStyle = 'hsl(' + ((t * 60) % 360) + ' 80% 60%)'; c.fillRect(x - S * .12, y - S * 1.18, S * .24, S * .16); } },
   safe: { name: 'Protz-Tresor', price: 2200, lv: 3, val: 6, w: .9, d: .8, tag: 'Steht offen, damit jeder sieht, was drin liegt.', draw(c, x, y, S, lw) { cbox(c, x - S * .42, y - S * .98, S * .84, S * .98, '#565b6b', S * .06, lw); cbox(c, x - S * .34, y - S * .9, S * .68, S * .82, '#23252d', S * .04, lw * .8); for (let r = 0; r < 3; r++) for (let i = 0; i < 3; i++) cbox(c, x - S * .28 + i * S * .19, y - S * (.24 + r * .2), S * .17, S * .1, r === 2 ? '#e2b12a' : '#6fc48a', S * .02, lw * .5); c.beginPath(); c.moveTo(x + S * .42, y - S * .98); c.lineTo(x + S * .72, y - S * .84); c.lineTo(x + S * .72, y + S * .1); c.lineTo(x + S * .42, y); c.closePath(); ink(c, '#737889', lw); c.beginPath(); c.arc(x + S * .58, y - S * .44, S * .09, 0, 7); ink(c, '#e2b12a', lw * .7); } },
+  ratcup: { name: 'Pokal des Rattenkönigs', price: 0, lv: 1, val: 5, w: .7, d: .6, prize: 'Nur zu gewinnen: Rattenkönig besiegen (Solo → Rivalen)', tag: 'Abgenommen, nicht geschenkt. Der Sockel riecht noch nach Kanal.', draw(c, x, y, S, lw, t) { cbox(c, x - S * .28, y - S * .46, S * .56, S * .46, '#3b2a1e', S * .04, lw); cbox(c, x - S * .2, y - S * .34, S * .4, S * .14, '#c9a227', S * .02, lw); for (const s of [-1, 1]) { c.beginPath(); c.arc(x + s * S * .3, y - S * 1.04, S * .11, 0, 7); c.lineWidth = lw * 1.6; c.strokeStyle = INK; c.stroke(); c.lineWidth = lw * .7; c.strokeStyle = '#f2c230'; c.stroke(); } cbox(c, x - S * .07, y - S * .72, S * .14, S * .28, '#c9a227', S * .02, lw); c.beginPath(); c.moveTo(x - S * .27, y - S * 1.28); c.quadraticCurveTo(x - S * .25, y - S * .7, x, y - S * .7); c.quadraticCurveTo(x + S * .25, y - S * .7, x + S * .27, y - S * 1.28); c.closePath(); ink(c, '#f2c230', lw); c.beginPath(); c.ellipse(x, y - S * 1.28, S * .27, S * .06, 0, 0, 7); ink(c, '#ffe27a', lw); c.fillStyle = 'rgba(255,255,255,' + (.35 + Math.sin(t * 2.2) * .2).toFixed(2) + ')'; c.beginPath(); c.ellipse(x - S * .12, y - S * 1.02, S * .035, S * .13, .2, 0, 7); c.fill(); c.fillStyle = INK; c.font = '700 ' + Math.round(S * .2) + 'px sans-serif'; c.textAlign = 'center'; c.fillText('🐀', x, y - S * .92); } },
+  ligacup: { name: 'Meisterschale der Liga', price: 0, lv: 1, val: 6, w: .8, d: .6, prize: 'Nur zu gewinnen: in der Liga den Rang Boss erreichen (Solo → Liga)', tag: 'Rang Boss. Wer das Ding sieht, grüßt zuerst.', draw(c, x, y, S, lw, t) { cbox(c, x - S * .3, y - S * .42, S * .6, S * .42, '#23252d', S * .04, lw); cbox(c, x - S * .2, y - S * .32, S * .4, S * .13, '#d7dbe4', S * .02, lw); cbox(c, x - S * .05, y - S * .66, S * .1, S * .26, '#aab0bd', S * .02, lw); c.beginPath(); c.ellipse(x, y - S * 1.02, S * .4, S * .4, 0, 0, 7); ink(c, '#d7dbe4', lw); c.beginPath(); c.ellipse(x, y - S * 1.02, S * .27, S * .27, 0, 0, 7); ink(c, '#f4f6fa', lw * .8); c.fillStyle = INK; c.font = '700 ' + Math.round(S * .26) + 'px sans-serif'; c.textAlign = 'center'; c.fillText('👑', x, y - S * .93); c.fillStyle = 'rgba(255,255,255,' + (.4 + Math.sin(t * 2 + 1) * .25).toFixed(2) + ')'; c.beginPath(); c.ellipse(x - S * .2, y - S * 1.2, S * .05, S * .1, .7, 0, 7); c.fill(); } },
   neon: { name: 'Neonschild', price: 1200, lv: 3, val: 3, w: 1.4, d: .2, wall: true, tag: 'Hängt an der Wand und summt. Macht aus jedem Zimmer einen Club.', draw(c, x, y, S, lw, t) { const on = Math.sin(t * 13) > -.92; cbox(c, x - S * .66, y - S * .78, S * 1.32, S * .7, '#1b1424', S * .1, lw); c.save(); c.font = '400 ' + (S * .4) + 'px Bungee, Impact, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = lw; c.strokeStyle = '#2a1030'; c.strokeText('TRAP', x, y - S * .42); if (on) { c.shadowColor = '#3dffb0'; c.shadowBlur = S * .3; } c.fillStyle = on ? '#3dffb0' : '#1f6a52'; c.fillText('TRAP', x, y - S * .42); c.restore(); } },
   disc: { name: 'Goldene Platte', price: 1800, lv: 3, val: 4, w: .9, d: .2, wall: true, tag: 'Für eine Million verkaufte Ausreden.', draw(c, x, y, S, lw, t) { cbox(c, x - S * .4, y - S * .95, S * .8, S * .95, '#17121f', S * .05, lw); c.beginPath(); c.arc(x, y - S * .58, S * .28, 0, 7); ink(c, '#e2b12a', lw * .8); c.beginPath(); c.arc(x, y - S * .58, S * .09, 0, 7); ink(c, '#b0232e', lw * .6); c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = lw * .5; c.beginPath(); c.arc(x, y - S * .58, S * .2, -.9 + Math.sin(t) * .3, -.2 + Math.sin(t) * .3); c.stroke(); cbox(c, x - S * .24, y - S * .22, S * .48, S * .12, '#e2b12a', 2, lw * .6); } },
   throne: { name: 'Goldener Thron', price: 3800, lv: 4, val: 7, w: .9, d: .8, tag: 'Sitzt keiner drauf. Darum geht es auch nicht.', draw(c, x, y, S, lw, t) { c.beginPath(); c.moveTo(x - S * .36, y - S * 1.5); c.lineTo(x - S * .36, y - S * 1.74); c.lineTo(x - S * .2, y - S * 1.6); c.lineTo(x, y - S * 1.84); c.lineTo(x + S * .2, y - S * 1.6); c.lineTo(x + S * .36, y - S * 1.74); c.lineTo(x + S * .36, y - S * 1.5); c.closePath(); ink(c, '#e2b12a', lw); cbox(c, x - S * .38, y - S * 1.54, S * .76, S * 1.16, '#e2b12a', S * .1, lw); cbox(c, x - S * .27, y - S * 1.42, S * .54, S * .88, '#b0232e', S * .07, lw * .8); for (const [dx, dy] of [[-.13, -1.2], [.13, -1.2], [0, -1.0], [-.13, -.8], [.13, -.8]]) { c.fillStyle = '#7d1620'; c.beginPath(); c.arc(x + dx * S, y + dy * S, S * .025, 0, 7); c.fill(); } cbox(c, x - S * .46, y - S * .4, S * .92, S * .4, '#c9981f', S * .06, lw); cbox(c, x - S * .42, y - S * .58, S * .84, S * .24, '#b0232e', S * .08, lw); for (const sx of [-1, 1]) { cbox(c, x + sx * S * .44 - S * .08, y - S * .86, S * .16, S * .5, '#e2b12a', S * .06, lw); c.beginPath(); c.arc(x + sx * S * .44, y - S * .88, S * .09, 0, 7); ink(c, '#ffe27a', lw * .7); } c.fillStyle = '#5ec8e8'; c.beginPath(); c.arc(x, y - S * 1.7, S * .045, 0, 7); c.fill(); const tw = (t * 1.4) % 1; c.save(); c.globalAlpha = Math.sin(tw * Math.PI); c.fillStyle = '#fff'; c.font = (S * .22) + 'px sans-serif'; c.textAlign = 'center'; c.fillText('✦', x + S * (tw > .5 ? .3 : -.28), y - S * (tw > .5 ? 1.5 : .7)); c.restore(); } },
@@ -10817,7 +11249,8 @@ function buildBody(P) {
     for (const id in FURN) { const F = FURN[id], own = id in cr.furn, placed = own && !!furnAt(cr.furn[id]), locked = F.lv > lv, row = el('div', 'bfur' + (locked ? ' lock' : placed ? ' on' : ''));
       row.append(prev(96, 110, x => F.draw(x, 48, 100, 56 / Math.max(.9, F.w), 2.4, 1.3)), el('b', '', F.name), el('p', '', F.tag), el('small', '', 'Wohnwert +' + F.val + (F.wall ? ' · Wandschmuck' : '') + (placed ? (F.wall ? ' · hängt' : ' · steht') : own ? ' · eingelagert' : '')));
       const bt = el('div', 'gbtns');
-      if (locked) bt.append(el('span', '', 'ab Stufe ' + F.lv + ' · ' + CRIB_LV[F.lv].name));
+      if (F.prize && !own) bt.append(el('span', '', '🏆 ' + F.prize));
+      else if (locked) bt.append(el('span', '', 'ab Stufe ' + F.lv + ' · ' + CRIB_LV[F.lv].name));
       else if (!own) { const b = el('button', 'cbtn'); b.append(coinBit(F.price)); b.disabled = save.coins < F.price; b.onclick = () => { audioInit(); save.coins -= F.price; cr.furn[id] = -1; money(); sfx.buy(); if (!full) bPlace(id); else { bRedo(); bSay('Gekauft und eingelagert. Zum Aufstellen erst etwas anderes einlagern'); } }; bt.append(b); }
       else { const b = el('button', 'cbtn ghost2', placed ? (F.wall ? 'Umhängen' : 'Umstellen') : F.wall ? 'Aufhängen' : 'Aufstellen'); b.disabled = !placed && full; b.onclick = () => { sfx.click(); bPlace(id); }; bt.append(b); if (placed) { const r = el('button', 'cbtn ghost2', 'Einlagern'); r.onclick = () => { sfx.click(); cr.furn[id] = -1; money(); cribCol(); bRedo(); }; bt.append(r); } else if (full) bt.append(el('span', '', 'kein Platz frei')); }
       row.append(bt); P.append(row); }
@@ -10970,12 +11403,13 @@ function coupPay(o) {
   const base = o.loot | 0, hk = heatKey(o.from), ht = heatOf(hk), tip = !DUEL && heatTip() === hk, hm = HEAT_MULT[ht.n] * (tip ? 1.5 : 1), total = Math.round(base * cribBonus() * hm), quiet = o.stage === 0 && !DUEL, gain = Math.max(2, Math.round(total / 25)) + (quiet ? 3 : 0), r0 = rankOf(save.rep | 0);
   const ST = starPay(o, hk); let spGot = '', spFull = false; /* erspielte Spezialattacken: Coup eine Ladung, ohne Alarm zwei, je neuem Stern eine. Duell gegen den Computer höchstens drei am Tag */
   if (DUEL) { const k = dayKey(), n = save.spday && save.spday[0] === k ? save.spday[1] | 0 : 0; if (n < 3) { spGot = specGain(1); if (spGot) save.spday = [k, n + 1]; } else spFull = true; } else spGot = specGain((quiet ? 2 : 1) + (ST ? [1, 2, 4].filter(b => ST.fresh & b).length : 0));
-  save.coins += total; save.rep = (save.rep | 0) + gain; save.coups = (save.coups | 0) + 1; persist(); const r1 = rankOf(save.rep);
+  const JB = jobPay(o); save.coins += total + (JB ? JB.bonus : 0); save.rep = (save.rep | 0) + gain + (JB ? JB.rep : 0); save.coups = (save.coups | 0) + 1; persist(); const r1 = rankOf(save.rep);
   goCrib(); // die Abrechnung liegt über der Crib
   $('pTitle').textContent = DUEL ? 'DUELL GEWONNEN' : o.secured ? 'ABKASSIERT' : 'KNAPP RAUS'; $('pLine').textContent = DUEL ? duelName() + ' liegt am Boden. Das spricht sich rum.' : pick(quiet ? ['Keiner hat was gemerkt. So macht man das.', 'Leise rein, leise raus. Die Kasse stimmt.'] : ['Laut war es, aber das Geld ist da.', 'Die Nachbarn reden noch morgen davon.', 'Beute im Kofferraum, Puls bei 180.']);
   $('pLoot').textContent = '+' + base; { const cb = Math.round(base * cribBonus()) - base; $('pBonus').textContent = cb > 0 ? '+' + cb : '0'; $('pHeat').textContent = (tip ? 'Tipp · ' : '') + HEAT_NAME[ht.n] + ' · ' + Math.round(hm * 100) + ' %'; $('pLoot').textContent = '+' + base; } heatAdd(hk); persist(); $('pRep').textContent = '+' + gain + (quiet ? ' (leise)' : '');
   const pr = $('pRank'); pr.textContent = ''; pr.append(el('span', '', r1.i > r0.i ? '⭐ Neuer Rang: ' + r1.name : '⭐ ' + r1.name + (r1.next ? ' · noch ' + (r1.next[0] - save.rep) + ' bis ' + r1.next[1] : '')));
   { const am = o.am || 1, pa = $('pAlarm'); pa.textContent = DUEL ? '–' : (o.st0 === 3 ? 'Vollalarm' : 'Stufe ' + (o.st0 | 0)) + (am > 1 ? ' · +' + Math.round((am - 1) * 100) + ' %' : am < 1 ? ' · −' + Math.round((1 - am) * 100) + ' %' : ''); pa.style.color = am > 1 ? 'var(--mint)' : am < 1 ? 'var(--red)' : '';
+    if (JB) pr.append(el('span', JB.bonus ? 'pperk' : 'pnext', JB.text));
     if (spGot) pr.append(el('span', 'pperk', '💥 Erspielt: ' + spGot)); else if (spFull) pr.append(el('span', 'pnext', 'Spezialattacken gegen den Computer: für heute ausgeschöpft (3 am Tag)'));
     if (ST) { const row = el('div', 'pstars'); STAR_GOALS.forEach((g2, i) => { const e = el('span', (ST.bits >> i & 1 ? 'on' : '') + (ST.fresh >> i & 1 ? ' new' : '')); e.append(el('i', '', '★'), g2[0]); row.append(e); }); pr.append(row); for (const p of ST.perks) pr.append(el('span', 'pperk', '🎁 Neu freigeschaltet: ' + p[2] + ' · ' + p[3])); if (!ST.perks.length) { const n = starsAll(), nx = PERKS.find(p => p[0] > n); if (nx) pr.append(el('span', 'pnext', n + ' von ' + starMax() + ' Sternen · noch ' + (nx[0] - n) + ' bis ' + nx[2])); } } }
   show('pay', true); sfx.win(); if (r1.i > r0.i || ST && ST.perks.length) sfx.chest();
@@ -11036,19 +11470,21 @@ function cribPanel(kind) {
   else if (kind === 'rqpick') rqPickPanel(P);
   else if (kind === 'muehle') muPanel(P);
   else if (kind === 'trade') tradeBody(P);
-  else if (kind === 'plan' || kind === 'games') { const list = kind === 'plan' ? [['coup', '💰', 'COUPS', 'Allein losziehen: Geld und Ansehen für deine Crib'], ['games', '🎮', 'GAMES', 'Umong As, Imposter, Duell, Capture the Flag, Quiz-Battle und mehr'], ['shop', '🛒', 'SHOP', 'Waffen und Klamotten kaufen. Danach geht es zurück in die Crib, deine Gäste bleiben da']] : [['imp', '🎭', 'UMONG AS', 'Einer spielt falsch. Aufgaben, Sitzungen, Abstimmung. Online mit Freunden'], ['duel', '⚔️', 'DUELL', '1 gegen 1 bis 2 gegen 2 in der Arena. Gegen Freunde oder den Computer, mit Spezialattacke'], ['ctf', '🚩', 'CAPTURE THE FLAG', 'Flagge der Gegner klauen und in die eigene Basis tragen. 2 gegen 2 oder 3 gegen 3, online, mit Schießen und Spezialattacke'], ['ball', '⚽', 'BALLERBALL', 'Fußball mit Waffen: Ball ins Tor der Gegner, Treffer schlagen ihn los. Bis 3 gegen 3, online, zwei Tore gewinnen'], ['piano', '🎹', 'PIANO DUO', 'Zu zweit ein Stück spielen. Derselbe Ton von beiden kostet ein Leben'], ['quiz', '🧠', 'QUIZ-BATTLE', 'Zehn Fragen, alle tippen gleichzeitig. Tempo gibt Punkte, am Ende steht das Siegertreppchen'], ['c4', '🔴', 'VIER GEWINNT', 'Vier in eine Reihe, auf zwei Gewinnsätze. Gegen einen Freund oder den Computer'], ['luegner', '🤥', 'IMPOSTER', 'Alle kennen den geheimen Begriff, nur einer blufft sich mit einem Hinweis durch. Zehn Minuten, 3 bis 7 Spieler'], ['wer', '🤔', 'WER BIN ICH?', 'Jeder schreibt einem anderen eine Person auf. Alle sehen sie, nur man selbst nicht. Geraten wird mündlich. Online ab 2 Spielern'], ['turm', '🏪', 'BLOCKKRIEG', 'Echtzeit-Duell um zwei Gassen: Karten ausspielen, Läden zerlegen. Acht Karten wählst du selbst']];
+  else if (kind === 'plan' || kind === 'games') { const list = kind === 'plan' ? [['coup', '💰', 'COUPS', 'Allein losziehen: Geld und Ansehen für deine Crib'], ['games', '🎮', 'GAMES', 'Umong As, Imposter, Duell, Capture the Flag, Quiz-Battle und mehr'], ['solo', '🏆', 'SOLO' + (soloNew() ? ' · ' + soloNew() + ' NEU' : ''), 'Liga gegen Bots, die Kanalratten als Rivalen und Aufträge mit Sonderregel. Geht auch ohne Freunde'], ['shop', '🛒', 'SHOP', 'Waffen und Klamotten kaufen. Danach geht es zurück in die Crib, deine Gäste bleiben da']] : [['imp', '🎭', 'UMONG AS', 'Einer spielt falsch. Aufgaben, Sitzungen, Abstimmung. Online mit Freunden'], ['duel', '⚔️', 'DUELL', '1 gegen 1 oder 2 gegen 2 in der Arena. Gegen Freunde, gegen Bots oder gemischt, mit Spezialattacke'], ['ctf', '🚩', 'CAPTURE THE FLAG', 'Flagge der Gegner klauen und in die eigene Basis tragen. Bis 3 gegen 3, online mit Freunden oder allein mit Bots'], ['ball', '⚽', 'BALLERBALL', 'Fußball mit Waffen: Ball ins Tor der Gegner, Treffer schlagen ihn los. Bis 3 gegen 3, online mit Freunden oder allein mit Bots'], ['piano', '🎹', 'PIANO DUO', 'Zu zweit ein Stück spielen. Derselbe Ton von beiden kostet ein Leben'], ['quiz', '🧠', 'QUIZ-BATTLE', 'Zehn Fragen, alle tippen gleichzeitig. Tempo gibt Punkte, am Ende steht das Siegertreppchen'], ['c4', '🔴', 'VIER GEWINNT', 'Vier in eine Reihe, auf zwei Gewinnsätze. Gegen einen Freund oder den Computer'], ['luegner', '🤥', 'IMPOSTER', 'Alle kennen den geheimen Begriff, nur einer blufft sich mit einem Hinweis durch. Zehn Minuten, 3 bis 7 Spieler'], ['wer', '🤔', 'WER BIN ICH?', 'Jeder schreibt einem anderen eine Person auf. Alle sehen sie, nur man selbst nicht. Geraten wird mündlich. Online ab 2 Spielern'], ['turm', '🏪', 'BLOCKKRIEG', 'Echtzeit-Duell um zwei Gassen: Karten ausspielen, Läden zerlegen. Acht Karten wählst du selbst']];
     for (const [k, ic, t, d] of list) { const b = el('button', 'ptile'); b.append(el('i', '', ic), el('b', '', t), el('small', '', d)); b.onclick = () => { audioInit(); sfx.click(); if (k === 'shop') { SHOP.back = 'CRIB'; go('SHOP'); } else cribPanel(k); }; P.append(b); }
     if (kind === 'games') { const bk = el('button', 'cbtn mini', '◀ Coup-Tisch'); bk.style.marginTop = '10px'; bk.onclick = () => { sfx.click(); cribPanel('plan'); }; P.append(bk); } }
   else if (kind === 'ctf') ctfPanel(P);
   else if (kind === 'ball') ctfPanel(P, true);
-  else if (kind === 'duel' || kind === 'team') { CRIB.panel = 'duel'; P.append(el('p', 'cp-note first', 'Schießduell in der Arena: Wer zuerst am Boden liegt, verliert. Gegen Freunde aus deiner Crib (1 gegen 1 bis 2 gegen 2) oder gegen den Computer. Deine Spezialattacke gilt überall.'));
+  else if (kind === 'solo') soloPanel(P);
+  else if (kind === 'liga') ligaPanel(P);
+  else if (kind === 'rival') rivalPanel(P);
+  else if (kind === 'job') jobPanel(P);
+  else if (kind === 'duel' || kind === 'team') { CRIB.panel = 'duel'; P.append(el('p', 'cp-note first', 'Schießduell in der Arena: Wer zuerst am Boden liegt, verliert. Gegen Freunde aus deiner Crib, gegen Bots oder gemischt, 1 gegen 1 oder 2 gegen 2. Deine Spezialattacke gilt überall.'));
     { const box = el('div', 'spbox'), cur = SPECIALS[save.special]; box.append(el('b', '', 'SPEZIALATTACKE'), el('p', '', cur && specN(save.special) ? cur.ic + ' ' + cur.name + ' ×' + specN(save.special) + ': ' + cur.tag : 'Du hast keine Ladung dabei. Nachschub gibt es im Shop und im Bunker oder als Lohn für Coups und Siege.')); const row = el('div', 'spchips'); for (const id of save.specials) { const s = SPECIALS[id]; if (!s) continue; const c = el('button', 'cbtn mini' + (save.special === id ? ' on' : ''), s.ic + ' ' + s.name + ' ×' + specN(id)); c.onclick = () => { sfx.click(); save.special = id; persist(); cribPanel('duel'); }; row.append(c); } const more = el('button', 'cbtn mini', '＋ Nachschub im Bunker'); more.onclick = () => { sfx.click(); cribPanel('bunker'); }; row.append(more); box.append(row); P.append(box); }
-    P.append(el('h3', 'wr-h', 'Gegen Freunde'));
-    const real = tdReal().slice(0, 4), cpu = [...NET.peers.values()].filter(q => !q.away && q.bot).slice(0, 3), btn = (lab, cls, fn) => { const b = el('button', 'cbtn wide' + cls, lab); b.style.marginTop = '8px'; b.disabled = NO3D; b.onclick = () => { audioInit(); menuTap(); fn(); }; P.append(b); };
-    if (!real.length) P.append(el('p', 'cp-note', 'Gerade ist kein echter Freund in deiner Crib. Lad jemanden ein, dann könnt ihr euch duellieren.'));
-    for (const q of real) btn('1 GEGEN 1 · ' + q.name.toUpperCase(), ' start', () => rqAsk({ game: 'team', label: '1 gegen 1', who: [q], start: L => tdStart(L) }));
-    if (real.length > 1) { btn('TEAMDUELL · MITSPIELER WÄHLEN', ' start', () => tdInvite()); P.append(el('p', 'cp-note', 'Bei zwei Zusagen spielt der Erste mit dir gegen den Zweiten, bei dreien ist es 2 gegen 2. Sieg: 120 Geld und 4 Ansehen.')); }
-    P.append(el('h3', 'wr-h', 'Gegen den Computer')); for (const q of cpu) btn('GEGEN ' + q.name.toUpperCase(), ' ghost2', () => duelStart(q.name)); btn('GEGEN TRAININGSPARTNER', ' ghost2', () => duelStart('Trainingspartner'));
+    matchPanel(P, 'team');
+    P.append(el('p', 'cp-note', 'Sieg gegen echte Gegner: 120 Geld und 4 Ansehen. Nur gegen Bots: je nach Stärke 40 bis 75 Geld. Rollen weicht Treffern aus.'));
+    const cpu = [...NET.peers.values()].filter(q => !q.away && q.bot).slice(0, 3), btn = (lab, cls, fn) => { const b = el('button', 'cbtn wide' + cls, lab); b.style.marginTop = '8px'; b.disabled = NO3D; b.onclick = () => { audioInit(); menuTap(); fn(); }; P.append(b); };
+    P.append(el('h3', 'wr-h', 'Klassisches Duell gegen den Computer')); P.append(el('p', 'cp-note', 'Ein einzelner Rivale mit mehr Leben und eigenen Tricks: Granate, Molotow, Panzerweste.')); for (const q of cpu) btn('GEGEN ' + q.name.toUpperCase(), ' ghost2', () => duelStart(q.name)); btn('GEGEN TRAININGSPARTNER', ' ghost2', () => duelStart('Trainingspartner'));
     if (NO3D) P.append(el('p', 'cp-note', 'In dieser Ansicht gibt es kein 3D. Über deinen Spiel-Link geht es.')); }
   else if (kind === 'imp') { const L = tblPlayers(7, true), n = Math.max(5, L.length); P.append(el('p', 'cp-note first', 'Einer aus der Runde ist der Imposter. Die Crew erledigt Aufgaben im Versteck und versucht, ihn per Abstimmung rauszuwerfen. Der Imposter schaltet Leute aus, ohne gesehen zu werden.'));
     const who = el('div', 'im-who'); for (const p of L) who.append(el('span', '', p.name)); for (let i = L.length; i < n; i++) who.append(el('span', 'bot', 'Computer')); P.append(who, el('p', 'cp-note', n + ' Spieler, ein Imposter. Wer du bist, erfährst du beim Start. Gewinn: 100 als Crew, 180 als Imposter, dazu Ansehen.'));
